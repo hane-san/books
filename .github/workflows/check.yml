@@ -1,0 +1,40 @@
+# 検査：データ・コードが壊れていないか（push・PR ごと。auto-merge からも呼ばれる）
+name: check
+
+on:
+  push:
+    branches-ignore: ['main', 'claude/**'] # main は auto-merge で入る／claude/** は auto-merge 側で同じ検査を呼ぶ
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: データ検査（行の形・未翻訳・米式つづり・メモの初登場など）
+        run: node tools/build.mjs
+
+      - name: 生成ファイルが最新か（node tools/build.mjs の実行忘れ）
+        run: |
+          if ! git diff --quiet -- data/index.generated.js sw.js; then
+            echo "::error::data/index.generated.js / sw.js が古いままです。node tools/build.mjs を実行してコミットしてください。"
+            git diff --stat -- data/index.generated.js sw.js
+            exit 1
+          fi
+
+      - name: JavaScript の構文
+        run: |
+          for f in js/*.js tools/*.mjs tools/lib/*.mjs data/*.js; do node --check "$f" || exit 1; done
+
+      - name: 段落の途中で切れているページ（参考表示・失敗にはしない）
+        run: node tools/rechunk.mjs --all

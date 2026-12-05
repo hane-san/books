@@ -1,0 +1,69 @@
+# 自動マージ：claude/ で始まるブランチに push されたら、検査が通ったものを main へ取り込む。
+# main が更新されると GitHub Pages（https://hane-san.github.io/books/）が作り直される。
+#
+# 取り込みたくない push は、コミットメッセージに [wip] か [no-merge] を入れる。
+# 自動マージを止めたいとき：GitHub の Actions タブ → auto-merge → ⋯ → Disable workflow。
+name: auto-merge
+
+on:
+  push:
+    branches: ['claude/**']
+
+concurrency:
+  group: auto-merge-main # main への取り込みは1つずつ
+  cancel-in-progress: false
+
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
+  merge:
+    needs: check
+    if: ${{ !contains(github.event.head_commit.message, '[wip]') && !contains(github.event.head_commit.message, '[no-merge]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: main へ取り込む
+        env:
+          BRANCH: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin "$SHA"
+          if git merge-base --is-ancestor HEAD "$SHA"; then
+            git merge --ff-only "$SHA"                       # ふだんはこれ（main はブランチの途中の版）
+          elif ! git merge --no-edit -m "Merge $BRANCH into main" "$SHA"; then
+            # 衝突が自動生成ファイルだけなら、ブランチ側を採って作り直す。それ以外は人が直す
+            conflicted=$(git diff --name-only --diff-filter=U)
+            if echo "$conflicted" | grep -qvE '^(data/index\.generated\.js|sw\.js)$'; then
+              echo "::error::main と衝突しました。ブランチに main を取り込んで直してから push してください: $conflicted"
+              exit 1
+            fi
+            git checkout --theirs -- $conflicted
+            git add -- $conflicted
+            git commit --no-edit
+          fi
+          node tools/build.mjs
+          if ! git diff --quiet; then
+            git commit -am "Rebuild index after merging $BRANCH"
+          fi
+          git push origin HEAD:main
+          echo "### main に取り込みました: \`$BRANCH\` → \`$(git rev-parse --short HEAD)\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: GitHub Pages の作り直しを依頼（Actions からの push で自動ビルドが動かない場合の保険）
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

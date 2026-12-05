@@ -96,6 +96,11 @@ docs/                   変換ルール・生成用プロンプト・データ�
 3. `data/catalog.js` に登録
 4. `node tools/build.mjs`（データを変えたら毎回）
 
+## 更新と公開（自動マージ）
+
+`claude/` で始まるブランチに push すると、GitHub Actions が検査（`.github/workflows/check.yml`）を通したうえで `main` に取り込み、GitHub Pages が更新されます（`.github/workflows/auto-merge.yml`）。
+途中経過はコミットメッセージに `[wip]` を入れると取り込まれません。設定の確認・止め方は [`docs/github.md`](docs/github.md)、作業の約束は [`CLAUDE.md`](CLAUDE.md)。
+
 ## 手元で動かす
 
 ```bash

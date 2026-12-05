@@ -1,0 +1,31 @@
+# Aozora Reader — 作業メモ（Claude 向け）
+
+青空文庫の日本語（左）× イギリス英語（右）を1文ずつ並べて読む PWA。ビルド不要の素の ES modules。
+公開先：https://hane-san.github.io/books/ （GitHub Pages、`main` のルートから配信）
+
+## 更新の流れ（自動マージ）
+
+1. `claude/` で始まるブランチで作業する（例：`claude/<topic>`）。始める前に `git fetch origin main && git merge origin/main`。
+2. データかコードを変えたら必ず `node tools/build.mjs`（検査＋`data/index.generated.js`＋`sw.js` の版数）。警告 0・エラー 0 にする。
+3. 画面の確認は Playwright（iPhone 13 / Pixel 7 / Desktop Chrome）。ローカルは `python3 -m http.server 8765`。
+   初回ヘルプを出さないには `localStorage['aozora:settings']={"seenHelp":true,"autoOffline":false}`。
+4. コミットして `claude/...` ブランチへ push → `.github/workflows/auto-merge.yml` が検査（`check.yml`）を通したうえで `main` へ取り込み、Pages が作り直される。
+   - まだ公開したくない push はコミットメッセージに `[wip]` か `[no-merge]`。
+   - 結果は `gh api "repos/hane-san/books/actions/runs?branch=<branch>&per_page=3"`、公開は `gh api "repos/hane-san/books/actions/runs?per_page=3"` の `pages build and deployment`。
+   - 検査が落ちたら直して push し直す（main は壊れない）。
+5. PR は頼まれたときだけ作る。
+
+## データの約束
+
+- 本文：`data/works/<id>/NNN.js` の `rows` は `[日本語, 英語]` か `[日本語, 英語, 1]`（1＝原文でここから段落）。形式は `docs/data-format.md`。
+- 英語はイギリス英語（綴り・語法）。`docs/conversion-rules.md` のルール。太字の印（`**`）は付けない。
+- 公開済みの作品で文（行）を足す・削る・つなぐと通し番号がずれ、メモの初登場・しおりに響く。どうしても必要なら一度にまとめて。
+- ページ（章ファイル）の切れ目は段落の切れ目に。新作は `aozora-split.mjs` が自動でそうする。手直し後は `node tools/rechunk.mjs --all` で確認。
+- 新作の手順：`aozora-split.mjs` → 不要行の整理 → `fill-en.mjs --dump` → 英訳ファイル → `fill-en.mjs <id> <file>` → `notes.js` → `data/catalog.js` → `build.mjs`。
+- 訳者の著作権が切れていること（青空文庫で公開中の訳）を確認してから入れる。
+
+## 主なファイル
+
+- `js/reader.js` 読書画面（位置・再生・ページ移動）／`js/data.js` 読み込みと通し番号／`js/memo.js` 右から出るメモ／`js/sheets.js` 目次・設定・ヘルプ／`js/speech.js` 英国英語の音声
+- `css/theme.css` 見た目の変数（列の比率など）／`css/app.css`
+- `tools/` build・aozora-split・fill-en・paras・rechunk・lib/works.mjs
