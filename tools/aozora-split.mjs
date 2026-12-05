@@ -62,16 +62,67 @@ export function cleanAozoraText(text) {
   const tail = lines.findIndex(l => /^底本[：:]/.test(l));
   if (tail >= 0) lines = lines.slice(0, tail);
 
-  let gaiji = 0;
+  const stat = { resolved: 0, unresolved: [] };
   const out = lines.map(l => {
-    l = l.replace(/※［＃[^］]*］/g, () => { gaiji++; return '〓'; }); // 外字
-    l = l.replace(/［＃[^］]*］/g, '');   // 注記（字下げ・見出し指定など）
+    l = l.replace(/※［＃[^］]*］/g, (note) => resolveGaiji(note, stat)); // 外字 → Unicode（無理なら〓）
+    l = l.replace(/［＃[^］]*］/g, '');   // 注記（字下げ・見出し・割り注の指定など）
     l = l.replace(/《[^》]*》/g, '');     // ルビ
     l = l.replace(/｜/g, '');             // ルビの親文字指定
+    l = l.replace(/〔([^〔〕]*)〕/g, (m, s) => isLatin(s) ? accentDecompose(s) : m); // アクセント分解（欧文）
+    l = l.replace(/／″＼/g, '〴〵').replace(/／＼/g, '〳〵'); // くの字点（縦書きの踊り字）
     l = l.replace(/^[\s　]+|[\s　]+$/g, ''); // 字下げの全角空白
     return l;
   });
-  return { meta, lines: out, gaiji };
+  return { meta, lines: out, gaiji: stat.resolved + stat.unresolved.length, gaijiStat: stat };
+}
+
+// ---- 外字注記 → Unicode ---------------------------------------------------
+// ※［＃「魚＋咢」、第3水準1-94-55］ ／ ※［＃濁点付き片仮名ワ、1-7-82］ ／ ※［＃「…」、U+20B9F、12-3］
+// 面区点（JIS X 0213）の対応表は tools/jisx0213.json（tools/gen-jisx0213.py で生成）。
+let JISX0213 = null;
+const GAIJI_OVERRIDE = { '1-2-54': '｟', '1-2-55': '｠' }; // 始め/終わり二重括弧は全角形で（和文フォントで出やすい）
+export function resolveGaiji(note, stat = { resolved: 0, unresolved: [] }) {
+  const u = note.match(/U\+([0-9A-Fa-f]{4,6})/);
+  if (u) { stat.resolved++; return String.fromCodePoint(parseInt(u[1], 16)); }
+  const m = note.match(/(?:第[34]水準)?([12])-(\d{1,2})-(\d{1,2})/);
+  if (m) {
+    const key = `${m[1]}-${Number(m[2])}-${Number(m[3])}`;
+    JISX0213 ??= JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/jisx0213.json'), 'utf8'));
+    const ch = GAIJI_OVERRIDE[key] ?? JISX0213[key];
+    if (ch) { stat.resolved++; return ch; }
+  }
+  const roman = note.match(/ローマ数字(\d+)/);
+  if (roman) { stat.resolved++; return toRoman(Number(roman[1])); }
+  stat.unresolved.push(note);
+  return '〓';
+}
+function toRoman(n) {
+  const t = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+  let s = '';
+  for (const [v, r] of t) while (n >= v) { s += r; n -= v; }
+  return s;
+}
+
+// ---- アクセント分解（〔the'〕 → thé）---------------------------------------
+// 青空文庫の規則：` grave / ' acute / ^ circumflex / : diaeresis / ~ tilde / & ring・合字 / , cedilla / / stroke
+const isLatin = (s) => /^[\x20-\x7E -ɏ《》｜]+$/.test(s) && /[A-Za-z]/.test(s);
+const ACCENT = { '`': '̀', "'": '́', '^': '̂', ':': '̈', '~': '̃', '&': '̊', ',': '̧', '_': '̄' };
+export function accentDecompose(s) {
+  s = s.replace(/《[^》]*》|｜/g, '');
+  s = s.replace(/AE&/g, 'Æ').replace(/ae&/g, 'æ').replace(/OE&/g, 'Œ').replace(/oe&/g, 'œ').replace(/s&/g, 'ß')
+    .replace(/O\//g, 'Ø').replace(/o\//g, 'ø');
+  // 本物のアポストロフィ（l'on, qu'il）やコロンと取り違えないよう、付く文字と後ろの文字を絞る
+  return s.replace(/([A-Za-z])([`'^:~&,_])(?=([A-Za-z]?))/g, (m, c, a, next) => {
+    const vowel = /[aeiouyAEIOUY]/.test(c);
+    const ok =
+      a === "'" ? (vowel && (!next || /[eE]/.test(c))) || (/[eE]/.test(c)) :
+      a === ':' ? vowel && !!next :
+      a === '~' ? vowel || /[nN]/.test(c) :
+      a === ',' ? /[cC]/.test(c) && !!next :
+      a === '&' ? /[aAuU]/.test(c) :
+      vowel; // ` ^ _
+    return ok ? (c + ACCENT[a]).normalize('NFC') : m;
+  });
 }
 
 export function cleanAozoraHtml(html) {
@@ -135,7 +186,12 @@ export function toRows(lines) {
       paraEnds.add(rows.length - 1);
       continue;
     }
-    for (const s of splitSentences(line)) rows.push([s, '']);
+    for (const s of splitSentences(line)) {
+      // R9: 記号だけの行（「――」「……」）は1ブロックにせず、直前のブロックの末尾に付ける
+      const prev = rows[rows.length - 1];
+      if (/^[―─…‥・　\s]+$/.test(s) && prev && !(KANJI_NUM.test(prev[0]) && /^\d+$/.test(prev[1]))) prev[0] += s;
+      else rows.push([s, '']);
+    }
     paraEnds.add(rows.length - 1);
   }
   return { rows, paraEnds };
@@ -174,13 +230,15 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   }
   const raw = decode(fs.readFileSync(input));
   const isHtml = /\.x?html?$/i.test(input) || /<html/i.test(raw.slice(0, 500));
-  const { meta, lines, gaiji } = isHtml ? cleanAozoraHtml(raw) : cleanAozoraText(raw);
+  const { meta, lines, gaiji, gaijiStat } = isHtml ? cleanAozoraHtml(raw) : cleanAozoraText(raw);
   const { rows, paraEnds } = toRows(lines);
   const sections = toSections(rows, paraEnds, Number(opt('rows', 40)));
   const outDir = path.resolve(opt('out', path.join(ROOT, 'data/works', id)));
 
   console.log(`表題: ${meta.title} / 著者: ${meta.author}`);
-  console.log(`ブロック ${rows.length} 行（見出し含む） → 章ファイル ${sections.length} 個 / 外字 ${gaiji} 箇所（〓に置換）`);
+  const unresolved = gaijiStat ? gaijiStat.unresolved : [];
+  console.log(`ブロック ${rows.length} 行（見出し含む） → 章ファイル ${sections.length} 個 / 外字 ${gaiji} 箇所（うち〓のまま ${gaijiStat ? unresolved.length : gaiji}）`);
+  for (const n of unresolved) console.log(`  〓 ${n}  ← 手で直してください`);
   if (flag('dry')) {
     rows.slice(0, 15).forEach((r, i) => console.log(String(i + 1).padStart(3), r[0]));
     process.exit(0);

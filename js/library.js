@@ -1,7 +1,7 @@
 // 本棚：続きから読むカード＋作品一覧
 import { store } from './store.js';
 import { relativeTime } from './ui.js';
-import { catalog, getWork, numbering, sectionLabel, escapeHtml } from './data.js';
+import { catalog, shelves, getWork, numbering, sectionLabel, escapeHtml, authorLine, readingMinutes } from './data.js';
 import { isWorkSaved, isStandalone } from './offline.js';
 
 const $ = (s) => document.querySelector(s);
@@ -27,25 +27,60 @@ export async function renderLibrary() {
     $('#resumeCard').innerHTML = '';
   }
 
-  // 作品一覧
-  const items = await Promise.all(catalog.map(async (w) => {
-    const num = await numbering(w);
-    const pos = store.position(w.id);
-    const pct = num.total ? Math.min(100, Math.round((pos?.n || 0) / num.total * 100)) : 0;
-    const saved = await isWorkSaved(w);
-    return `<li><button type="button" class="book" data-open="${w.id}">
+  // 作品一覧（棚ごと。棚の中は作者ごとに小見出し）
+  const groups = shelfGroups();
+  const html = await Promise.all(groups.map(async ({ shelf, works }) => {
+    const items = [];
+    let lastAuthor = null;
+    for (const w of works) {
+      if (shelf.byAuthor && w.author !== lastAuthor) {
+        items.push(`<li class="shelf-author">${escapeHtml(w.author || '')}${w.authorEn ? `<small>${escapeHtml(w.authorEn)}</small>` : ''}</li>`);
+        lastAuthor = w.author;
+      }
+      items.push(await bookItem(w, shelf));
+    }
+    const open = store.get(`shelf:${shelf.id}`, !shelf.collapsed);
+    return `<details class="shelf" data-shelf="${escapeHtml(shelf.id)}"${open ? ' open' : ''}>
+      <summary><span class="shelf-name">${escapeHtml(shelf.ja)}</span>${shelf.en ? `<span class="shelf-en">${escapeHtml(shelf.en)}</span>` : ''}<span class="shelf-count">${works.length}作</span></summary>
+      ${shelf.note ? `<p class="shelf-note">${escapeHtml(shelf.note)}</p>` : ''}
+      <ul class="book-list">${items.join('')}</ul>
+    </details>`;
+  }));
+  const box = $('#shelves');
+  box.innerHTML = html.join('');
+  box.querySelectorAll('details.shelf').forEach(d => d.addEventListener('toggle', () => store.set(`shelf:${d.dataset.shelf}`, d.open)));
+  $('#libFoot').innerHTML = `${catalog.length} 作品。日本語は青空文庫（パブリックドメインの訳）、英語はこのアプリ用の訳です。<br>`
+    + (isStandalone() ? '' : 'ホーム画面に追加すると全画面・オフラインで快適に読めます。');
+}
+
+// カタログを棚に振り分ける（棚の定義順。棚の指定がない作品は「その他」へ）
+function shelfGroups() {
+  const defs = shelves.length ? shelves : [];
+  const map = new Map(defs.map(sh => [sh.id, { shelf: sh, works: [] }]));
+  const other = { shelf: { id: 'other', ja: 'その他' }, works: [] };
+  for (const w of catalog) (map.get(w.shelf) || other).works.push(w);
+  return [...map.values(), other].filter(g => g.works.length);
+}
+
+async function bookItem(w, shelf) {
+  const num = await numbering(w);
+  const pos = store.position(w.id);
+  const far = store.furthest(w.id);
+  const pct = num.total ? Math.min(100, Math.round((pos?.n || 0) / num.total * 100)) : 0;
+  const done = num.total && far >= num.total;
+  const saved = await isWorkSaved(w);
+  const min = readingMinutes(w);
+  const sub = [w.enTitle, shelf.byAuthor ? (w.translator ? `${w.translator} 訳` : '') : authorLine(w)].filter(Boolean).join(' ・ ');
+  const meta = pos ? `${pct}%` : [min ? `約${min}分` : '', `${num.total}文`].filter(Boolean).join('・');
+  return `<li><button type="button" class="book" data-open="${w.id}">
       <span class="book-emoji">${escapeHtml(w.icon || '📖')}</span>
       <span>
         <span class="book-title">${escapeHtml(w.title)}</span>
-        <span class="book-sub">${escapeHtml(w.enTitle || '')}${w.author ? ` ・ ${escapeHtml(w.author)}` : ''}</span>
-        <span class="book-meta"><span class="book-bar"><i style="width:${pct}%"></i></span>${pos ? `${pct}%` : `${num.total}文`}</span>
+        <span class="book-sub">${escapeHtml(sub)}</span>
+        <span class="book-meta"><span class="book-bar"><i style="width:${pct}%"></i></span>${meta}</span>
       </span>
-      <span>${saved ? '<span class="badge ok"><svg><use href="#i-offline"/></svg>保存済</span>' : ''}</span>
+      <span class="book-side">${done ? '<span class="badge done">読了</span>' : ''}${saved ? '<span class="badge ok"><svg><use href="#i-offline"/></svg>保存済</span>' : ''}</span>
     </button></li>`;
-  }));
-  $('#bookList').innerHTML = items.join('');
-  $('#libFoot').innerHTML = `${catalog.length} 作品（現在は動作確認用の仮収録）。<br>`
-    + (isStandalone() ? '' : 'ホーム画面に追加すると全画面・オフラインで快適に読めます。');
 }
 
 async function snippetAt(work, pos) {

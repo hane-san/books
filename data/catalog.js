@@ -1,13 +1,25 @@
 // 作品カタログ（手で編集するファイル）
-// ※現在の6作品は動作確認用の「仮収録」。収録作品は追って決める。
 // ------------------------------------------------------------
+// 棚（BOOKS_SHELVES）＝本棚の見出し。作品の shelf で振り分ける（並び順は棚の定義順→カタログ順）。
+//   byAuthor: true なら棚の中を作者ごとの小見出しにする。collapsed: true なら最初は畳んでおく。
+window.BOOKS_SHELVES = [
+  { id: 'ru', ja: 'ロシア短編', en: 'Russian Short Stories', byAuthor: true,
+    note: '一話10〜40分ほど。移動のあいまに一作ずつ。' },
+  { id: 'trial', ja: '仮収録', en: 'Trial titles', collapsed: true,
+    note: '参考アプリから移した動作確認用の作品です。' }
+];
+
 // 1作品 = 1エントリ。本文は data/works/<id>/001.js … に置く（形式は docs/data-format.md）。
 // 章ごとの行数・通し番号の起点・目次の見出しは `node tools/build.mjs` が
 // data/index.generated.js に自動生成するので、ここには書かなくてよい。
 //
-//   id          : 英小文字のID（フォルダ名と一致させる）
+//   id          : 英小文字のID（フォルダ名と一致させる）。作者名を頭に付ける（chekhov-sleepy）
+//   shelf       : 棚の id（上の BOOKS_SHELVES）
 //   icon        : 本棚に出す絵文字
 //   title/enTitle/author/authorEn : 表示用
+//   translator  : （任意）日本語訳者。本棚に「神西清 訳」と出る
+//   orig / year : （任意）原題・発表年（目次の最後の出典欄に出る）
+//   aozora      : （任意）青空文庫の図書カードの URL（出典欄にリンク）
 //   sections    : 章ファイルのID（並び順＝読む順）
 //   parts       : （任意）部の区切り。from の章から次の part の手前までがその部
 //   sectionLabels : （任意）章の表示名を手動で指定したいときだけ
@@ -19,19 +31,38 @@ window.BOOKS_CATALOG = (function () {
 const range = (n) => Array.from({ length: n }, (_, i) => String(i + 1).padStart(3, '0'));
 
 return [
+  // ============ ロシア短編 ============
+  // ---- チェーホフ ----
   {
-    id: 'melos', icon: '🏃', title: '走れメロス', enTitle: 'Run, Melos!',
+    id: 'chekhov-sleepy', shelf: 'ru', icon: '🌙', title: 'ねむい', enTitle: 'Sleepy',
+    author: 'チェーホフ', authorEn: 'Anton Chekhov', translator: '神西清',
+    orig: 'Спать хочется', year: 1888,
+    aozora: 'https://www.aozora.gr.jp/cards/001155/card51365.html',
+    sections: range(4)
+  },
+  // ---- ゴーゴリ ----
+  {
+    id: 'overcoat', shelf: 'ru', icon: '🧥', title: '外套', enTitle: 'The Overcoat',
+    author: 'ゴーゴリ', authorEn: 'Nikolai Gogol', translator: '平井肇',
+    orig: 'Шинель', year: 1842,
+    aozora: 'https://www.aozora.gr.jp/cards/000207/card357.html',
+    sections: range(15)
+  },
+
+  // ============ 仮収録（動作確認用） ============
+  {
+    id: 'melos', shelf: 'trial', icon: '🏃', title: '走れメロス', enTitle: 'Run, Melos!',
     author: '太宰治', authorEn: 'Osamu Dazai',
     sections: range(15),
     notes: 'data/works/melos/notes.js'
   },
   {
-    id: 'rashomon', icon: '⛩️', title: '羅生門', enTitle: 'Rashomon',
+    id: 'rashomon', shelf: 'trial', icon: '⛩️', title: '羅生門', enTitle: 'Rashomon',
     author: '芥川龍之介', authorEn: 'Ryunosuke Akutagawa',
     sections: range(5)
   },
   {
-    id: 'kokoro', icon: '🫀', title: 'こころ', enTitle: 'Kokoro',
+    id: 'kokoro', shelf: 'trial', icon: '🫀', title: 'こころ', enTitle: 'Kokoro',
     author: '夏目漱石', authorEn: 'Natsume Soseki',
     sections: range(55),
     parts: [
@@ -41,7 +72,7 @@ return [
     ]
   },
   {
-    id: 'tono', icon: '⛰️', title: '遠野物語', enTitle: 'Tales of Tono',
+    id: 'tono', shelf: 'trial', icon: '⛰️', title: '遠野物語', enTitle: 'Tales of Tono',
     author: '柳田國男', authorEn: 'Kunio Yanagita',
     sections: range(15),
     titles: 'data/works/tono/titles.js',
@@ -49,13 +80,8 @@ return [
     headingUnit: '話', headingEn: 'Story'
   },
   {
-    id: 'overcoat', icon: '🧥', title: '外套', enTitle: 'The Overcoat',
-    author: 'ゴーゴリ（平井肇 訳）', authorEn: 'Nikolai Gogol',
-    sections: range(15)
-  },
-  {
-    id: 'romeo', icon: '🌹', title: 'ロミオとヂュリエット', enTitle: 'Romeo and Juliet',
-    author: 'シェークスピア（坪内逍遥 訳）', authorEn: 'William Shakespeare',
+    id: 'romeo', shelf: 'trial', icon: '🌹', title: 'ロミオとヂュリエット', enTitle: 'Romeo and Juliet',
+    author: 'シェークスピア', translator: '坪内逍遥', authorEn: 'William Shakespeare',
     sections: range(15)
   }
 ];

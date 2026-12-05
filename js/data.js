@@ -7,7 +7,18 @@
 export const catalog = Array.isArray(window.BOOKS_CATALOG) ? window.BOOKS_CATALOG : [];
 const INDEX = window.BOOKS_INDEX?.works || {};
 
+export const shelves = Array.isArray(window.BOOKS_SHELVES) ? window.BOOKS_SHELVES : [];
+
 export const getWork = (id) => catalog.find(w => w.id === id) || null;
+
+// 作者名の表示（訳者があれば添える）：チェーホフ（神西清 訳）
+export const authorLine = (w) => (w.author || '') + (w.translator ? `（${w.translator} 訳）` : '');
+
+// 読む目安の時間（分）。日本語の字数から：対訳を行き来する前提でゆっくりめ（毎分400字）
+export const readingMinutes = (w) => {
+  const chars = INDEX[w.id]?.chars;
+  return chars ? Math.max(1, Math.round(chars / 400)) : null;
+};
 
 // ---- 見出し行（漢数字だけ＋算用数字だけ）：番号・音声の対象外 ----
 const KANJI_NUM = /^[〇一二三四五六七八九十百千]+$/;

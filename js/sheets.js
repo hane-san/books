@@ -54,6 +54,19 @@ export function initSheets() {
 // ============================================================
 // 目次 ＋ しおり
 // ============================================================
+// 作品の出典（原題・訳者・青空文庫）。目次の最後に出す
+function creditHtml(work) {
+  const lines = [];
+  if (work.author || work.authorEn) lines.push(`作：${escapeHtml(work.author || '')}${work.authorEn ? `（${escapeHtml(work.authorEn)}）` : ''}`);
+  if (work.orig || work.year) lines.push(`原題：${work.orig ? `<span lang="ru">${escapeHtml(work.orig)}</span>` : ''}${work.year ? `（${escapeHtml(String(work.year))}）` : ''}`);
+  if (work.translator) lines.push(`日本語訳：${escapeHtml(work.translator)}`);
+  lines.push(`英語：このアプリ用の訳（British English）`);
+  lines.push(work.aozora
+    ? `底本：<a href="${escapeHtml(work.aozora)}" target="_blank" rel="noopener">青空文庫の図書カード</a>`
+    : '底本：青空文庫');
+  return `<div class="toc-credit">${lines.map(l => `<p>${l}</p>`).join('')}</div>`;
+}
+
 export async function openToc(tab = 'toc') {
   const work = reader.work;
   if (!work) return;
@@ -84,7 +97,7 @@ export async function openToc(tab = 'toc') {
       <button type="button" role="tab" data-tab="toc" aria-selected="${tab === 'toc'}">目次</button>
       <button type="button" role="tab" data-tab="bm" aria-selected="${tab === 'bm'}">しおり ${marks.length || ''}</button>
     </div>
-    <div data-pane="toc" ${tab === 'toc' ? '' : 'hidden'}>${tocHtml}</div>
+    <div data-pane="toc" ${tab === 'toc' ? '' : 'hidden'}>${tocHtml}${creditHtml(work)}</div>
     <div data-pane="bm" ${tab === 'bm' ? '' : 'hidden'}>${bmHtml}</div>
   `, {
     onMount(body) {

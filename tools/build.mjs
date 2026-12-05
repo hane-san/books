@@ -66,7 +66,7 @@ for (const work of catalog) {
   for (const k of ['title', 'enTitle', 'sections']) if (!work[k]) err(W, `${k} がありません`);
   if (!Array.isArray(work.sections) || !work.sections.length) continue;
 
-  const out = { total: 0, sections: {} };
+  const out = { total: 0, chars: 0, sections: {} };
   const firstSeen = []; // 全行（メモの初登場番号の計算用） [serial, ja, en]
   let serial = 0;
 
@@ -90,6 +90,7 @@ for (const work of catalog) {
       const [ja, en] = row;
       if (isHeading(ja, en)) { headings.push(ja.trim()); return; }
       count++; serial++;
+      out.chars += ja.replace(/[\s　「」『』（）、。！？…―]/g, '').length;
       if (!first) first = ja.trim();
       firstSeen.push([serial, ja, en]);
       if (!ja.trim()) warn(R, '日本語が空です');

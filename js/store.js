@@ -31,6 +31,8 @@ const DEFAULT_SETTINGS = {
 };
 
 export const store = {
+  get: read,   // 小物（棚の開閉など）
+  set: write,
   settings() { return { ...DEFAULT_SETTINGS, ...read('settings', {}) }; },
   setSetting(key, value) {
     const s = { ...read('settings', {}), [key]: value };
