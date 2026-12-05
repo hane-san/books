@@ -5,6 +5,8 @@
 window.BOOKS_SHELVES = [
   { id: 'ru', ja: 'ロシア短編', en: 'Russian Short Stories', byAuthor: true,
     note: '一話10〜20分ほどが中心。移動のあいまに一作ずつ。' },
+  { id: 'eu', ja: 'ヨーロッパ短編', en: 'European Short Stories', byAuthor: true,
+    note: 'カフカの掌編から、モーパッサン・アンデルセンの名作まで。' },
   { id: 'trial', ja: '仮収録', en: 'Trial titles', collapsed: true,
     note: '参考アプリから移した動作確認用の作品です。' }
 ];
@@ -184,6 +186,75 @@ return [
     aozora: 'https://www.aozora.gr.jp/cards/000907/card4251.html',
     sections: range(4),
     notes: 'data/works/andreyev-dog/notes.js'
+  },
+
+  // ============ ヨーロッパ短編 ============
+  // ---- カフカ（原田義人 訳） ----
+  {
+    id: 'kafka-judgement', shelf: 'eu', icon: '⚖️', title: '判決', enTitle: 'The Judgement',
+    author: 'カフカ', authorEn: 'Franz Kafka', translator: '原田義人',
+    orig: 'Das Urteil', year: 1913,
+    aozora: 'https://www.aozora.gr.jp/cards/001235/card49865.html',
+    sections: range(5),
+    notes: 'data/works/kafka-judgement/notes.js'
+  },
+  {
+    id: 'kafka-messenger', shelf: 'eu', icon: '📜', title: '皇帝の使者', enTitle: 'An Imperial Message',
+    author: 'カフカ', authorEn: 'Franz Kafka', translator: '原田義人',
+    orig: 'Eine kaiserliche Botschaft', year: 1919,
+    aozora: 'https://www.aozora.gr.jp/cards/001235/card49860.html',
+    sections: range(1),
+    notes: 'data/works/kafka-messenger/notes.js'
+  },
+  {
+    id: 'kafka-cares', shelf: 'eu', icon: '🧵', title: '家長の心配', enTitle: 'The Cares of a Family Man',
+    author: 'カフカ', authorEn: 'Franz Kafka', translator: '原田義人',
+    orig: 'Die Sorge des Hausvaters', year: 1919,
+    aozora: 'https://www.aozora.gr.jp/cards/001235/card49858.html',
+    sections: range(1),
+    notes: 'data/works/kafka-cares/notes.js'
+  },
+  {
+    id: 'kafka-first-sorrow', shelf: 'eu', icon: '🎪', title: '最初の苦悩', enTitle: 'First Sorrow',
+    author: 'カフカ', authorEn: 'Franz Kafka', translator: '原田義人',
+    orig: 'Erstes Leid', year: 1922,
+    aozora: 'https://www.aozora.gr.jp/cards/001235/card49861.html',
+    sections: range(1),
+    notes: 'data/works/kafka-first-sorrow/notes.js'
+  },
+  {
+    id: 'kafka-hunger-artist', shelf: 'eu', icon: '🥀', title: '断食芸人', enTitle: 'A Hunger Artist',
+    author: 'カフカ', authorEn: 'Franz Kafka', translator: '原田義人',
+    orig: 'Ein Hungerkünstler', year: 1922,
+    aozora: 'https://www.aozora.gr.jp/cards/001235/card49864.html',
+    sections: range(5),
+    notes: 'data/works/kafka-hunger-artist/notes.js'
+  },
+  // ---- モーパッサン ----
+  {
+    id: 'maupassant-string', shelf: 'eu', icon: '🧶', title: '糸くず', enTitle: 'The Piece of String',
+    author: 'モーパッサン', authorEn: 'Guy de Maupassant', translator: '国木田独歩',
+    orig: 'La Ficelle', year: 1883,
+    aozora: 'https://www.aozora.gr.jp/cards/000903/card42197.html',
+    sections: range(4),
+    notes: 'data/works/maupassant-string/notes.js'
+  },
+  {
+    id: 'maupassant-necklace', shelf: 'eu', icon: '💎', title: '頸飾り', enTitle: 'The Necklace',
+    author: 'モーパッサン', authorEn: 'Guy de Maupassant', translator: '辻潤',
+    orig: 'La Parure', year: 1884,
+    aozora: 'https://www.aozora.gr.jp/cards/000903/card43555.html',
+    sections: range(6),
+    notes: 'data/works/maupassant-necklace/notes.js'
+  },
+  // ---- アンデルセン ----
+  {
+    id: 'andersen-matchgirl', shelf: 'eu', icon: '🕯️', title: 'マッチ売りの少女', enTitle: 'The Little Match Girl',
+    author: 'アンデルセン', authorEn: 'Hans Christian Andersen', translator: '矢崎源九郎',
+    orig: 'Den lille Pige med Svovlstikkerne', year: 1845,
+    aozora: 'https://www.aozora.gr.jp/cards/000019/card60191.html',
+    sections: range(3),
+    notes: 'data/works/andersen-matchgirl/notes.js'
   },
 
   // ============ 仮収録（動作確認用） ============

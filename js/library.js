@@ -47,9 +47,21 @@ export async function renderLibrary() {
       <ul class="book-list">${items.join('')}</ul>
     </details>`;
   }));
+  // 棚が2つ以上あれば、上に「棚へ移動」のボタン列（下のほうの棚までスクロールしなくて済むように）
+  const jump = groups.length > 1
+    ? `<nav class="shelf-jump" aria-label="棚へ移動">${groups.map(({ shelf, works }) =>
+        `<button type="button" data-jump="${escapeHtml(shelf.id)}">${escapeHtml(shelf.ja)}<small>${works.length}</small></button>`).join('')}</nav>`
+    : '';
   const box = $('#shelves');
-  box.innerHTML = html.join('');
+  box.innerHTML = jump + html.join('');
   box.querySelectorAll('details.shelf').forEach(d => d.addEventListener('toggle', () => store.set(`shelf:${d.dataset.shelf}`, d.open)));
+  box.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
+    const d = [...box.querySelectorAll('details.shelf')].find(x => x.dataset.shelf === b.dataset.jump);
+    if (!d) return;
+    d.open = true;
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    d.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+  }));
   renderFoot();
 }
 

@@ -29,7 +29,13 @@ svg { width: 22px; height: 22px; flex: none; }
 .lib-label { margin: 22px 4px 8px; font: 700 12px/1 var(--font-ui); color: var(--muted); letter-spacing: .12em; }
 
 /* 棚（作品のまとまり）。<details> で畳める */
-.shelf { margin-top: 18px; }
+.shelf { margin-top: 18px; scroll-margin-top: calc(10px + env(safe-area-inset-top)); }
+.shelf-jump { display: flex; gap: 8px; margin: 14px -14px 0; padding: 2px 14px 4px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.shelf-jump::-webkit-scrollbar { display: none; }
+.shelf-jump button { flex: none; display: inline-flex; align-items: baseline; gap: 6px; min-height: 36px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font: 700 13px/1.2 var(--font-ja); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.shelf-jump button small { font: 600 11px/1 var(--font-ui); color: var(--faint); }
+.shelf-jump button:active { background: var(--cell-ja); }
+@media (hover: hover) { .shelf-jump button:hover { border-color: var(--line-strong); } }
 .shelf > summary { list-style: none; display: flex; align-items: baseline; gap: 8px; padding: 6px 4px 8px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .shelf > summary::-webkit-details-marker { display: none; }
 .shelf > summary::before { content: '▸'; font: 700 11px/1 var(--font-ui); color: var(--faint); transition: transform .15s; }
