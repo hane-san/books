@@ -1,0 +1,27 @@
+window.STORY_SECTIONS=window.STORY_SECTIONS||{};
+window.STORY_SECTIONS['romeo:013']={id:'013',rows:[
+[String.raw`パリス　其炬火をおこせ。彼方へ往て、つッと離れてゐい。`,String.raw`Give me the torch, then go some distance away.`],
+[String.raw`パリス　人が來たといふ知らせに、口笛を吹かうぞ。`,String.raw`If anyone comes, whistle to warn me.`],
+[String.raw`パリス　和女への夜毎の手向は、かうして花を撒いて泣くことぢゃわい。`,String.raw`Every night I'll bring flowers and mourn for you here.`],
+[String.raw`パリス　何者であらう、今頃此邊へ彷徨うて、俺が眞情の囘向をば妨げをる。`,String.raw`Who's coming here at this hour to interrupt me?`],
+[String.raw`ロミオ　其鶴嘴と鐵梃を此方へ。こりゃ、此書状をば、明日早う父上へ屆けてくれ。`,String.raw`Give me the pickaxe and iron bar. Take this letter to my father **first thing tomorrow**.`],
+[String.raw`ロミオ　如何な事を見聞せうとも、悉く立離れ、予が仕事の妨碍をばすまいぞよ。`,String.raw`Whatever you see or hear, **stay well away and don't interfere**.`],
+[String.raw`ロミオ　若し疑うて立戻り、予が所行を窺ひなど致さうなら、汝を殺すぞよ。`,String.raw`If you come back and spy on me, I will kill you.`],
+[String.raw`バルターザー　立去りまする、お妨碍は仕りませぬ。`,String.raw`I'll leave you alone and won't interfere.`],
+[String.raw`バルタ　ま、此邊にかくれてゐよう。お顏の色も心懸り、お心の中も疑はしい。`,String.raw`But I'll stay nearby. His face worries me, and **I don't trust the state he's in**.`],
+[String.raw`パリス　ありゃ追放されたモンタギューめぢゃ。彼奴が從兄を殺したゆゑ、美しい戀人が愁歎の餘りにお死にゃった。`,String.raw`That's the banished Montague. Juliet died of grief after he killed her cousin.`],
+[String.raw`パリス　こゝへ來をったは、死骸に侮辱を加へよう爲でがな。`,String.raw`He must have come here to desecrate the bodies.`],
+[String.raw`パリス　破廉恥な所行を止めい。引立つる、尋常に從いて來い。`,String.raw`Stop what you're doing. You're under arrest. Come with me.`],
+[String.raw`ロミオ　生きてをられぬ身ぢゃ。なればこそ此墓へは來た。`,String.raw`I don't intend to live. That's why I've come here.`],
+[String.raw`ロミオ　命知らずの者に手出しをなさるな。早うお迯げなされ。`,String.raw`Don't provoke a desperate man. **Leave while you still can**.`],
+[String.raw`ロミオ　予を腹立たせて、又の罪惡を犯させて下さるな。`,String.raw`Don't force me into another crime.`],
+[String.raw`ロミオ　予は自分よりも足下を可愛しう思うてゐる、予は自殺をしようと覺悟して此處へ來た者である。`,String.raw`I'm more concerned for your life than my own. I came here intending to die.`],
+[String.raw`パリス　どう頼まうとも聽かぬわい。重罪人として引立つるは。`,String.raw`I won't listen. I'm taking you in as a criminal.`],
+[String.raw`ロミオ　では俺を怒らす氣か？　ならば、覺悟せい！`,String.raw`Then **you leave me no choice**. Defend yourself.`],
+[String.raw`パリス　仁情があるなら廟を開いてヂュリエットと一しょに埋めてくれい。`,String.raw`If you have any mercy, lay me in the tomb beside Juliet.`],
+[String.raw`ロミオ　おゝ、承引したぞ。`,String.raw`I will.`],
+[String.raw`ロミオ　マーキューシオーの親戚のパリス殿ぢゃ！`,String.raw`Paris — Mercutio's kinsman.`],
+[String.raw`ロミオ　薄運の名簿の裡に、俺と並べ書にせられた足下ぢゃ！`,String.raw`You and I have both been written into the same book of misfortune.`],
+[String.raw`ロミオ　予が今埋めて進ぜよう名譽の墓に。`,String.raw`I'll lay you in an honoured grave.`],
+[String.raw`ロミオ　墓か？　いや々、こりゃ墓ではない、明り窓ぢゃ。ヂュリエットが居るゆゑに、此窖が光り輝く宴席とも見ゆるわい。`,String.raw`A grave? No — with Juliet here, the darkness almost seems lit from within.`]
+]};

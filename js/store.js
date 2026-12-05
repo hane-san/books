@@ -1,0 +1,78 @@
+// 端末内保存（localStorage）。読書位置・設定・しおりはすべてここを通す。
+import { CONFIG } from './config.js';
+
+const NS = 'aozora:';
+
+function read(key, fallback) {
+  try {
+    const raw = localStorage.getItem(NS + key);
+    return raw == null ? fallback : JSON.parse(raw);
+  } catch (_) { return fallback; }
+}
+function write(key, value) {
+  try { localStorage.setItem(NS + key, JSON.stringify(value)); } catch (_) { /* 容量超過・プライベートモード */ }
+}
+
+const DEFAULT_SETTINGS = {
+  theme: 'auto',          // auto / paper / daylight / night
+  scale: 1,               // 文字サイズ倍率
+  rate: CONFIG.speech.defaultRate,
+  voice: '',              // voiceURI。空なら自動
+  follow: false,          // スクロール追従再生
+  continuous: false,      // 連続再生
+  wakeLock: false,        // 画面を消さない
+  spoilerGuard: true,     // メモのネタバレ防止
+  showSerial: true,       // 通し番号
+  showLocal: true,        // 章内番号
+  selectable: false,      // 文字選択（辞書引き）モード
+  autoOpenLast: true,     // 起動時に前回の本を開く
+  autoOffline: CONFIG.autoOfflineDefault,
+  seenHelp: false
+};
+
+export const store = {
+  settings() { return { ...DEFAULT_SETTINGS, ...read('settings', {}) }; },
+  setSetting(key, value) {
+    const s = { ...read('settings', {}), [key]: value };
+    write('settings', s);
+    return { ...DEFAULT_SETTINGS, ...s };
+  },
+
+  lastWork() { return read('lastWork', ''); },
+  setLastWork(id) { write('lastWork', id); },
+
+  // 読書位置: { s: 章ID, i: 章内の行index, f: 行内の位置(0-1), n: 通し番号, t: 時刻 }
+  position(workId) { return read(`pos:${workId}`, null); },
+  setPosition(workId, pos) {
+    write(`pos:${workId}`, { ...pos, t: Date.now() });
+    if (pos.n && pos.n > this.furthest(workId)) write(`far:${workId}`, pos.n);
+  },
+  furthest(workId) { return read(`far:${workId}`, 0); },
+
+  bookmarks(workId) { return read(`bm:${workId}`, []); },
+  toggleBookmark(workId, mark) {
+    const list = this.bookmarks(workId);
+    const at = list.findIndex(b => b.s === mark.s && b.i === mark.i);
+    if (at >= 0) list.splice(at, 1); else list.push({ ...mark, t: Date.now() });
+    list.sort((a, b) => (a.n || 0) - (b.n || 0));
+    write(`bm:${workId}`, list);
+    return at < 0; // true = 追加した
+  },
+  removeBookmark(workId, s, i) {
+    write(`bm:${workId}`, this.bookmarks(workId).filter(b => !(b.s === s && b.i === i)));
+  },
+
+  // 端末の引っ越し用：全部まとめて書き出し／読み込み
+  exportAll() {
+    const out = {};
+    for (let k = 0; k < localStorage.length; k++) {
+      const key = localStorage.key(k);
+      if (key && key.startsWith(NS)) out[key] = localStorage.getItem(key);
+    }
+    return JSON.stringify(out);
+  },
+  importAll(json) {
+    const data = JSON.parse(json);
+    Object.entries(data).forEach(([k, v]) => { if (k.startsWith(NS)) localStorage.setItem(k, v); });
+  }
+};

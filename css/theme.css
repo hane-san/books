@@ -1,0 +1,134 @@
+/* ============================================================
+   デザイン・トークン（見た目の調整はまずこのファイルで）
+   ------------------------------------------------------------
+   ・色、書体、文字サイズ、列の比率、余白はすべてここの変数。
+   ・app.css はこの変数だけを参照するので、ここを書き換えれば全体が変わる。
+   ・テーマは data-theme 属性で切替: paper（既定）/ daylight（屋外向け高コントラスト）/ night（夜行バス・機内）
+   ============================================================ */
+@import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap");
+
+:root {
+  /* ---- 書体 ---- */
+  --font-ja: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --font-en: "Source Serif 4", "Iowan Old Style", "Palatino", Georgia, serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+
+  /* ---- 本文サイズ（--scale は設定画面の A−/A+ で JS が変える） ---- */
+  --scale: 1;
+  --fs-ja: calc(15.5px * var(--scale));
+  --fs-en: calc(16.5px * var(--scale));
+  --lh-ja: 1.74;
+  --lh-en: 1.58;
+  --fs-no: 9px;           /* 番号ラベル */
+
+  /* ---- レイアウト ---- */
+  --col-ja: 43%;          /* 左（日本語）列の幅。右は残り */
+  --content-max: 980px;   /* 横向き・タブレットでの最大幅 */
+  --cell-pad-y: 15px;
+  --cell-pad-x: 11px;
+  --row-min: 72px;
+  --radius: 16px;
+  --bar-h: 50px;          /* 上バーの高さ（safe-area 除く） */
+  --nav-h: 58px;          /* 下バーの高さ（safe-area 除く） */
+  --memo-min: 150px;      /* メモ欄の最小幅（通常は英語列の手前まで） */
+  --memo-wide: 88vw;      /* メモ欄を広げたときの幅 */
+
+  /* ---- 色（paper：参考アプリの紙色ベース） ---- */
+  --bg: #f3eadf;
+  --bg-grad: linear-gradient(180deg, #eadbcb 0, #f6efe6 16rem, #f3eadf 100%);
+  --card: #fffaf3;
+  --cell-ja: #f8efe3;
+  --cell-en: #fffaf4;
+  --ink: #45342b;
+  --ink-en: #3f3029;
+  --muted: #8a7466;
+  --faint: #b3a194;
+  --line: #dcc8b6;
+  --line-strong: #cbb19c;
+  --accent: #5a4034;      /* バー・主要ボタン */
+  --accent-ink: #fff8ef;
+  --chunk: #7b4e35;       /* 英語の太字チャンク */
+  --chunk-mark: rgba(160, 111, 81, .16);
+  --heading-bg: #ecdfd2;
+  --heading-ink: #6b4f40;
+  --playing-bg: #eef3f1;
+  --playing-ring: #78929e; /* 再生中の縁取り（UKブルーグレー） */
+  --anchor-mark: #a06f51;  /* 追従モードの「読んでいる行」マーカー */
+  --bar-bg: rgba(250, 244, 236, .94);
+  --bar-ink: #5a4034;
+  --sheet-bg: #fffaf4;
+  --memo-bg: #fbf5ec;
+  --shadow: 0 14px 40px rgba(81, 55, 42, .10);
+  --on-chip: #7c948a;
+  color-scheme: light;
+}
+
+/* 屋外の直射日光でも読めるよう、白地・高コントラスト */
+:root[data-theme="daylight"] {
+  --bg: #ffffff;
+  --bg-grad: none;
+  --card: #ffffff;
+  --cell-ja: #f6f6f4;
+  --cell-en: #ffffff;
+  --ink: #111111;
+  --ink-en: #0d0d0d;
+  --muted: #555555;
+  --faint: #8a8a8a;
+  --line: #d4d4d4;
+  --line-strong: #b5b5b5;
+  --accent: #1d2a44;
+  --accent-ink: #ffffff;
+  --chunk: #8a3a12;
+  --chunk-mark: rgba(160, 80, 30, .14);
+  --heading-bg: #eceef2;
+  --heading-ink: #1d2a44;
+  --playing-bg: #e8f0f7;
+  --playing-ring: #2f5d8a;
+  --anchor-mark: #2f5d8a;
+  --bar-bg: rgba(255, 255, 255, .96);
+  --bar-ink: #1d2a44;
+  --sheet-bg: #ffffff;
+  --memo-bg: #f7f7f5;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .10);
+  --on-chip: #2f5d8a;
+}
+
+/* 夜行バス・機内：暗い暖色、まぶしくない文字色 */
+:root[data-theme="night"] {
+  --bg: #17130f;
+  --bg-grad: none;
+  --card: #1e1914;
+  --cell-ja: #1f1a15;
+  --cell-en: #231d17;
+  --ink: #d9cbbb;
+  --ink-en: #e1d4c4;
+  --muted: #9a8a7a;
+  --faint: #6f6255;
+  --line: #3a3027;
+  --line-strong: #4a3d31;
+  --accent: #c9a27f;
+  --accent-ink: #1a140f;
+  --chunk: #e2b58b;
+  --chunk-mark: rgba(226, 181, 139, .14);
+  --heading-bg: #2a221b;
+  --heading-ink: #d4b598;
+  --playing-bg: #1f2a2c;
+  --playing-ring: #6f97a6;
+  --anchor-mark: #c9a27f;
+  --bar-bg: rgba(25, 20, 16, .94);
+  --bar-ink: #e2cdb5;
+  --sheet-bg: #211b16;
+  --memo-bg: #1c1713;
+  --shadow: 0 14px 40px rgba(0, 0, 0, .45);
+  --on-chip: #6f97a6;
+  color-scheme: dark;
+}
+
+/* 小さい画面 */
+@media (max-width: 380px) {
+  :root { --cell-pad-x: 9px; --fs-ja: calc(14.5px * var(--scale)); --fs-en: calc(15.5px * var(--scale)); }
+}
+/* タブレット・横向き */
+@media (min-width: 760px) {
+  :root { --col-ja: 44%; --cell-pad-y: 18px; --cell-pad-x: 18px; --fs-ja: calc(17px * var(--scale)); --fs-en: calc(18px * var(--scale)); --fs-no: 10px; }
+}

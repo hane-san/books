@@ -1,0 +1,16 @@
+{
+  "name": "Aozora Reader — 青空文庫 × British English",
+  "short_name": "Aozora",
+  "description": "青空文庫の作品を、日本語原文と読みやすいイギリス英語の対訳ブロックで読む旅行向けリーダー。",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3eadf",
+  "theme_color": "#5a4034",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

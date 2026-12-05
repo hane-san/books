@@ -1,0 +1,197 @@
+#!/usr/bin/env node
+// 青空文庫テキスト → ブロック（1文1行）の下書きファイル
+// ------------------------------------------------------------
+// 使い方:
+//   node tools/aozora-split.mjs <青空文庫の .txt または .html> --id <作品ID> [--rows 40] [--dry]
+//
+//   --id    : 作品ID（data/works/<id>/ に 001.js, 002.js … を書き出す）
+//   --rows  : 1章ファイルあたりの目安ブロック数（既定 40）。見出しがある作品は見出しの手前で区切る
+//   --out   : 出力先フォルダ（既定 data/works/<id>）
+//   --dry   : 書き出さずに分割結果の統計と先頭だけ表示
+//   --force : 既存ファイルを上書き
+//
+// 出力は英語欄が空の下書き。英語は docs/prompt-template.md の手順で埋める。
+// 区切りのルールは docs/conversion-rules.md（参考アプリ English through Stories と同じ）。
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+// ---- 引数 ---------------------------------------------------------------
+const args = process.argv.slice(2);
+const opt = (name, fallback) => {
+  const i = args.indexOf(`--${name}`);
+  return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : fallback;
+};
+const flag = (name) => args.includes(`--${name}`);
+const VALUE_OPTS = new Set(['--id', '--rows', '--out']);
+const input = args.filter((a, i) => !a.startsWith('--') && !VALUE_OPTS.has(args[i - 1]))[0];
+
+// ---- 文字コード -----------------------------------------------------------
+export function decode(buf) {
+  if (buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf) return buf.subarray(3).toString('utf8');
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+  catch { return new TextDecoder('shift_jis').decode(buf); } // 青空文庫の配布 txt は Shift_JIS
+}
+
+// ---- 漢数字 → 算用数字 ------------------------------------------------------
+const KD = { 〇: 0, 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+export function kanjiToNumber(s) {
+  let total = 0, cur = 0;
+  for (const c of s) {
+    if (c in KD) cur = cur * 10 + KD[c];
+    else if (c === '十') { total += (cur || 1) * 10; cur = 0; }
+    else if (c === '百') { total += (cur || 1) * 100; cur = 0; }
+    else if (c === '千') { total += (cur || 1) * 1000; cur = 0; }
+    else return NaN;
+  }
+  return total + cur;
+}
+const KANJI_NUM = /^[〇一二三四五六七八九十百千]+$/;
+
+// ---- 前処理：青空文庫の記法を落とす ------------------------------------------
+export function cleanAozoraText(text) {
+  let lines = text.replace(/\r\n?/g, '\n').split('\n');
+  // 冒頭の表題・著者名と「【テキスト中に現れる記号について】」ブロックを除く
+  const dashIdx = lines.map((l, i) => /^-{20,}\s*$/.test(l) ? i : -1).filter(i => i >= 0);
+  const meta = { title: lines[0]?.trim() || '', author: lines[1]?.trim() || '' };
+  if (dashIdx.length >= 2) lines = lines.slice(dashIdx[1] + 1);
+  else lines = lines.slice(2);
+  // 末尾の底本情報を除く
+  const tail = lines.findIndex(l => /^底本[：:]/.test(l));
+  if (tail >= 0) lines = lines.slice(0, tail);
+
+  let gaiji = 0;
+  const out = lines.map(l => {
+    l = l.replace(/※［＃[^］]*］/g, () => { gaiji++; return '〓'; }); // 外字
+    l = l.replace(/［＃[^］]*］/g, '');   // 注記（字下げ・見出し指定など）
+    l = l.replace(/《[^》]*》/g, '');     // ルビ
+    l = l.replace(/｜/g, '');             // ルビの親文字指定
+    l = l.replace(/^[\s　]+|[\s　]+$/g, ''); // 字下げの全角空白
+    return l;
+  });
+  return { meta, lines: out, gaiji };
+}
+
+export function cleanAozoraHtml(html) {
+  let gaiji = 0;
+  const body = (html.match(/<div class="main_text">([\s\S]*?)<div class="bibliographical_information">/) || [, html])[1];
+  const text = body
+    .replace(/<rp>[\s\S]*?<\/rp>|<rt>[\s\S]*?<\/rt>/g, '')
+    .replace(/<img[^>]*class="gaiji"[^>]*>/g, () => { gaiji++; return '〓'; })
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|h\d)>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const title = (html.match(/<h1 class="title">([^<]*)/) || [, ''])[1];
+  const author = (html.match(/<h2 class="author">([^<]*)/) || [, ''])[1];
+  return { meta: { title, author }, lines: text.split('\n').map(l => l.replace(/^[\s　]+|[\s　]+$/g, '')), gaiji };
+}
+
+// ---- 文の区切り（ブロック化のルール） ------------------------------------------
+// ・地の文は「。」で1ブロック。
+// ・括弧（「」『』（）など）の中の「。」では切らない → 会話文は「…。」と言った。まで1ブロック。
+// ・括弧の外の「！」「？」は、直後が全角空白か行末のときだけ文末とみなす。
+// ・閉じ括弧の直後に次の開き括弧が来たら、そこで切る（「…」「…」）。
+// ・段落（改行）の終わりは必ずブロックの終わり。
+const OPEN = '「『（(〔［【〈“';
+const CLOSE = '」』）)〕］】〉”';
+export function splitSentences(para) {
+  const out = [];
+  let buf = '', depth = 0;
+  const chars = [...para];
+  for (let i = 0; i < chars.length; i++) {
+    const c = chars[i], next = chars[i + 1] ?? '';
+    if (depth === 0 && buf === '' && (c === '　' || c === ' ')) continue; // 文頭の空白
+    buf += c;
+    if (OPEN.includes(c)) depth++;
+    else if (CLOSE.includes(c)) {
+      depth = Math.max(0, depth - 1);
+      if (depth === 0 && OPEN.includes(next)) { out.push(buf); buf = ''; }
+      continue;
+    }
+    if (depth > 0) continue;
+    if (c === '。') {
+      // 「。」の後ろに閉じ記号（）』など）が続く場合は取り込んでから切る
+      while (chars[i + 1] && CLOSE.includes(chars[i + 1])) buf += chars[++i];
+      out.push(buf); buf = '';
+    } else if ((c === '！' || c === '？') && (next === '　' || next === '' )) {
+      out.push(buf); buf = '';
+    }
+  }
+  if (buf.trim()) out.push(buf);
+  return out.map(s => s.trim()).filter(Boolean);
+}
+
+// ---- 段落 → 行 → 章ファイル ------------------------------------------------
+export function toRows(lines) {
+  const rows = [];   // [ja, en]
+  const paraEnds = new Set(); // 段落の最後の行の index（章の区切り候補）
+  for (const line of lines) {
+    if (!line) continue;
+    if (KANJI_NUM.test(line)) { // 章番号だけの行 → 見出し行
+      rows.push([line, String(kanjiToNumber(line))]);
+      paraEnds.add(rows.length - 1);
+      continue;
+    }
+    for (const s of splitSentences(line)) rows.push([s, '']);
+    paraEnds.add(rows.length - 1);
+  }
+  return { rows, paraEnds };
+}
+
+export function toSections(rows, paraEnds, target = 40) {
+  const hasHeadings = rows.some(([ja, en]) => KANJI_NUM.test(ja) && /^\d+$/.test(en));
+  const sections = [];
+  let cur = [];
+  rows.forEach((row, i) => {
+    const isHead = KANJI_NUM.test(row[0]) && /^\d+$/.test(row[1]);
+    const playable = cur.filter(r => !(KANJI_NUM.test(r[0]) && /^\d+$/.test(r[1]))).length;
+    if (hasHeadings && isHead && playable >= target * 0.75) { sections.push(cur); cur = []; }
+    cur.push(row);
+    if (!hasHeadings && paraEnds.has(i) && cur.length >= target) { sections.push(cur); cur = []; }
+  });
+  if (cur.length) {
+    // 最後が極端に短ければ直前にくっつける
+    if (sections.length && cur.length < target * 0.3) sections[sections.length - 1].push(...cur);
+    else sections.push(cur);
+  }
+  return sections;
+}
+
+function sectionFile(id, sid, rows) {
+  const body = rows.map(([ja, en]) => `[${JSON.stringify(ja)},${JSON.stringify(en)}]`).join(',\n');
+  return `window.STORY_SECTIONS=window.STORY_SECTIONS||{};\nwindow.STORY_SECTIONS['${id}:${sid}']={id:'${sid}',rows:[\n${body}\n]};\n`;
+}
+
+// ---- 実行 ---------------------------------------------------------------
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  const id = opt('id');
+  if (!input || !id) {
+    console.error('使い方: node tools/aozora-split.mjs <file.txt|file.html> --id <作品ID> [--rows 40] [--dry] [--force]');
+    process.exit(1);
+  }
+  const raw = decode(fs.readFileSync(input));
+  const isHtml = /\.x?html?$/i.test(input) || /<html/i.test(raw.slice(0, 500));
+  const { meta, lines, gaiji } = isHtml ? cleanAozoraHtml(raw) : cleanAozoraText(raw);
+  const { rows, paraEnds } = toRows(lines);
+  const sections = toSections(rows, paraEnds, Number(opt('rows', 40)));
+  const outDir = path.resolve(opt('out', path.join(ROOT, 'data/works', id)));
+
+  console.log(`表題: ${meta.title} / 著者: ${meta.author}`);
+  console.log(`ブロック ${rows.length} 行（見出し含む） → 章ファイル ${sections.length} 個 / 外字 ${gaiji} 箇所（〓に置換）`);
+  if (flag('dry')) {
+    rows.slice(0, 15).forEach((r, i) => console.log(String(i + 1).padStart(3), r[0]));
+    process.exit(0);
+  }
+  fs.mkdirSync(outDir, { recursive: true });
+  const ids = sections.map((_, i) => String(i + 1).padStart(3, '0'));
+  for (const [i, rowsOf] of sections.entries()) {
+    const file = path.join(outDir, `${ids[i]}.js`);
+    if (fs.existsSync(file) && !flag('force')) { console.error(`${file} が既にあります（--force で上書き）`); process.exit(1); }
+    fs.writeFileSync(file, sectionFile(id, ids[i], rowsOf));
+  }
+  console.log(`書き出し: ${path.relative(ROOT, outDir)}/001.js 〜 ${ids.at(-1)}.js`);
+  console.log(`\ndata/catalog.js に追加する例:\n  { id: '${id}', icon: '📖', title: '${meta.title}', enTitle: '', author: '${meta.author}', authorEn: '', sections: range(${sections.length}) },`);
+}
