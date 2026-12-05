@@ -16,6 +16,8 @@ let chosenURI = '';
 let rate = CONFIG.speech.defaultRate;
 let generation = 0;      // speak/stop のたびに増やし、古い onend を無視する
 let speaking = false;
+let current = null;       // 話している発話への参照（Chrome は参照が切れると onend を落とすことがある）
+let unlockInFlight = false;
 const failed = new Set(); // この起動中に鳴らなかった声（voiceURI）
 const listeners = new Set();
 const emit = (ev) => listeners.forEach(fn => fn(ev));
@@ -35,6 +37,10 @@ if (synth) {
     refreshVoices();
   }, 250);
 }
+// アプリに戻ってきたとき、一時停止のまま固まっていたら再開
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') { try { if (synth?.paused) synth.resume(); } catch (_) {} }
+});
 addEventListener('online', () => { failed.clear(); emit({ type: 'voices' }); });
 addEventListener('offline', () => emit({ type: 'voices' }));
 
@@ -103,6 +109,10 @@ export const speech = {
     try {
       const u = new SpeechSynthesisUtterance(' ');
       u.volume = 0;
+      unlockInFlight = true;
+      u.onend = u.onerror = () => { unlockInFlight = false; };
+      setTimeout(() => { unlockInFlight = false; }, 1000);
+      current = u;
       synth.speak(u);
     } catch (_) {}
   },
@@ -119,8 +129,11 @@ export const speech = {
   speak(text, { onstart, onend, rate: rateOverride } = {}) {
     text = String(text ?? '').replace(/\*\*/g, '').trim();
     if (!synth || !text) { onend?.(false); return; }
-    const wasBusy = synth.speaking || synth.pending;
+    // 無音の解錠発話だけが残っている場合は待たない（iPhone で最初の1回をタップ操作の中で鳴らすため）
+    const wasBusy = (synth.speaking || synth.pending) && !unlockInFlight;
+    unlockInFlight = false;
     this.stop();
+    try { if (synth.paused) synth.resume(); } catch (_) {}   // 画面ロック・アプリ切替のあと一時停止のままになる端末がある
     const my = ++generation;
     let voice = this.currentVoice();
     // ネットの声は Chrome で約15秒を超えると止まるので、短めに区切る
@@ -137,15 +150,16 @@ export const speech = {
     const say = (part, retried) => {
       if (my !== generation) return;
       const u = new SpeechSynthesisUtterance(part);
-      let done = false, started = false, watchdog = 0;
+      let done = false, started = false, watchdog = 0, endDog = 0;
+      current = u;
       u.lang = CONFIG.speech.lang;
       u.rate = rateOverride || rate;
-      if (voice) { u.voice = voice; u.lang = voice.lang || u.lang; }
+      if (voice) { u.voice = voice; u.lang = langOf(voice) || u.lang; } // Android の「en_GB」は「en-GB」に直して渡す
 
       // ネットの声が鳴らない → 端末内の声で同じかたまりを読み直す
       const fallBack = (why) => {
         if (done) return;
-        done = true; clearTimeout(watchdog);
+        done = true; clearTimeout(watchdog); clearTimeout(endDog);
         const bad = voice;
         if (bad) failed.add(bad.voiceURI);
         const alt = this.localFallback(bad);
@@ -155,6 +169,7 @@ export const speech = {
           try { synth.cancel(); } catch (_) {}
           setTimeout(() => say(part, true), 60);
         } else {
+          emit({ type: 'error', why, voice: bad });   // 代わりの声もない（端末に英語の声がない・音声エンジンが止まっている）
           next();
         }
       };
@@ -162,7 +177,7 @@ export const speech = {
       u.onstart = () => { started = true; clearTimeout(watchdog); };
       u.onend = () => {
         if (done || my !== generation) return;
-        done = true; clearTimeout(watchdog);
+        done = true; clearTimeout(watchdog); clearTimeout(endDog);
         next();
       };
       u.onerror = (e) => {
@@ -172,9 +187,24 @@ export const speech = {
           fallBack(e.error);
           return;
         }
-        done = true; clearTimeout(watchdog);
+        done = true; clearTimeout(watchdog); clearTimeout(endDog);
         next();
       };
+      // 終わりの知らせ（onend）が来ないまま止まる端末がある（一部の Android など）→ 連続再生が途切れないように見張る
+      //   ・話し始めたあと、エンジンが「もう話していない」状態が2回続いたら終わったとみなす
+      //   ・それでも分からなければ、読み終わるはずの時間（＋余裕）を過ぎたら次へ
+      const expectMs = (part.length * 75) / (u.rate || 1) + CONFIG.speech.endGraceMs;
+      const t0 = performance.now();
+      let quiet = 0;
+      const checkEnd = () => {
+        if (done || my !== generation) return;
+        const busy = synth.speaking || synth.pending;
+        quiet = started && !busy && !synth.paused ? quiet + 1 : 0;
+        const overdue = performance.now() - t0 > (busy ? expectMs * 3 : expectMs);
+        if (quiet >= 2 || overdue) { done = true; clearTimeout(watchdog); next(); return; }
+        endDog = setTimeout(checkEnd, 700);
+      };
+      endDog = setTimeout(checkEnd, 700);
       // 圏外のネット音声はエラーも出さずに黙ることがある → しばらく始まらなければ切り替え
       if (voice && !isLocal(voice)) {
         watchdog = setTimeout(() => { if (!started && my === generation) fallBack('timeout'); }, CONFIG.speech.networkStartMs);
@@ -184,7 +214,7 @@ export const speech = {
 
     const next = () => {
       if (my !== generation) return;
-      if (idx >= parts.length) { finish(); return; }
+      if (idx >= parts.length) { current = null; finish(); return; }
       say(parts[idx++], false);
     };
 

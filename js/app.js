@@ -15,10 +15,11 @@ import { initSheets, openSheet, closeSheet, sheetOpen, openToc, openRowMenu, ope
 import { renderLibrary } from './library.js';
 import { registerSW, isWorkSaved, saveWork } from './offline.js';
 import { overlays } from './overlays.js';
-import { platform, applyPlatformAttrs } from './platform.js';
+import { platform, applyPlatformAttrs, lockPortrait } from './platform.js';
 
 const $ = (s) => document.querySelector(s);
 applyPlatformAttrs(); // <html data-os data-input>：CSS で端末ごとに出し分ける
+lockPortrait();
 
 // ============================================================
 // 設定の反映
@@ -141,8 +142,13 @@ attachGestures($('#reader'), {
 });
 
 // ネット経由の声が鳴らず端末の声に切り替えたとき（1回だけ知らせる）
-let toldFallback = false;
+let toldFallback = false, toldError = false;
 speech.onChange((ev) => {
+  if (ev.type === 'error' && !toldError) {
+    toldError = true;
+    toast('読み上げできませんでした。端末にイギリス英語の声が入っているか、設定（Aa）の「声」をご確認ください', { action: '設定', onAction: () => openSettings(), ms: 6000 });
+    return;
+  }
   if (ev.type !== 'fallback' || toldFallback) return;
   toldFallback = true;
   toast(`ネット経由の声が使えないので、端末の声（${speech.label(ev.to)}）で読みます`);

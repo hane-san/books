@@ -18,8 +18,11 @@ let onCloseFn = null;
 // ============================================================
 export function openSheet(title, html, { onClose, onMount } = {}) {
   $('#sheetTitle').textContent = title;
-  $('#sheetBody').innerHTML = html;
-  $('#sheetBody').scrollTop = 0;
+  // 中身の入れ物を毎回作り直す（前に開いたシートのクリック処理が残って、2回動くのを防ぐ）
+  const oldBody = $('#sheetBody'), body = oldBody.cloneNode(false);
+  oldBody.replaceWith(body);
+  body.innerHTML = html;
+  body.scrollTop = 0;
   const sheet = $('#sheet'), back = $('#sheetBackdrop');
   sheet.hidden = false; back.hidden = false;
   requestAnimationFrame(() => { sheet.classList.add('show'); back.classList.add('show'); });

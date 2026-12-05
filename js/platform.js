@@ -21,6 +21,13 @@ export const platform = {
   get os() { return this.ios ? 'ios' : this.android ? 'android' : this.mac ? 'mac' : this.windows ? 'windows' : 'other'; }
 };
 
+// スマホは縦向きで固定（Android のインストール版は manifest でも固定。ブラウザ・iPhone では効かないので CSS で案内）
+export function lockPortrait() {
+  const phone = Math.min(screen.width, screen.height) < 600 && matchMedia('(pointer: coarse)').matches;
+  if (!phone || !install.standalone) return;
+  try { screen.orientation?.lock?.('portrait').catch(() => {}); } catch (_) {}
+}
+
 export function applyPlatformAttrs() {
   const root = document.documentElement;
   root.dataset.os = platform.os;

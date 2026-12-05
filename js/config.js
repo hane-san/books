@@ -15,7 +15,8 @@ export const CONFIG = {
     gapMs: 260,                         // 連続再生で次の文に移るまでの間
     maxChunk: 220,                      // これより長い文は文単位に分けて読む（Chrome の途中停止対策）
     maxChunkNetwork: 160,               // ネット経由の声は約15秒で止まることがあるので、さらに短く
-    networkStartMs: 3500,               // ネットの声がこの時間内に鳴り始めなければ端末の声に切り替える
+    networkStartMs: 3500,
+    endGraceMs: 3000,                   // 読み終わりの知らせが来ない端末向け：想定の長さ＋この時間で次の文へ               // ネットの声がこの時間内に鳴り始めなければ端末の声に切り替える
     // 声のおすすめ順（前ほど優先。実際は「en-GB か・自然さ・圏外で鳴るか」と合わせて点数で選ぶ。設定画面で手動選択も可）
     //   iPhone・Mac：Daniel / Serena / Kate（Enhanced・Premium は設定 → アクセシビリティ → 読み上げコンテンツ → 声 で追加）
     //   Edge：Microsoft ◯◯ Online (Natural)（ネット経由・とても自然）

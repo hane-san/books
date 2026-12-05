@@ -324,3 +324,16 @@ svg { width: 22px; height: 22px; flex: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---- スマホは縦向き専用（タブレット・PC は横でも使える） ---- */
+.rotate-hint { display: none; }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .rotate-hint {
+    display: grid; place-items: center; position: fixed; inset: 0; z-index: 1000;
+    background: var(--bg); color: var(--ink); text-align: center; padding: 24px;
+  }
+  .rotate-hint div { display: grid; gap: 10px; justify-items: center; }
+  .rotate-icon { font-size: 44px; display: inline-block; }
+  .rotate-hint strong { font: 700 18px/1.4 var(--font-ja); }
+  .rotate-hint small { font: 500 12.5px/1.6 var(--font-ui); color: var(--muted); max-width: 30em; }
+}
