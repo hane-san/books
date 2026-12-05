@@ -23,6 +23,11 @@ Claude が claude/〇〇 ブランチに push
    自動マージは Actions のボットが main に直接 push するので、「PR 必須」の規則を付けると止まる。
    付けるときは、ルールの例外（Bypass list）に GitHub Actions を入れるか、相談してください。
 
+## 公開されたか確かめる
+
+Actions タブで、`auto-merge`（取り込み）→ `pages build and deployment`（公開）の順に緑のチェックが付けば完了。
+アプリは次に開いたときに新しい版を読み込み、画面下に「新しい版を取り込みました」と出たら「再読み込み」を押す（または開き直す）。
+
 ## 止めたい・戻したいとき
 
 - **自動マージを一時停止**：Actions タブ → 左の *auto-merge* → 右上の ⋯ → *Disable workflow*（再開は *Enable workflow*）。

@@ -1,5 +1,5 @@
 # 自動マージ：claude/ で始まるブランチに push されたら、検査が通ったものを main へ取り込む。
-# main が更新されると GitHub Pages（https://hane-san.github.io/books/）が作り直される。
+# main が更新されると GitHub Pages（https://hane-san.github.io/books/）が自動で作り直される（pages build and deployment）。
 #
 # 取り込みたくない push は、コミットの件名（1行目）に [wip] か [no-merge] を入れる。
 # 自動マージを止めたいとき：GitHub の Actions タブ → auto-merge → ⋯ → Disable workflow。
@@ -23,7 +23,6 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
-      pages: write
     steps:
       - name: 取り込むか判定（コミットの件名＝1行目に [wip] / [no-merge] があれば取り込まない）
         id: gate
@@ -76,10 +75,3 @@ jobs:
           fi
           git push origin HEAD:main
           echo "### main に取り込みました: \`$BRANCH\` → \`$(git rev-parse --short HEAD)\`" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: GitHub Pages の作り直しを依頼（Actions からの push で自動ビルドが動かない場合の保険）
-        if: steps.gate.outputs.go == 'true'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
