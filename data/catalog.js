@@ -54,6 +54,27 @@ return [
     aozora: 'https://www.aozora.gr.jp/cards/001155/card51354.html',
     sections: range(3)
   },
+  {
+    id: 'chekhov-trifle', shelf: 'ru', icon: '🍐', title: '小波瀾', enTitle: 'A Trifle from Life',
+    author: 'チェーホフ', authorEn: 'Anton Chekhov', translator: '神西清',
+    orig: 'Житейская мелочь', year: 1886,
+    aozora: 'https://www.aozora.gr.jp/cards/001155/card51353.html',
+    sections: range(3)
+  },
+  {
+    id: 'chekhov-talent', shelf: 'ru', icon: '🎨', title: '天才', enTitle: 'Talent',
+    author: 'チェーホフ', authorEn: 'Anton Chekhov', translator: '神西清',
+    orig: 'Талант', year: 1886,
+    aozora: 'https://www.aozora.gr.jp/cards/001155/card52293.html',
+    sections: range(2)
+  },
+  {
+    id: 'chekhov-trousseau', shelf: 'ru', icon: '🧵', title: '嫁入り支度', enTitle: 'The Trousseau',
+    author: 'チェーホフ', authorEn: 'Anton Chekhov', translator: '神西清',
+    orig: 'Приданое', year: 1883,
+    aozora: 'https://www.aozora.gr.jp/cards/001155/card51293.html',
+    sections: range(3)
+  },
   // ---- ゴーゴリ ----
   {
     id: 'overcoat', shelf: 'ru', icon: '🧥', title: '外套', enTitle: 'The Overcoat',
