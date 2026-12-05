@@ -7,6 +7,8 @@ window.BOOKS_SHELVES = [
     note: '一話10〜20分ほどが中心。移動のあいまに一作ずつ。' },
   { id: 'eu', ja: 'ヨーロッパ短編', en: 'European Short Stories', byAuthor: true,
     note: 'カフカの掌編から、モーパッサン・アンデルセンの名作まで。' },
+  { id: 'jp', ja: '日本の短編', en: 'Japanese Short Stories', byAuthor: true,
+    note: '鴎外・芥川から賢治・南吉まで。教科書でおなじみの名作を英語と並べて。' },
   { id: 'trial', ja: '仮収録', en: 'Trial titles', collapsed: true,
     note: '参考アプリから移した動作確認用の作品です。' }
 ];
@@ -257,18 +259,93 @@ return [
     notes: 'data/works/andersen-matchgirl/notes.js'
   },
 
-  // ============ 仮収録（動作確認用） ============
+  // ============ 日本の短編 ============
+  // ---- 森鴎外 ----
   {
-    id: 'melos', shelf: 'trial', icon: '🏃', title: '走れメロス', enTitle: 'Run, Melos!',
-    author: '太宰治', authorEn: 'Osamu Dazai',
+    id: 'mori-takasebune', shelf: 'jp', icon: '🛶', title: '高瀬舟', enTitle: 'The Boat on the Takase',
+    author: '森鴎外', authorEn: 'Ogai Mori', year: 1916,
+    aozora: 'https://www.aozora.gr.jp/cards/000129/card45245.html',
+    sections: range(3),
+    notes: 'data/works/mori-takasebune/notes.js'
+  },
+  // ---- 芥川龍之介 ----
+  {
+    id: 'rashomon', shelf: 'jp', icon: '⛩️', title: '羅生門', enTitle: 'Rashomon',
+    author: '芥川龍之介', authorEn: 'Ryunosuke Akutagawa', year: 1915,
+    aozora: 'https://www.aozora.gr.jp/cards/000879/card127.html',
+    sections: range(5),
+    notes: 'data/works/rashomon/notes.js'
+  },
+  {
+    id: 'akutagawa-spider', shelf: 'jp', icon: '🕸️', title: '蜘蛛の糸', enTitle: 'The Spider’s Thread',
+    author: '芥川龍之介', authorEn: 'Ryunosuke Akutagawa', year: 1918,
+    aozora: 'https://www.aozora.gr.jp/cards/000879/card92.html',
+    sections: range(1),
+    notes: 'data/works/akutagawa-spider/notes.js'
+  },
+  {
+    id: 'akutagawa-mikan', shelf: 'jp', icon: '🍊', title: '蜜柑', enTitle: 'Tangerines',
+    author: '芥川龍之介', authorEn: 'Ryunosuke Akutagawa', year: 1919,
+    aozora: 'https://www.aozora.gr.jp/cards/000879/card43017.html',
+    sections: range(2),
+    notes: 'data/works/akutagawa-mikan/notes.js'
+  },
+  {
+    id: 'akutagawa-torokko', shelf: 'jp', icon: '🛤️', title: 'トロッコ', enTitle: 'The Truck',
+    author: '芥川龍之介', authorEn: 'Ryunosuke Akutagawa', year: 1922,
+    aozora: 'https://www.aozora.gr.jp/cards/000879/card43016.html',
+    sections: range(3),
+    notes: 'data/works/akutagawa-torokko/notes.js'
+  },
+  // ---- 宮沢賢治 ----
+  {
+    id: 'miyazawa-restaurant', shelf: 'jp', icon: '🍽️', title: '注文の多い料理店', enTitle: 'The Restaurant of Many Orders',
+    author: '宮沢賢治', authorEn: 'Kenji Miyazawa', year: 1924,
+    aozora: 'https://www.aozora.gr.jp/cards/000081/card43754.html',
+    sections: range(4),
+    notes: 'data/works/miyazawa-restaurant/notes.js'
+  },
+  // ---- 梶井基次郎 ----
+  {
+    id: 'kajii-lemon', shelf: 'jp', icon: '🍋', title: '檸檬', enTitle: 'Lemon',
+    author: '梶井基次郎', authorEn: 'Motojiro Kajii', year: 1925,
+    aozora: 'https://www.aozora.gr.jp/cards/000074/card424.html',
+    sections: range(3),
+    notes: 'data/works/kajii-lemon/notes.js'
+  },
+  // ---- 太宰治 ----
+  {
+    id: 'dazai-golden', shelf: 'jp', icon: '🌊', title: '黄金風景', enTitle: 'A Golden Landscape',
+    author: '太宰治', authorEn: 'Osamu Dazai', year: 1939,
+    aozora: 'https://www.aozora.gr.jp/cards/000035/card2257.html',
+    sections: range(2),
+    notes: 'data/works/dazai-golden/notes.js'
+  },
+  {
+    id: 'melos', shelf: 'jp', icon: '🏃', title: '走れメロス', enTitle: 'Run, Melos!',
+    author: '太宰治', authorEn: 'Osamu Dazai', year: 1940,
+    aozora: 'https://www.aozora.gr.jp/cards/000035/card1567.html',
     sections: range(12),
     notes: 'data/works/melos/notes.js'
   },
+  // ---- 中島敦 ----
   {
-    id: 'rashomon', shelf: 'trial', icon: '⛩️', title: '羅生門', enTitle: 'Rashomon',
-    author: '芥川龍之介', authorEn: 'Ryunosuke Akutagawa',
-    sections: range(5)
+    id: 'nakajima-sangetsuki', shelf: 'jp', icon: '🐅', title: '山月記', enTitle: 'The Moon over the Mountain',
+    author: '中島敦', authorEn: 'Atsushi Nakajima', year: 1942,
+    aozora: 'https://www.aozora.gr.jp/cards/000119/card624.html',
+    sections: range(4),
+    notes: 'data/works/nakajima-sangetsuki/notes.js'
   },
+  // ---- 新美南吉 ----
+  {
+    id: 'niimi-gon', shelf: 'jp', icon: '🦊', title: 'ごん狐', enTitle: 'Gon the Fox',
+    author: '新美南吉', authorEn: 'Nankichi Niimi', year: 1932,
+    aozora: 'https://www.aozora.gr.jp/cards/000121/card628.html',
+    sections: range(4),
+    notes: 'data/works/niimi-gon/notes.js'
+  },
+
+  // ============ 仮収録（動作確認用） ============
   {
     id: 'kokoro', shelf: 'trial', icon: '🫀', title: 'こころ', enTitle: 'Kokoro',
     author: '夏目漱石', authorEn: 'Natsume Soseki',

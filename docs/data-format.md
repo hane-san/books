@@ -64,7 +64,7 @@ window.STORY_SECTIONS['melos:001']={id:'001',rows:[
 | キー | 必須 | 内容 |
 |---|---|---|
 | `id` | ✓ | 英小文字のID（フォルダ名）。作者名を頭に（`chekhov-sleepy`） |
-| `shelf` |  | 棚の id（`window.BOOKS_SHELVES` で定義。`ru`＝ロシア短編） |
+| `shelf` |  | 棚の id（`window.BOOKS_SHELVES` で定義。`ru`＝ロシア短編、`eu`＝ヨーロッパ短編、`jp`＝日本の短編） |
 | `icon` |  | 本棚の絵文字 |
 | `title` / `enTitle` | ✓ | 作品名（日／英） |
 | `author` / `authorEn` |  | 著者名 |
