@@ -146,8 +146,8 @@ export function cleanAozoraHtml(html) {
 // ・括弧の外の「！」「？」は、直後が全角空白か行末のときだけ文末とみなす。
 // ・閉じ括弧の直後に次の開き括弧が来たら、そこで切る（「…」「…」）。
 // ・段落（改行）の終わりは必ずブロックの終わり。
-const OPEN = '「『（(〔［【〈“';
-const CLOSE = '」』）)〕］】〉”';
+const OPEN = '「『（(〔［【〈“≪«';
+const CLOSE = '」』）)〕］】〉”≫»';
 export function splitSentences(para) {
   const out = [];
   let buf = '', depth = 0;
@@ -160,6 +160,8 @@ export function splitSentences(para) {
     else if (CLOSE.includes(c)) {
       depth = Math.max(0, depth - 1);
       if (depth === 0 && OPEN.includes(next)) { out.push(buf); buf = ''; }
+      // 丸括弧だけで1文になっている注記（（…。））の後ろに地の文が続くときは、そこで切る
+      else if (depth === 0 && (c === '）' || c === ')') && chars[i - 1] === '。' && /^[（(]/.test(buf) && next) { out.push(buf); buf = ''; }
       continue;
     }
     if (depth > 0) continue;

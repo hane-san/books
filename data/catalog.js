@@ -4,7 +4,7 @@
 //   byAuthor: true なら棚の中を作者ごとの小見出しにする。collapsed: true なら最初は畳んでおく。
 window.BOOKS_SHELVES = [
   { id: 'ru', ja: 'ロシア短編', en: 'Russian Short Stories', byAuthor: true,
-    note: '一話10〜40分ほど。移動のあいまに一作ずつ。' },
+    note: '一話10〜20分ほどが中心。移動のあいまに一作ずつ。' },
   { id: 'trial', ja: '仮収録', en: 'Trial titles', collapsed: true,
     note: '参考アプリから移した動作確認用の作品です。' }
 ];
@@ -75,6 +75,13 @@ return [
     aozora: 'https://www.aozora.gr.jp/cards/001155/card51293.html',
     sections: range(3)
   },
+  {
+    id: 'chekhov-boys', shelf: 'ru', icon: '🧭', title: '少年たち', enTitle: 'Boys',
+    author: 'チェーホフ', authorEn: 'Anton Chekhov', translator: '神西清',
+    orig: 'Мальчики', year: 1887,
+    aozora: 'https://www.aozora.gr.jp/cards/001155/card51352.html',
+    sections: range(3)
+  },
   // ---- ゴーゴリ ----
   {
     id: 'overcoat', shelf: 'ru', icon: '🧥', title: '外套', enTitle: 'The Overcoat',
@@ -106,6 +113,13 @@ return [
     orig: 'То, чего не было', year: 1882,
     aozora: 'https://www.aozora.gr.jp/cards/000340/card48129.html',
     sections: range(2)
+  },
+  {
+    id: 'garshin-attalea', shelf: 'ru', icon: '🌴', title: 'アッタレーア・プリンケプス', enTitle: 'Attalea Princeps',
+    author: 'ガルシン', authorEn: 'Vsevolod Garshin', translator: '神西清',
+    orig: 'Attalea princeps', year: 1880,
+    aozora: 'https://www.aozora.gr.jp/cards/000340/card48128.html',
+    sections: range(3)
   },
 
   // ============ 仮収録（動作確認用） ============

@@ -70,13 +70,16 @@ async function bookItem(w, shelf) {
   const done = num.total && far >= num.total;
   const saved = await isWorkSaved(w);
   const min = readingMinutes(w);
-  const sub = [w.enTitle, shelf.byAuthor ? (w.translator ? `${w.translator} 訳` : '') : authorLine(w)].filter(Boolean).join(' ・ ');
+  // 訳者名が「神西清／訳」のように泣き別れしないよう、まとまりごとに折り返し禁止にする
+  const who = shelf.byAuthor ? (w.translator ? `${w.translator} 訳` : '') : authorLine(w);
+  const sub = [w.enTitle ? escapeHtml(w.enTitle) : '', who ? `<span class="nowrap">${escapeHtml(who)}</span>` : '']
+    .filter(Boolean).join(' ・ ');
   const meta = pos ? `${pct}%` : [min ? `約${min}分` : '', `${num.total}文`].filter(Boolean).join('・');
   return `<li><button type="button" class="book" data-open="${w.id}">
       <span class="book-emoji">${escapeHtml(w.icon || '📖')}</span>
       <span>
         <span class="book-title">${escapeHtml(w.title)}</span>
-        <span class="book-sub">${escapeHtml(sub)}</span>
+        <span class="book-sub">${sub}</span>
         <span class="book-meta"><span class="book-bar"><i style="width:${pct}%"></i></span>${meta}</span>
       </span>
       <span class="book-side">${done ? '<span class="badge done">読了</span>' : ''}${saved ? '<span class="badge ok"><svg><use href="#i-offline"/></svg>保存済</span>' : ''}</span>

@@ -3,7 +3,10 @@
 青空文庫の作品を、**日本語原文（左）と読みやすいイギリス英語（右）** の1文ずつのブロックで読む、旅行中の読書に特化したリーダーです。
 参考アプリ [English through Stories](https://hane-san.github.io/BizEnglish/) と同じ区切り・翻訳ルールで作っています。
 
-> 現在の収録6作品（走れメロス・羅生門・こころ・遠野物語・外套・ロミオとヂュリエット）は **動作確認用の仮収録** です。収録作品は追って決めます。
+## 収録作品
+
+- **ロシア短編**（本棚の最初の棚）：チェーホフ「ねむい」「かき」「富籤」「小波瀾」「天才」「嫁入り支度」「少年たち」、ドストエフスキー「百姓マレイ」「キリストのヨルカに召された少年」、ガルシン「夢がたり」「アッタレーア・プリンケプス」、ゴーゴリ「外套」。日本語は青空文庫の訳（神西清ほか）、英語はこのアプリ用の訳。
+- **仮収録**（畳んだ棚）：走れメロス・羅生門・こころ・遠野物語・ロミオとヂュリエット（参考アプリから移した動作確認用）。
 
 ## 使い方（読書画面）
 
@@ -62,6 +65,7 @@ data/index.generated.js 自動生成（通し番号・目次）
 data/works/<id>/        本文・メモ
 tools/build.mjs         データ検査＋インデックス生成＋オフライン版数更新
 tools/aozora-split.mjs  青空文庫テキスト → 1文ずつの下書き
+tools/fill-en.mjs       通し番号で英語を流し込む（作業表の書き出しも）
 docs/                   変換ルール・生成用プロンプト・データ形式
 ```
 
@@ -69,8 +73,8 @@ docs/                   変換ルール・生成用プロンプト・データ�
 
 [`docs/data-format.md`](docs/data-format.md) の手順どおり：
 
-1. `node tools/aozora-split.mjs <青空文庫.txt> --id <作品ID>` で1文ずつの下書き
-2. [`docs/prompt-template.md`](docs/prompt-template.md) のプロンプトで英語を埋める（ルールは [`docs/conversion-rules.md`](docs/conversion-rules.md)）
+1. `node tools/aozora-split.mjs <青空文庫.txt> --id <作品ID>` で1文ずつの下書き（外字は Unicode に自動変換）
+2. 英語を埋める：`node tools/fill-en.mjs <作品ID> --dump` の作業表に英訳を書いて `node tools/fill-en.mjs <作品ID> <英訳.tsv>`、または [`docs/prompt-template.md`](docs/prompt-template.md) のプロンプト（ルールは [`docs/conversion-rules.md`](docs/conversion-rules.md)）
 3. `data/catalog.js` に登録
 4. `node tools/build.mjs`（データを変えたら毎回）
 
