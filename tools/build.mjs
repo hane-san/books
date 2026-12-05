@@ -129,7 +129,7 @@ for (const work of catalog) {
               const keys = [item.ja, ...(item.aliases || [])].filter(Boolean);
               const hit = firstSeen.find(([, ja, en]) => keys.some(k => ja.includes(k) || en.replace(/\*\*/g, '').includes(k)));
               if (hit) out.notesFirst[item.ja] = hit[0];
-              else warn(W, `notes: 「${item.ja}」が本文に見つかりません（aliases を確認）`);
+              else if (item.from == null) warn(W, `notes: 「${item.ja}」が本文に見つかりません（aliases を確認）`);
             }
           }
         }

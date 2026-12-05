@@ -133,7 +133,7 @@ function itemHtml(item, here) {
 function renderBody() {
   const body = $('#memoBody');
   if (!notes) {
-    body.innerHTML = `<p class="memo-empty">この作品のメモはまだありません。<br><br>人名辞典などを <code>data/works/${escapeHtml(workId)}/notes.js</code> に置き、カタログに <code>notes</code> を書くとここに出ます。</p>`;
+    body.innerHTML = `<p class="memo-empty">この作品の人物・用語メモはまだありません。</p>`;
     return;
   }
   const settings = store.settings();

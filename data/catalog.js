@@ -38,49 +38,56 @@ return [
     author: 'チェーホフ', authorEn: 'Anton Chekhov', translator: '神西清',
     orig: 'Спать хочется', year: 1888,
     aozora: 'https://www.aozora.gr.jp/cards/001155/card51365.html',
-    sections: range(4)
+    sections: range(4),
+    notes: 'data/works/chekhov-sleepy/notes.js'
   },
   {
     id: 'chekhov-oysters', shelf: 'ru', icon: '🦪', title: 'かき', enTitle: 'Oysters',
     author: 'チェーホフ', authorEn: 'Anton Chekhov', translator: '神西清',
     orig: 'Устрицы', year: 1884,
     aozora: 'https://www.aozora.gr.jp/cards/001155/card51292.html',
-    sections: range(3)
+    sections: range(3),
+    notes: 'data/works/chekhov-oysters/notes.js'
   },
   {
     id: 'chekhov-lottery', shelf: 'ru', icon: '🎟️', title: '富籤', enTitle: 'The Lottery Ticket',
     author: 'チェーホフ', authorEn: 'Anton Chekhov', translator: '神西清',
     orig: 'Выигрышный билет', year: 1887,
     aozora: 'https://www.aozora.gr.jp/cards/001155/card51354.html',
-    sections: range(3)
+    sections: range(3),
+    notes: 'data/works/chekhov-lottery/notes.js'
   },
   {
     id: 'chekhov-trifle', shelf: 'ru', icon: '🍐', title: '小波瀾', enTitle: 'A Trifle from Life',
     author: 'チェーホフ', authorEn: 'Anton Chekhov', translator: '神西清',
     orig: 'Житейская мелочь', year: 1886,
     aozora: 'https://www.aozora.gr.jp/cards/001155/card51353.html',
-    sections: range(3)
+    sections: range(3),
+    notes: 'data/works/chekhov-trifle/notes.js'
   },
   {
     id: 'chekhov-talent', shelf: 'ru', icon: '🎨', title: '天才', enTitle: 'Talent',
     author: 'チェーホフ', authorEn: 'Anton Chekhov', translator: '神西清',
     orig: 'Талант', year: 1886,
     aozora: 'https://www.aozora.gr.jp/cards/001155/card52293.html',
-    sections: range(2)
+    sections: range(2),
+    notes: 'data/works/chekhov-talent/notes.js'
   },
   {
     id: 'chekhov-trousseau', shelf: 'ru', icon: '🧵', title: '嫁入り支度', enTitle: 'The Trousseau',
     author: 'チェーホフ', authorEn: 'Anton Chekhov', translator: '神西清',
     orig: 'Приданое', year: 1883,
     aozora: 'https://www.aozora.gr.jp/cards/001155/card51293.html',
-    sections: range(3)
+    sections: range(3),
+    notes: 'data/works/chekhov-trousseau/notes.js'
   },
   {
     id: 'chekhov-boys', shelf: 'ru', icon: '🧭', title: '少年たち', enTitle: 'Boys',
     author: 'チェーホフ', authorEn: 'Anton Chekhov', translator: '神西清',
     orig: 'Мальчики', year: 1887,
     aozora: 'https://www.aozora.gr.jp/cards/001155/card51352.html',
-    sections: range(3)
+    sections: range(3),
+    notes: 'data/works/chekhov-boys/notes.js'
   },
   // ---- ゴーゴリ ----
   {
@@ -88,7 +95,8 @@ return [
     author: 'ゴーゴリ', authorEn: 'Nikolai Gogol', translator: '平井肇',
     orig: 'Шинель', year: 1842,
     aozora: 'https://www.aozora.gr.jp/cards/000207/card357.html',
-    sections: range(15)
+    sections: range(15),
+    notes: 'data/works/overcoat/notes.js'
   },
 
   // ---- ドストエフスキー ----
@@ -97,14 +105,16 @@ return [
     author: 'ドストエフスキー', authorEn: 'Fyodor Dostoevsky', translator: '神西清',
     orig: 'Мужик Марей', year: 1876,
     aozora: 'https://www.aozora.gr.jp/cards/000363/card47043.html',
-    sections: range(2)
+    sections: range(2),
+    notes: 'data/works/dostoevsky-marey/notes.js'
   },
   {
     id: 'dostoevsky-yolka', shelf: 'ru', icon: '🎄', title: 'キリストのヨルカに召された少年', enTitle: "The Boy at Christ's Christmas Tree",
     author: 'ドストエフスキー', authorEn: 'Fyodor Dostoevsky', translator: '神西清',
     orig: 'Мальчик у Христа на ёлке', year: 1876,
     aozora: 'https://www.aozora.gr.jp/cards/000363/card47042.html',
-    sections: range(3)
+    sections: range(3),
+    notes: 'data/works/dostoevsky-yolka/notes.js'
   },
   // ---- ガルシン ----
   {
@@ -112,14 +122,16 @@ return [
     author: 'ガルシン', authorEn: 'Vsevolod Garshin', translator: '神西清',
     orig: 'То, чего не было', year: 1882,
     aozora: 'https://www.aozora.gr.jp/cards/000340/card48129.html',
-    sections: range(2)
+    sections: range(2),
+    notes: 'data/works/garshin-neverwas/notes.js'
   },
   {
     id: 'garshin-attalea', shelf: 'ru', icon: '🌴', title: 'アッタレーア・プリンケプス', enTitle: 'Attalea Princeps',
     author: 'ガルシン', authorEn: 'Vsevolod Garshin', translator: '神西清',
     orig: 'Attalea princeps', year: 1880,
     aozora: 'https://www.aozora.gr.jp/cards/000340/card48128.html',
-    sections: range(3)
+    sections: range(3),
+    notes: 'data/works/garshin-attalea/notes.js'
   },
 
   // ============ 仮収録（動作確認用） ============
