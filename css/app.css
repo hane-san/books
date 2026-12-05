@@ -2,9 +2,9 @@
    レイアウトと部品（色・書体・サイズは theme.css の変数を使う）
    ============================================================ */
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--bg); overscroll-behavior-y: none; overflow-anchor: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { background: var(--bg); overscroll-behavior: none; overflow-anchor: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
-  margin: 0; min-height: 100vh; color: var(--ink); background: var(--bg-grad), var(--bg);
+  margin: 0; min-height: 100vh; overscroll-behavior: none; /* 引っぱって更新・Mac の二本指で「戻る」を止める */ color: var(--ink); background: var(--bg-grad), var(--bg);
   background-attachment: fixed;
   font-family: var(--font-ja); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   -webkit-tap-highlight-color: transparent;
@@ -185,6 +185,27 @@ svg { width: 22px; height: 22px; flex: none; }
 /* 文字選択モード（辞書引き用）：長押しメニューの代わりにOSの選択を使う */
 .selectable .row { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 
+/* ---- PC（マウス・トラックパッド） ---- */
+/* 文字はいつでもドラッグで選べる（クリック＝再生、右クリック＝メニュー） */
+[data-input="mouse"] .row { -webkit-user-select: text; user-select: text; cursor: pointer; }
+[data-input="mouse"] .row.heading { cursor: default; }
+[data-input="mouse"] .row:not(.heading):not(.playing):hover::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: color-mix(in srgb, var(--anchor-mark) 7%, transparent);
+}
+[data-input="mouse"] .memo-item:hover, [data-input="mouse"] .book:hover { border-color: var(--line-strong); }
+/* 広い画面では本文の左の余白に出す。上バー（本棚へ・題名）は隠さない */
+.memo.side { top: calc(var(--bar-h) + env(safe-area-inset-top)); box-shadow: 1px 0 0 var(--line), 8px 0 24px rgba(0,0,0,.06); transition: transform .24s cubic-bezier(.2,.8,.2,1), width .2s ease, top .2s ease; }
+.bars-hidden .memo.side { top: 0; }
+.kbd { display: inline-block; min-width: 1.6em; padding: 1px 5px; margin: 0 2px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 5px; font: 600 11px/1.4 var(--font-ui); text-align: center; color: var(--ink); background: var(--card); }
+.install-btn { margin: 10px 8px 4px 0; }
+.install-note { color: var(--faint); }
+
+/* キーボード操作の現在地（マウス・タッチでは出さない） */
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--anchor-mark); outline-offset: 2px; border-radius: 6px; }
+.row:focus-visible { outline-offset: -2px; border-radius: 0; }
+
 /* ---------------- メモ（左→右フリックで出る欄） ---------------- */
 .memo {
   position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: var(--memo-w, 60vw); max-width: 96vw;
@@ -284,6 +305,10 @@ svg { width: 22px; height: 22px; flex: none; }
 .help-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .help-list li { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font: 500 13.5px/1.6 var(--font-ui); }
 .help-list b { font: 700 12.5px/1.6 var(--font-ui); color: var(--accent); }
+.help-h { margin: 18px 2px 8px; font: 700 12px/1 var(--font-ui); letter-spacing: .1em; color: var(--muted); }
+.help-list.keys { gap: 6px; }
+.help-list.keys li { grid-template-columns: 96px 1fr; padding: 7px 10px; }
+.help-list.keys b { white-space: nowrap; }
 
 /* ---------------- トースト ---------------- */
 .toast {

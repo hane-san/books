@@ -6,7 +6,7 @@ import { toast, applyTheme, applyScale, wakeLock, relativeTime } from './ui.js';
 import { getWork, catalog } from './data.js';
 import {
   reader, initReader, openWork, showSection, prevSectionId, nextSectionId, applyReaderSettings,
-  togglePlayAt, stopPlayback, playIndex, playableAtOrAfter, savePosition, showBars
+  togglePlayAt, stopPlayback, playIndex, playableAtOrAfter, savePosition, showBars, toggleBookmark
 } from './reader.js';
 import { attachGestures } from './gestures.js';
 import { memo, initMemo } from './memo.js';
@@ -14,8 +14,11 @@ import { follow } from './follow.js';
 import { initSheets, openSheet, closeSheet, sheetOpen, openToc, openRowMenu, openSettings, openHelp, setSetting, setApplySettings } from './sheets.js';
 import { renderLibrary } from './library.js';
 import { registerSW, isWorkSaved, saveWork } from './offline.js';
+import { overlays } from './overlays.js';
+import { platform, applyPlatformAttrs } from './platform.js';
 
 const $ = (s) => document.querySelector(s);
+applyPlatformAttrs(); // <html data-os data-input>：CSS で端末ごとに出し分ける
 
 // ============================================================
 // 設定の反映
@@ -55,6 +58,7 @@ async function route() {
     if (!s.seenHelp) setTimeout(openHelp, 600);
     autoSaveOffline(work);
   } else {
+    overlays.reset();   // 履歴は戻し終えている（または「戻る」で来た）ので、ここでは触らない
     savePosition();
     stopPlayback();
     memo.close();
@@ -74,7 +78,8 @@ async function autoSaveOffline(work) {
   if (r.ok && reader.work?.id === work.id) toast(`「${work.title}」を端末に保存（圏外でも読めます）`);
 }
 
-const goLibrary = () => { location.hash = '#/'; };
+// メモ・シートの分の履歴を戻し終えてから本棚へ（でないと「戻る」で読書画面に引き戻される）
+const goLibrary = async () => { await overlays.closeAll(); location.hash = '#/'; };
 const goRead = (id) => { location.hash = `#/read/${id}`; };
 
 // ============================================================
@@ -131,7 +136,16 @@ attachGestures($('#reader'), {
   canSwipe: (dir) => memo.canSwipe(dir),
   onSwipeStart: () => memo.dragStart(),
   onSwipeMove: (dx) => memo.dragMove(dx),
-  onSwipeEnd: (dx, vx) => memo.dragEnd(dx, vx)
+  onSwipeEnd: (dx, vx) => memo.dragEnd(dx, vx),
+  onWheelSwipe: (dir) => { if (memo.canSwipe(dir)) dir === 'right' ? memo.open() : memo.close(); }
+});
+
+// ネット経由の声が鳴らず端末の声に切り替えたとき（1回だけ知らせる）
+let toldFallback = false;
+speech.onChange((ev) => {
+  if (ev.type !== 'fallback' || toldFallback) return;
+  toldFallback = true;
+  toast(`ネット経由の声が使えないので、端末の声（${speech.label(ev.to)}）で読みます`);
 });
 
 // ============================================================
@@ -141,7 +155,9 @@ document.addEventListener('keydown', (e) => {
   if (e.target.closest('input, select, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'Escape') { if (sheetOpen()) closeSheet(); else if (memo.isOpen) memo.close(); return; }
   if ($('#reader').hidden || sheetOpen()) return;
+  if (e.target.closest('button, a, summary') && (e.key === ' ' || e.key === 'Enter')) return; // ボタン自体の操作を優先
   const a = reader.anchor.idx;
+  const here = () => { let i = reader.playingIdx >= 0 ? reader.playingIdx : a; return reader.sec?.items[i]?.heading ? playableAtOrAfter(i) : i; };
   switch (e.key) {
     case ' ': e.preventDefault(); speech.unlock(); togglePlayAt(reader.playingIdx >= 0 ? reader.playingIdx : playableAtOrAfter(a)); break;
     case 'j': case 'ArrowDown': if (e.key === 'j' || e.shiftKey) { e.preventDefault(); stepPlay(1); } break;
@@ -149,6 +165,13 @@ document.addEventListener('keydown', (e) => {
     case 'm': case 'ArrowRight': memo.open(); break;
     case 'ArrowLeft': memo.close(); break;
     case 't': openToc(); break;
+    case 'f': toggleSetting('follow', '追従 ON', '追従 OFF'); break;
+    case 'c': toggleSetting('continuous', '連続再生 ON', '連続再生 OFF'); break;
+    case 'b': if (here() >= 0) toggleBookmark(here()); break;
+    case 'n': $('[data-act="next-section"]')?.click(); break;
+    case 'p': $('[data-act="prev-section"]')?.click(); break;
+    case ',': openSettings(); break;
+    case '?': openHelp(); break;
   }
 });
 function stepPlay(dir) {

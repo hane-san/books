@@ -147,7 +147,7 @@ const SHELL = [
   'css/theme.css', 'css/app.css',
   ...fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js')).sort().map(f => `js/${f}`),
   'data/catalog.js', 'data/index.generated.js',
-  'assets/icons/icon-192.png', 'assets/icons/apple-touch-icon.png', 'assets/icons/favicon-64.png'
+  'assets/icons/icon-192.png', 'assets/icons/icon-maskable-192.png', 'assets/icons/apple-touch-icon.png', 'assets/icons/favicon-64.png'
 ];
 
 function walk(dir) {

@@ -9,6 +9,7 @@ import { store } from './store.js';
 import { speech } from './speech.js';
 import { reader, serialAt, stopPlayback } from './reader.js';
 import { loadNotes, notesFirst, escapeHtml } from './data.js';
+import { overlays } from './overlays.js';
 
 const $ = (s) => document.querySelector(s);
 let notes = null;
@@ -23,9 +24,20 @@ const el = () => $('#memo');
 function computeWidth() {
   const root = getComputedStyle(document.documentElement);
   const min = parseFloat(root.getPropertyValue('--memo-min')) || 190;
-  const en = document.querySelector('.row:not(.heading) .cell.en');
-  const left = en ? en.getBoundingClientRect().left : innerWidth * 0.45;
-  width = Math.round(Math.min(innerWidth * 0.96, Math.max(min, left)));
+  // PC の広い画面：本文の左に十分な余白があれば、本文に重ねず余白に出す
+  const rows = document.querySelector('#reader .rows');
+  const margin = rows ? rows.getBoundingClientRect().left : 0;
+  const side = margin >= CONFIG.memo.sideMinMargin;
+  if (side) {
+    width = Math.round(Math.min(CONFIG.memo.sideMaxWidth, margin - 12));
+  } else {
+    // ふだん：左から「英語列の手前まで」
+    const en = document.querySelector('.row:not(.heading) .cell.en');
+    const left = en ? en.getBoundingClientRect().left : innerWidth * 0.45;
+    // 小さい画面では英語に少しもかぶらないよう、最小幅より英語列の位置を優先（ただし狭すぎるときは最小幅）
+    width = Math.round(Math.min(innerWidth * 0.96, left >= 120 ? left : Math.max(min, left)));
+  }
+  el().classList.toggle('side', side);
   el().style.setProperty('--memo-w', `${width}px`);
 }
 const currentWidth = () => (wide ? el().offsetWidth : width) || width;
@@ -49,8 +61,10 @@ export const memo = {
     el().style.transform = '';
     el().classList.add('open');
     el().setAttribute('aria-hidden', 'false');
+    overlays.open('memo', (o) => this.close(o)); // 「戻る」で閉じられるように
   },
-  close() {
+  close({ fromHistory = false } = {}) {
+    if (!fromHistory) overlays.closed('memo');
     isOpen = false;
     el().classList.remove('dragging');
     el().style.transform = '';

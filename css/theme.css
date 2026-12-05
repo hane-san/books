@@ -9,9 +9,10 @@
 
 :root {
   /* ---- 書体 ---- */
-  --font-ja: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  /* iPhone・Mac：ヒラギノ／Windows：游明朝／Android：Noto Serif CJK（Webフォントが読めない圏外でも端末の明朝で） */
+  --font-ja: "Shippori Mincho", "Hiragino Mincho ProN", "YuMincho", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", "Source Han Serif JP", serif;
   --font-en: "Source Serif 4", "Iowan Old Style", "Palatino", Georgia, serif;
-  --font-ui: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", "Yu Gothic UI", "Meiryo", Roboto, "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
 
   /* ---- 本文サイズ（--scale は設定画面の A−/A+ で JS が変える） ---- */
   --scale: 1;
@@ -131,4 +132,8 @@
 /* タブレット・横向き */
 @media (min-width: 760px) {
   :root { --col-ja: 44%; --cell-pad-y: 18px; --cell-pad-x: 18px; --fs-ja: calc(17px * var(--scale)); --fs-en: calc(18px * var(--scale)); --fs-no: 10px; }
+}
+/* PC の大きな画面 */
+@media (min-width: 1200px) {
+  :root { --content-max: 1060px; --fs-ja: calc(18px * var(--scale)); --fs-en: calc(19px * var(--scale)); }
 }

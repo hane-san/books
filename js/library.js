@@ -2,7 +2,8 @@
 import { store } from './store.js';
 import { relativeTime } from './ui.js';
 import { catalog, shelves, getWork, numbering, sectionLabel, escapeHtml, authorLine, readingMinutes } from './data.js';
-import { isWorkSaved, isStandalone } from './offline.js';
+import { isWorkSaved } from './offline.js';
+import { install } from './platform.js';
 
 const $ = (s) => document.querySelector(s);
 
@@ -49,9 +50,19 @@ export async function renderLibrary() {
   const box = $('#shelves');
   box.innerHTML = html.join('');
   box.querySelectorAll('details.shelf').forEach(d => d.addEventListener('toggle', () => store.set(`shelf:${d.dataset.shelf}`, d.open)));
-  $('#libFoot').innerHTML = `${catalog.length} 作品。日本語は青空文庫（パブリックドメインの訳）、英語はこのアプリ用の訳です。<br>`
-    + (isStandalone() ? '' : 'ホーム画面に追加すると全画面・オフラインで快適に読めます。');
+  renderFoot();
 }
+
+// 本棚の下：出典と、ホーム画面に追加（インストール）の案内
+function renderFoot() {
+  const foot = $('#libFoot');
+  const hint = install.hint();
+  foot.innerHTML = `${catalog.length} 作品。日本語は青空文庫（パブリックドメインの訳）、英語はこのアプリ用の訳です。`
+    + (install.canPrompt ? '<br><button type="button" class="btn primary install-btn" data-install>アプリとしてインストール</button><small class="install-note">全画面で開けて、圏外でも読めます</small>' : '')
+    + (hint ? `<br>📱 ${escapeHtml(hint)}` : '');
+  foot.querySelector('[data-install]')?.addEventListener('click', () => install.prompt());
+}
+install.onChange(() => { if (!$('#library').hidden) renderFoot(); });
 
 // カタログを棚に振り分ける（棚の定義順。棚の指定がない作品は「その他」へ）
 function shelfGroups() {

@@ -14,14 +14,22 @@ export const CONFIG = {
     defaultRate: 0.9,
     gapMs: 260,                         // 連続再生で次の文に移るまでの間
     maxChunk: 220,                      // これより長い文は文単位に分けて読む（Chrome の途中停止対策）
-    // 既定の声の優先順（端末にあるものから選ぶ。設定画面で手動選択も可）
+    maxChunkNetwork: 160,               // ネット経由の声は約15秒で止まることがあるので、さらに短く
+    networkStartMs: 3500,               // ネットの声がこの時間内に鳴り始めなければ端末の声に切り替える
+    // 声のおすすめ順（前ほど優先。実際は「en-GB か・自然さ・圏外で鳴るか」と合わせて点数で選ぶ。設定画面で手動選択も可）
+    //   iPhone・Mac：Daniel / Serena / Kate（Enhanced・Premium は設定 → アクセシビリティ → 読み上げコンテンツ → 声 で追加）
+    //   Edge：Microsoft ◯◯ Online (Natural)（ネット経由・とても自然）
+    //   Chrome（PC）：Google UK English（ネット経由）
+    //   Windows：Microsoft Hazel / George / Susan（端末内）
+    //   Android：English United Kingdom（Google の音声エンジン。オフライン用データは端末の設定から）
     preferredVoices: [
       'Daniel (Enhanced)', 'Daniel (Premium)', 'Serena (Premium)', 'Serena (Enhanced)', 'Kate (Enhanced)',
       'Arthur', 'Martha', 'Daniel', 'Serena', 'Kate',
+      'Microsoft Sonia Online (Natural)', 'Microsoft Ryan Online (Natural)', 'Microsoft Libby Online (Natural)',
+      'Microsoft Maisie Online (Natural)', 'Microsoft Thomas Online (Natural)',
       'Google UK English Female', 'Google UK English Male',
-      'Microsoft Sonia Online (Natural) - English (United Kingdom)',
-      'Microsoft Ryan Online (Natural) - English (United Kingdom)',
-      'Microsoft Libby Online (Natural) - English (United Kingdom)'
+      'English United Kingdom', 'English (United Kingdom)',
+      'Microsoft Hazel', 'Microsoft George', 'Microsoft Susan'
     ]
   },
 
@@ -41,7 +49,14 @@ export const CONFIG = {
     swipeLockPx: 12,      // 横フリック判定を始める移動量
     swipeRatio: 1.3,      // 横の移動が縦の何倍なら横フリックとみなすか
     swipeOpenRatio: 0.3,  // メモ欄の幅の何割まで引き出したら開くか
-    swipeVelocity: 0.45   // これより速いフリック（px/ms）なら距離が短くても開閉
+    swipeVelocity: 0.45,  // これより速いフリック（px/ms）なら距離が短くても開閉
+    wheelSwipePx: 70,     // トラックパッドの横スワイプでメモを開閉する移動量（PC）
+    doubleClickMs: 350    // マウスのダブルクリック（単語選択）を再生の止めと取り違えない間隔
+  },
+
+  memo: {
+    sideMinMargin: 300,   // 本文の左の余白がこれ以上（PC の広い画面）なら、メモは本文に重ねず余白に出す
+    sideMaxWidth: 420
   },
 
   bars: {

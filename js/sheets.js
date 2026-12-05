@@ -5,7 +5,9 @@ import { store } from './store.js';
 import { speech } from './speech.js';
 import { toast, copyText, wakeLock, relativeTime } from './ui.js';
 import { escapeHtml, plainEnglish, chunksOf, sectionLabel, sectionPreview, numbering, partFor } from './data.js';
-import { isWorkSaved, saveWork, removeWork, storageInfo, isStandalone } from './offline.js';
+import { isWorkSaved, saveWork, removeWork, storageInfo } from './offline.js';
+import { overlays } from './overlays.js';
+import { platform, install } from './platform.js';
 import { reader, showSection, playIndex, toggleBookmark, savePosition } from './reader.js';
 
 const $ = (s) => document.querySelector(s);
@@ -23,9 +25,11 @@ export function openSheet(title, html, { onClose, onMount } = {}) {
   requestAnimationFrame(() => { sheet.classList.add('show'); back.classList.add('show'); });
   onCloseFn = onClose || null;
   onMount?.($('#sheetBody'));
+  overlays.open('sheet', closeSheet); // Android の戻る・ブラウザの戻るで閉じる
 }
-export function closeSheet() {
+export function closeSheet({ fromHistory = false } = {}) {
   const sheet = $('#sheet'), back = $('#sheetBackdrop');
+  if (!fromHistory) overlays.closed('sheet');
   if (sheet.hidden) return;
   sheet.classList.remove('show'); back.classList.remove('show');
   sheet.style.transform = '';
@@ -185,12 +189,30 @@ const seg = (key, options, current) =>
   `<div class="seg" data-seg="${key}">${options.map(([v, label]) => `<button type="button" data-v="${v}" aria-pressed="${String(v) === String(current)}">${label}</button>`).join('')}</div>`;
 const sw = (key, on) => `<button type="button" class="switch" role="switch" data-sw="${key}" aria-checked="${!!on}"></button>`;
 
+// 端末ごとの「声が出ない・機械っぽい」ときの案内（OS の版でメニュー名が少し違うことがあります）
+function voiceHint() {
+  const base = '声が出ないときは、消音スイッチ・音量と、端末にイギリス英語の声が入っているかをご確認ください。';
+  if (platform.ios) return base + '<br>iPhone：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語 で、英国の Daniel などの「拡張」版を入れると、ずっと自然になります（端末内なので圏外でも鳴ります）。';
+  if (platform.android) return base + '<br>Android：端末の設定の「テキスト読み上げ」→ Google 音声エンジン → 音声データ で English (United Kingdom) を入れておくと、圏外でも鳴ります（場所は機種によって違います）。';
+  if (platform.mac) return base + '<br>Mac：システム設定 → アクセシビリティ → 読み上げコンテンツ → システムの声 → 声を管理 で、英語（イギリス）の声を追加できます。';
+  if (platform.windows) return base + '<br>Windows：設定 → 時刻と言語 → 音声 で English (United Kingdom) を追加できます。Edge なら自然な「Natural」の声が使えます（要ネット）。';
+  return base;
+}
+// ホーム画面に追加（インストール）：ボタンが出せる端末はボタン、iPhone などは手順
+function installRow() {
+  if (install.standalone) return '';
+  if (install.canPrompt) return '<div class="set-row"><span>アプリとしてインストール<small>全画面で開けて、端末保存も消えにくくなります</small></span><button type="button" class="btn primary" data-a="install">インストール</button></div>';
+  const h = install.hint();
+  return h ? `<p class="set-note">📱 ${escapeHtml(h)}</p>` : '';
+}
+
 export async function openSettings() {
   const s = store.settings();
   const voices = speech.britishVoices();
-  const current = speech.currentVoice();
+  const auto = speech.autoVoice();
+  const tag = (v) => speech.isLocal(v) ? 'オフライン可' : '要ネット';
   const voiceOptions = voices.length
-    ? `<option value="">自動（${escapeHtml(current?.name || 'en-GB')}）</option>` + voices.map(v => `<option value="${escapeHtml(v.voiceURI)}" ${v.voiceURI === s.voice ? 'selected' : ''}>${escapeHtml(v.name)}（${escapeHtml(v.lang)}）</option>`).join('')
+    ? `<option value="">自動（${escapeHtml(speech.label(auto) || 'en-GB')}）</option>` + voices.map(v => `<option value="${escapeHtml(v.voiceURI)}" ${v.voiceURI === s.voice ? 'selected' : ''}>${escapeHtml(speech.label(v))}（${escapeHtml(v.lang)}・${tag(v)}）</option>`).join('')
     : '<option value="">この端末にイギリス英語の声が見つかりません</option>';
   const work = reader.work;
   const saved = work ? await isWorkSaved(work) : false;
@@ -212,7 +234,7 @@ export async function openSettings() {
       <div class="set-row"><span>声</span><select class="set-select" data-select="voice">${voiceOptions}</select></div>
       <div class="set-row"><span>連続再生<small>読み終えたら次の文へ。章もまたぐ</small></span>${sw('continuous', s.continuous)}</div>
       <div class="set-row"><span>スクロール追従<small>スクロールして止めた位置の英語を読む</small></span>${sw('follow', s.follow)}</div>
-      <p class="set-note">声が出ないときは、端末の消音スイッチ・音量と、OSの設定（読み上げコンテンツ）で英語（イギリス）の声が入っているかをご確認ください。</p>
+      <p class="set-note">${voiceHint()}</p>
     </div>
     <div class="set-group">
       <h3>旅行</h3>
@@ -221,7 +243,7 @@ export async function openSettings() {
       ${work ? `<div class="set-row"><span>「${escapeHtml(work.title)}」<small id="offlineState">${saved ? '端末に保存済み ✓' : '未保存'}</small></span><button type="button" class="btn ${saved ? '' : 'primary'}" data-a="offline">${saved ? '削除' : '端末に保存'}</button></div>` : ''}
       <div class="set-row"><span>全作品を端末に保存<small>使用中 ${mb(info.usage)} MB${info.persisted ? '・消去されにくい設定' : ''}</small></span><button type="button" class="btn" data-a="offline-all">保存</button></div>
       <div class="set-row"><span>起動したら前回の本を開く</span>${sw('autoOpenLast', s.autoOpenLast)}</div>
-      ${isStandalone() ? '' : '<p class="set-note">📱 ホーム画面に追加すると、全画面で開けて、端末保存も消えにくくなります（Safari：共有 → ホーム画面に追加）。</p>'}
+      ${installRow()}
     </div>
     <div class="set-group">
       <h3>メモ</h3>
@@ -255,6 +277,7 @@ export async function openSettings() {
         }
         const a = e.target.closest('[data-a]')?.dataset.a;
         if (a === 'help') { openHelp(); return; }
+        if (a === 'install') { if (await install.prompt()) toast('インストールしました'); closeSheet(); return; }
         if (a === 'offline' && work) {
           const btn = e.target.closest('[data-a]');
           if (await isWorkSaved(work)) {
@@ -309,17 +332,35 @@ export async function openSettings() {
 // 使い方
 // ============================================================
 export function openHelp() {
-  openSheet('使い方', `
-    <ul class="help-list">
+  const mouse = platform.mouse;
+  const k = (...keys) => keys.map(x => `<span class="kbd">${x}</span>`).join('');
+  const touchItems = `
       <li><b>タップ</b><span>左右どちらをタップしても、その文の英語をイギリス英語で読み上げ。もう一度タップで停止。</span></li>
       <li><b>右へフリック</b><span>画面の中ほどを左から右へ払うと、メモ（人名辞典など）が英語の手前まで出てきます。出したまま英語を読めます。左へ払うとしまう。</span></li>
       <li><b>長押し</b><span>しおり・コピー・ここから連続再生・太字だけ再生。</span></li>
+      <li><b>戻る</b><span>メモやシートは、Android の戻るボタン・戻るジェスチャーでも閉じます。</span></li>`;
+  const mouseItems = `
+      <li><b>クリック</b><span>その文の英語をイギリス英語で読み上げ。もう一度クリックで停止。ドラッグで文字を選んでコピー・辞書引きもできます。</span></li>
+      <li><b>右クリック</b><span>しおり・コピー・ここから連続再生・太字だけ再生（Shift＋右クリックでブラウザのメニュー）。</span></li>
+      <li><b>メモ</b><span>トラックパッドを二本指で右へスワイプ、または ${k('M')} ${k('→')} で開く（左へスワイプ・${k('←')}・${k('Esc')} でしまう）。画面が広いと本文の左の余白に出ます。</span></li>`;
+  openSheet('使い方', `
+    <ul class="help-list">
+      ${mouse ? mouseItems : touchItems}
       <li><b>追従</b><span>ONにすると、スクロールして止めた位置（左端の▶）の英語を自動で読み上げ。</span></li>
       <li><b>連続</b><span>読み終えたら次の文へ。章もまたいで続けます。</span></li>
       <li><b>番号</b><span>太字が作品全体の通し番号、小さい数字が章内の番号。</span></li>
       <li><b>続きから</b><span>読んでいる位置は自動保存。次に開くとそこから再開。</span></li>
       <li><b>オフライン</b><span>一度開いた作品は端末に保存され、機内・圏外でも読めます。</span></li>
     </ul>
+    ${mouse || matchMedia('(any-hover: hover)').matches ? `
+    <h3 class="help-h">キーボード</h3>
+    <ul class="help-list keys">
+      <li><b>${k('Space')}</b><span>再生／停止</span></li>
+      <li><b>${k('J')}${k('K')}</b><span>次の文／前の文を読む（${k('Shift')}＋${k('↓')}${k('↑')} でも）</span></li>
+      <li><b>${k('N')}${k('P')}</b><span>次の章／前の章</span></li>
+      <li><b>${k('F')}${k('C')}</b><span>追従／連続再生の切り替え</span></li>
+      <li><b>${k('B')}</b><span>いまの文にしおり</span></li>
+      <li><b>${k('T')}${k(',')}${k('?')}</b><span>目次／設定／この画面</span></li>
+    </ul>` : ''}
   `, { onClose: () => store.setSetting('seenHelp', true) });
 }
-
