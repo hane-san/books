@@ -179,7 +179,12 @@ svg { width: 22px; height: 22px; flex: none; }
 .sec-nav strong { display: block; margin-top: 6px; font: 700 16px/1.35 var(--font-ja); color: var(--accent); }
 .sec-nav span { display: block; margin-top: 4px; font: 500 13px/1.5 var(--font-ja); color: var(--muted); }
 .sec-nav.next { border-style: solid; background: var(--card); }
-.the-end { margin: 28px 0 0; text-align: center; font: 700 14px/1.6 var(--font-en); color: var(--muted); letter-spacing: .2em; }
+.the-end { margin: 28px 0 0; text-align: center; }
+.end-mark { margin: 0; font: 700 14px/1.6 var(--font-en); color: var(--muted); letter-spacing: .2em; }
+.end-src { margin: 8px 12px 18px; font: 600 12.5px/1.7 var(--font-ja); color: var(--muted); }
+.end-src small { display: block; font: 500 11.5px/1.6 var(--font-en); color: var(--faint); }
+.the-end .next-work { text-align: left; }
+.end-home { margin-top: 16px; }
 
 .loading, .error { margin: 20px 6px; padding: 32px 18px; text-align: center; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--muted); font: 700 14px/1.6 var(--font-ui); }
 

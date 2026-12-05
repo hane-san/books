@@ -8,7 +8,7 @@ import { speech } from './speech.js';
 import { toast, haptic } from './ui.js';
 import {
   getWork, loadSection, loadTitles, escapeHtml, englishHtml, plainEnglish,
-  sectionLabel, sectionPreview, partFor, sectionForSerial
+  sectionLabel, sectionPreview, partFor, sectionForSerial, catalog, shelves
 } from './data.js';
 
 const $ = (s) => document.querySelector(s);
@@ -164,7 +164,7 @@ function render() {
     <div class="rows${sec.hasParas ? ' has-paras' : ''}">${rowsHtml}</div>
     ${next
       ? `<button type="button" class="sec-nav next" data-act="next-section"><small>次のページへ →</small><strong>${escapeHtml(sectionLabel(work, next))}</strong><span>${escapeHtml(sectionPreview(work, next))}</span></button>`
-      : `<p class="the-end">— THE END —</p>`}
+      : endCard(work)}
   `;
   reader.rows = [...page().querySelectorAll('.row')];
   if (!reader._ro) {
@@ -173,6 +173,32 @@ function render() {
   reader._ro.disconnect();
   const rowsEl = page().querySelector('.rows');
   if (rowsEl) reader._ro.observe(rowsEl);
+}
+
+// 最後のページの下：おわりの印・出典・次に読む作品・本棚へ
+function endCard(work) {
+  const src = [work.orig ? `原題 ${work.orig}` : '', work.year ? `${work.year}年` : ''].filter(Boolean).join('・');
+  const nx = nextWorkAfter(work);
+  return `<div class="the-end">
+      <p class="end-mark">— THE END —</p>
+      <p class="end-src">${escapeHtml(work.title)}　${escapeHtml(work.author || '')}${work.translator ? `（${escapeHtml(work.translator)} 訳）` : ''}${src ? `<small>${escapeHtml(src)}</small>` : ''}</p>
+      ${nx ? `<button type="button" class="sec-nav next next-work" data-open="${escapeHtml(nx.id)}"><small>次の作品へ →</small><strong>${escapeHtml(nx.icon || '📖')} ${escapeHtml(nx.title)}</strong><span>${escapeHtml([nx.enTitle, nx.author].filter(Boolean).join(' ・ '))}</span></button>` : ''}
+      <button type="button" class="btn end-home" data-act="library">本棚へ戻る</button>
+    </div>`;
+}
+
+// 本棚の並びで次の作品（畳んである棚＝仮収録は、その棚の中でだけ続ける）
+function nextWorkAfter(work) {
+  const folded = new Set(shelves.filter(sh => sh.collapsed).map(sh => sh.id));
+  const order = shelves.map(sh => sh.id);
+  const rank = (w) => { const r = order.indexOf(w.shelf); return r < 0 ? order.length : r; };
+  const list = catalog
+    .map((w, i) => ({ w, i }))
+    .filter(({ w }) => folded.has(work.shelf) ? w.shelf === work.shelf : !folded.has(w.shelf))
+    .sort((a, b) => rank(a.w) - rank(b.w) || a.i - b.i)
+    .map(({ w }) => w);
+  const k = list.findIndex(w => w.id === work.id);
+  return k >= 0 ? list[k + 1] || null : null;
 }
 
 // ============================================================
@@ -289,7 +315,7 @@ function updateAnchor(force = false) {
   if (changed) {
     const n = serialAt(a.idx);
     const total = reader.sec.total || 1;
-    const pct = Math.min(100, Math.floor((n - 1) / total * 100));
+    const pct = n >= total ? 100 : Math.floor((n - 1) / total * 100); // 最後の文まで来たら 100%
     $('#tbPos').innerHTML = `<b>${n}</b>/ ${total}・${pct}%`;
     $('#progressBar').style.width = `${(n / total) * 100}%`;
     const left = reader.sec.start + reader.sec.count - n;
