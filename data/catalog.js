@@ -40,6 +40,20 @@ return [
     aozora: 'https://www.aozora.gr.jp/cards/001155/card51365.html',
     sections: range(4)
   },
+  {
+    id: 'chekhov-oysters', shelf: 'ru', icon: '🦪', title: 'かき', enTitle: 'Oysters',
+    author: 'チェーホフ', authorEn: 'Anton Chekhov', translator: '神西清',
+    orig: 'Устрицы', year: 1884,
+    aozora: 'https://www.aozora.gr.jp/cards/001155/card51292.html',
+    sections: range(3)
+  },
+  {
+    id: 'chekhov-lottery', shelf: 'ru', icon: '🎟️', title: '富籤', enTitle: 'The Lottery Ticket',
+    author: 'チェーホフ', authorEn: 'Anton Chekhov', translator: '神西清',
+    orig: 'Выигрышный билет', year: 1887,
+    aozora: 'https://www.aozora.gr.jp/cards/001155/card51354.html',
+    sections: range(3)
+  },
   // ---- ゴーゴリ ----
   {
     id: 'overcoat', shelf: 'ru', icon: '🧥', title: '外套', enTitle: 'The Overcoat',
@@ -47,6 +61,30 @@ return [
     orig: 'Шинель', year: 1842,
     aozora: 'https://www.aozora.gr.jp/cards/000207/card357.html',
     sections: range(15)
+  },
+
+  // ---- ドストエフスキー ----
+  {
+    id: 'dostoevsky-marey', shelf: 'ru', icon: '🐴', title: '百姓マレイ', enTitle: 'The Peasant Marey',
+    author: 'ドストエフスキー', authorEn: 'Fyodor Dostoevsky', translator: '神西清',
+    orig: 'Мужик Марей', year: 1876,
+    aozora: 'https://www.aozora.gr.jp/cards/000363/card47043.html',
+    sections: range(2)
+  },
+  {
+    id: 'dostoevsky-yolka', shelf: 'ru', icon: '🎄', title: 'キリストのヨルカに召された少年', enTitle: "The Boy at Christ's Christmas Tree",
+    author: 'ドストエフスキー', authorEn: 'Fyodor Dostoevsky', translator: '神西清',
+    orig: 'Мальчик у Христа на ёлке', year: 1876,
+    aozora: 'https://www.aozora.gr.jp/cards/000363/card47042.html',
+    sections: range(3)
+  },
+  // ---- ガルシン ----
+  {
+    id: 'garshin-neverwas', shelf: 'ru', icon: '🐌', title: '夢がたり', enTitle: 'That Which Never Was',
+    author: 'ガルシン', authorEn: 'Vsevolod Garshin', translator: '神西清',
+    orig: 'То, чего не было', year: 1882,
+    aozora: 'https://www.aozora.gr.jp/cards/000340/card48129.html',
+    sections: range(2)
   },
 
   // ============ 仮収録（動作確認用） ============
