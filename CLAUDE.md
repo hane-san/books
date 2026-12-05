@@ -10,7 +10,7 @@
 3. 画面の確認は Playwright（iPhone 13 / Pixel 7 / Desktop Chrome）。ローカルは `python3 -m http.server 8765`。
    初回ヘルプを出さないには `localStorage['aozora:settings']={"seenHelp":true,"autoOffline":false}`。
 4. コミットして `claude/...` ブランチへ push → `.github/workflows/auto-merge.yml` が検査（`check.yml`）を通したうえで `main` へ取り込み、Pages が作り直される。
-   - まだ公開したくない push はコミットメッセージに `[wip]` か `[no-merge]`。
+   - まだ公開したくない push はコミットの件名（1行目）に `[wip]` か `[no-merge]`（本文に書いても効かない）。
    - 結果は `gh api "repos/hane-san/books/actions/runs?branch=<branch>&per_page=3"`、公開は `gh api "repos/hane-san/books/actions/runs?per_page=3"` の `pages build and deployment`。
    - 検査が落ちたら直して push し直す（main は壊れない）。
 5. PR は頼まれたときだけ作る。
