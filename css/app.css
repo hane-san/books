@@ -133,11 +133,22 @@ svg { width: 22px; height: 22px; flex: none; }
 .cell + .cell { border-left: 1px solid var(--line); }
 .cell.ja { background: var(--cell-ja); font: 600 var(--fs-ja)/var(--lh-ja) var(--font-ja); letter-spacing: .01em; line-break: strict; }
 .cell.en { background: var(--cell-en); color: var(--ink-en); font: 400 var(--fs-en)/var(--lh-en) var(--font-en); hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
-.cell.en strong { color: var(--chunk); font-weight: 700; background: linear-gradient(transparent 66%, var(--chunk-mark) 66%); }
+.cell.en strong { font-weight: inherit; color: inherit; background: none; }
 .no { display: flex; gap: 6px; align-items: baseline; margin: -3px 0 4px; font: 600 var(--fs-no)/1 var(--font-en); color: var(--faint); letter-spacing: .05em; font-variant-numeric: tabular-nums; }
 .no b { font-weight: 700; color: var(--muted); }
 .hide-serial .no b, .hide-local .no small { display: none; }
 .hide-serial.hide-local .no { display: none; }
+
+/* 段落：原文で段落が変わる行（[ja, en, 1]）は1字下げ＋はっきりした区切り線。
+   同じ段落の中の文どうしは淡い点線にして、ひとまとまりに見せる。段落の印がない作品は従来どおり。 */
+.cell .tx { display: block; }
+.has-paras .row.para .cell.ja .tx { text-indent: 1em; }
+.has-paras .row.para .cell.en .tx { text-indent: 1.25em; }
+.has-paras .row + .row:not(.para):not(.heading) { border-top: 1px dotted var(--line); border-top-color: color-mix(in srgb, var(--line) 75%, transparent); }
+.has-paras .row + .row.para { border-top: 1px solid var(--line-strong); }
+.has-paras .row.para .cell { padding-top: calc(var(--cell-pad-y) + 3px); }
+.para-cont { margin: 0 6px 8px; font: 600 11.5px/1.4 var(--font-ui); color: var(--muted); }
+.para-cont::before { content: "↳ "; color: var(--anchor-mark); }
 
 .row.playing .cell { background: var(--playing-bg); }
 .row.playing::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 2px var(--playing-ring); z-index: 2; }
@@ -194,8 +205,8 @@ svg { width: 22px; height: 22px; flex: none; }
   background: color-mix(in srgb, var(--anchor-mark) 7%, transparent);
 }
 [data-input="mouse"] .memo-item:hover, [data-input="mouse"] .book:hover { border-color: var(--line-strong); }
-/* 広い画面では本文の左の余白に出す。上バー（本棚へ・題名）は隠さない */
-.memo.side { top: calc(var(--bar-h) + env(safe-area-inset-top)); box-shadow: 1px 0 0 var(--line), 8px 0 24px rgba(0,0,0,.06); transition: transform .24s cubic-bezier(.2,.8,.2,1), width .2s ease, top .2s ease; }
+/* 広い画面では本文の右の余白に出す。上バー（本棚へ・題名）は隠さない */
+.memo.side { top: calc(var(--bar-h) + env(safe-area-inset-top)); box-shadow: -1px 0 0 var(--line), -8px 0 24px rgba(0,0,0,.06); transition: transform .24s cubic-bezier(.2,.8,.2,1), width .2s ease, top .2s ease; }
 .bars-hidden .memo.side { top: 0; }
 .kbd { display: inline-block; min-width: 1.6em; padding: 1px 5px; margin: 0 2px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 5px; font: 600 11px/1.4 var(--font-ui); text-align: center; color: var(--ink); background: var(--card); }
 .install-btn { margin: 10px 8px 4px 0; }
@@ -208,10 +219,10 @@ svg { width: 22px; height: 22px; flex: none; }
 
 /* ---------------- メモ（左→右フリックで出る欄） ---------------- */
 .memo {
-  position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: var(--memo-w, 60vw); max-width: 96vw;
+  position: fixed; z-index: 40; top: 0; bottom: 0; right: 0; width: var(--memo-w, 60vw); max-width: 96vw;
   display: flex; flex-direction: column; background: var(--memo-bg); color: var(--ink);
-  border-right: 1px solid var(--line-strong); box-shadow: 10px 0 30px rgba(0,0,0,.12);
-  transform: translateX(-102%); transition: transform .24s cubic-bezier(.2,.8,.2,1), width .2s ease; will-change: transform;
+  border-left: 1px solid var(--line-strong); box-shadow: -10px 0 30px rgba(0,0,0,.12);
+  transform: translateX(102%); transition: transform .24s cubic-bezier(.2,.8,.2,1), width .2s ease; will-change: transform;
   padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
   touch-action: pan-y;
 }
@@ -319,6 +330,9 @@ svg { width: 22px; height: 22px; flex: none; }
   font: 700 12.5px/1.35 var(--font-ui); transition: opacity .18s ease, transform .18s ease;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast { width: max-content; } /* 短い通知は1行で（ボタンに押されて「移動しま／した」と折れないように） */
+.toast > span { flex: 1 1 auto; min-width: 0; }
+.toast > button { flex: none; }
 .toast button { pointer-events: auto; /* 通知本体は指の操作を邪魔せず、ボタンだけ押せる */ border: 0; background: transparent; color: inherit; font: 800 12.5px/1 var(--font-ui); text-decoration: underline; padding: 4px 0; white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {

@@ -23,7 +23,7 @@
   --fs-no: 9px;           /* 番号ラベル */
 
   /* ---- レイアウト ---- */
-  --col-ja: 43%;          /* 左（日本語）列の幅。右は残り */
+  --col-ja: 50%;          /* 左（日本語）列の幅。右は残り（日英を半々に） */
   --content-max: 980px;   /* 横向き・タブレットでの最大幅 */
   --cell-pad-y: 15px;
   --cell-pad-x: 11px;
@@ -131,7 +131,7 @@
 }
 /* タブレット・横向き */
 @media (min-width: 760px) {
-  :root { --col-ja: 44%; --cell-pad-y: 18px; --cell-pad-x: 18px; --fs-ja: calc(17px * var(--scale)); --fs-en: calc(18px * var(--scale)); --fs-no: 10px; }
+  :root { --cell-pad-y: 18px; --cell-pad-x: 18px; --fs-ja: calc(17px * var(--scale)); --fs-en: calc(18px * var(--scale)); --fs-no: 10px; }
 }
 /* PC の大きな画面 */
 @media (min-width: 1200px) {

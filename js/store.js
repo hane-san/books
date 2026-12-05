@@ -30,6 +30,8 @@ const DEFAULT_SETTINGS = {
   seenHelp: false
 };
 
+const sameMark = (a, b) => (a.n && b.n) ? a.n === b.n : (a.s === b.s && a.i === b.i);
+
 export const store = {
   get: read,   // 小物（棚の開閉など）
   set: write,
@@ -52,16 +54,17 @@ export const store = {
   furthest(workId) { return read(`far:${workId}`, 0); },
 
   bookmarks(workId) { return read(`bm:${workId}`, []); },
+  // しおりは通し番号 n で見分ける（章の区切り直しで章ID・行indexが変わっても同じ文を指す）
   toggleBookmark(workId, mark) {
     const list = this.bookmarks(workId);
-    const at = list.findIndex(b => b.s === mark.s && b.i === mark.i);
+    const at = list.findIndex(b => sameMark(b, mark));
     if (at >= 0) list.splice(at, 1); else list.push({ ...mark, t: Date.now() });
     list.sort((a, b) => (a.n || 0) - (b.n || 0));
     write(`bm:${workId}`, list);
     return at < 0; // true = 追加した
   },
-  removeBookmark(workId, s, i) {
-    write(`bm:${workId}`, this.bookmarks(workId).filter(b => !(b.s === s && b.i === i)));
+  removeBookmark(workId, mark) {
+    write(`bm:${workId}`, this.bookmarks(workId).filter(b => !sameMark(b, mark)));
   },
 
   // 端末の引っ越し用：全部まとめて書き出し／読み込み

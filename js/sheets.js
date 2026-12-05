@@ -4,11 +4,11 @@ import { CONFIG } from './config.js';
 import { store } from './store.js';
 import { speech } from './speech.js';
 import { toast, copyText, wakeLock, relativeTime } from './ui.js';
-import { escapeHtml, plainEnglish, chunksOf, sectionLabel, sectionPreview, numbering, partFor } from './data.js';
+import { escapeHtml, plainEnglish, sectionLabel, sectionPreview, numbering, partFor } from './data.js';
 import { isWorkSaved, saveWork, removeWork, storageInfo } from './offline.js';
 import { overlays } from './overlays.js';
 import { platform, install } from './platform.js';
-import { reader, showSection, playIndex, toggleBookmark, savePosition } from './reader.js';
+import { reader, showSection, jumpToSerial, playIndex, toggleBookmark, savePosition } from './reader.js';
 
 const $ = (s) => document.querySelector(s);
 let onCloseFn = null;
@@ -96,7 +96,7 @@ export async function openToc(tab = 'toc') {
 
   const marks = store.bookmarks(work.id);
   const bmHtml = marks.length
-    ? marks.map(b => `<div class="bm-item"><button type="button" data-bm-s="${b.s}" data-bm-i="${b.i}"><small>${b.n} ・ ${escapeHtml(sectionLabel(work, b.s))} ・ ${relativeTime(b.t)}</small><strong>${escapeHtml(b.ja)}</strong><em lang="en-GB">${escapeHtml(b.en)}</em></button><button type="button" class="icon-btn" data-bm-del="${b.s}:${b.i}" aria-label="しおりを外す"><svg><use href="#i-close"/></svg></button></div>`).join('')
+    ? marks.map(b => `<div class="bm-item"><button type="button" data-bm-s="${b.s}" data-bm-i="${b.i}" data-bm-n="${b.n || ''}"><small>${b.n} ・ ${escapeHtml(sectionLabel(work, b.s))} ・ ${relativeTime(b.t)}</small><strong>${escapeHtml(b.ja)}</strong><em lang="en-GB">${escapeHtml(b.en)}</em></button><button type="button" class="icon-btn" data-bm-del="${b.s}:${b.i}:${b.n || ''}" aria-label="しおりを外す"><svg><use href="#i-close"/></svg></button></div>`).join('')
     : '<p class="set-note">しおりはまだありません。本文の行を長押しすると挟めます。</p>';
 
   openSheet(work.title, `
@@ -118,10 +118,11 @@ export async function openToc(tab = 'toc') {
         }
         const del = e.target.closest('[data-bm-del]');
         if (del) {
-          const [s, i] = del.dataset.bmDel.split(':');
-          store.removeBookmark(work.id, s, Number(i));
+          const [s, i, n] = del.dataset.bmDel.split(':');
+          store.removeBookmark(work.id, { s, i: Number(i), n: Number(n) || 0 });
           del.closest('.bm-item').remove();
-          if (reader.sec?.id === s) reader.rows[Number(i)]?.classList.remove('marked');
+          const j = reader.sec?.items.findIndex(it => n ? it.n === Number(n) : (reader.sec.id === s && it.i === Number(i)));
+          if (j >= 0) reader.rows[j]?.classList.remove('marked');
           return;
         }
         const item = e.target.closest('.toc-item');
@@ -130,7 +131,7 @@ export async function openToc(tab = 'toc') {
         const back = { s: reader.sec.id, ...reader.anchor };
         closeSheet();
         if (item) await showSection(item.dataset.sid, { i: 0 });
-        else await showSection(bm.dataset.bmS, { i: Number(bm.dataset.bmI), f: 0 });
+        else await jumpToSerial(Number(bm.dataset.bmN) || 0, { s: bm.dataset.bmS, i: Number(bm.dataset.bmI) });
         savePosition();
         toast('移動しました', {
           action: '元の位置に戻る',
@@ -142,19 +143,17 @@ export async function openToc(tab = 'toc') {
 }
 
 // ============================================================
-// 長押しメニュー（しおり・コピー・太字だけ再生）
+// 長押しメニュー（しおり・コピー・ゆっくり再生）
 // ============================================================
 export function openRowMenu(idx) {
   const item = reader.sec?.items[idx];
   if (!item || item.heading) return;
   const marked = store.bookmarks(reader.work.id).some(b => b.s === reader.sec.id && b.i === idx);
-  const chunks = chunksOf(item.en);
   openSheet(`通し番号 ${item.n}`, `
     <div class="act-preview"><small>${escapeHtml(sectionLabel(reader.work, reader.sec.id))} ・ ${item.k}/${reader.sec.count}</small><p>${escapeHtml(item.ja)}</p><p class="en" lang="en-GB">${escapeHtml(plainEnglish(item.en))}</p></div>
     <div class="act-list">
       <button type="button" data-a="bm">${marked ? 'しおりを外す' : 'しおりを挟む'}</button>
       <button type="button" data-a="from">ここから連続再生</button>
-      <button type="button" data-a="chunks" ${chunks.length ? '' : 'disabled'}>太字だけ再生</button>
       <button type="button" data-a="slow">ゆっくり再生</button>
       <button type="button" data-a="copy-en">英文をコピー</button>
       <button type="button" data-a="copy-ja">和文をコピー</button>
@@ -168,7 +167,6 @@ export function openRowMenu(idx) {
         closeSheet();
         if (a === 'bm') toggleBookmark(idx);
         if (a === 'from') { setSetting('continuous', true); playIndex(idx); toast('連続再生 ON'); }
-        if (a === 'chunks') playIndex(idx, { text: chunks.join('. ') });
         if (a === 'slow') playIndex(idx, { rate: Math.max(0.6, reader.settings.rate - 0.25) });
         if (a === 'copy-en') toast(await copyText(plainEnglish(item.en)) ? '英文をコピーしました' : 'コピーできませんでした');
         if (a === 'copy-ja') toast(await copyText(item.ja) ? '和文をコピーしました' : 'コピーできませんでした');
@@ -228,14 +226,14 @@ export async function openSettings() {
       <div class="set-row"><span>文字サイズ</span>${seg('scale', [[0.9, 'A−'], [1, '標準'], [1.12, 'A+'], [1.25, 'A++']], s.scale)}</div>
       <div class="set-row"><span>テーマ<small>屋外は「昼」、夜行バス・機内は「夜」</small></span>${seg('theme', [['auto', '自動'], ['paper', '紙'], ['daylight', '昼'], ['night', '夜']], s.theme)}</div>
       <div class="set-row"><span>通し番号<small>作品全体での番号</small></span>${sw('showSerial', s.showSerial)}</div>
-      <div class="set-row"><span>章内番号<small>この章の何番目か</small></span>${sw('showLocal', s.showLocal)}</div>
+      <div class="set-row"><span>ページ内番号<small>このページの何番目か</small></span>${sw('showLocal', s.showLocal)}</div>
       <div class="set-row"><span>文字選択モード<small>長押しで単語を選んで辞書を引く（長押しメニューは止まります）</small></span>${sw('selectable', s.selectable)}</div>
     </div>
     <div class="set-group">
       <h3>音声（イギリス英語）</h3>
       <div class="set-row"><span>速さ</span>${seg('rate', CONFIG.speech.rates.map(r => [r, r.toFixed(1)]), s.rate)}</div>
       <div class="set-row"><span>声</span><select class="set-select" data-select="voice">${voiceOptions}</select></div>
-      <div class="set-row"><span>連続再生<small>読み終えたら次の文へ。章もまたぐ</small></span>${sw('continuous', s.continuous)}</div>
+      <div class="set-row"><span>連続再生<small>読み終えたら次の文へ。ページもまたぐ</small></span>${sw('continuous', s.continuous)}</div>
       <div class="set-row"><span>スクロール追従<small>スクロールして止めた位置の英語を読む</small></span>${sw('follow', s.follow)}</div>
       <p class="set-note">${voiceHint()}</p>
     </div>
@@ -339,19 +337,19 @@ export function openHelp() {
   const k = (...keys) => keys.map(x => `<span class="kbd">${x}</span>`).join('');
   const touchItems = `
       <li><b>タップ</b><span>左右どちらをタップしても、その文の英語をイギリス英語で読み上げ。もう一度タップで停止。</span></li>
-      <li><b>右へフリック</b><span>画面の中ほどを左から右へ払うと、メモ（人名辞典など）が英語の手前まで出てきます。出したまま英語を読めます。左へ払うとしまう。</span></li>
-      <li><b>長押し</b><span>しおり・コピー・ここから連続再生・太字だけ再生。</span></li>
+      <li><b>左へフリック</b><span>画面の中ほどを右から左へ払うと、メモ（人物・用語）が右から出てきます。日本語は見えたままで、タップすれば英語も鳴ります。右へ払うとしまう。</span></li>
+      <li><b>長押し</b><span>しおり・コピー・ここから連続再生・ゆっくり再生。</span></li>
       <li><b>戻る</b><span>メモやシートは、Android の戻るボタン・戻るジェスチャーでも閉じます。</span></li>`;
   const mouseItems = `
       <li><b>クリック</b><span>その文の英語をイギリス英語で読み上げ。もう一度クリックで停止。ドラッグで文字を選んでコピー・辞書引きもできます。</span></li>
-      <li><b>右クリック</b><span>しおり・コピー・ここから連続再生・太字だけ再生（Shift＋右クリックでブラウザのメニュー）。</span></li>
-      <li><b>メモ</b><span>トラックパッドを二本指で右へスワイプ、または ${k('M')} ${k('→')} で開く（左へスワイプ・${k('←')}・${k('Esc')} でしまう）。画面が広いと本文の左の余白に出ます。</span></li>`;
+      <li><b>右クリック</b><span>しおり・コピー・ここから連続再生・ゆっくり再生（Shift＋右クリックでブラウザのメニュー）。</span></li>
+      <li><b>メモ</b><span>トラックパッドを二本指で左へスワイプ、または ${k('M')} ${k('←')} で開く（右へスワイプ・${k('→')}・${k('Esc')} でしまう）。画面が広いと本文の右の余白に出ます。</span></li>`;
   openSheet('使い方', `
     <ul class="help-list">
       ${mouse ? mouseItems : touchItems}
       <li><b>追従</b><span>ONにすると、スクロールして止めた位置（左端の▶）の英語を自動で読み上げ。</span></li>
-      <li><b>連続</b><span>読み終えたら次の文へ。章もまたいで続けます。</span></li>
-      <li><b>番号</b><span>太字が作品全体の通し番号、小さい数字が章内の番号。</span></li>
+      <li><b>連続</b><span>読み終えたら次の文へ。ページもまたいで続けます。</span></li>
+      <li><b>番号</b><span>太字が作品全体の通し番号、小さい数字がページ内の番号。</span></li>
       <li><b>続きから</b><span>読んでいる位置は自動保存。次に開くとそこから再開。</span></li>
       <li><b>オフライン</b><span>一度開いた作品は端末に保存され、機内・圏外でも読めます。</span></li>
     </ul>
@@ -360,7 +358,7 @@ export function openHelp() {
     <ul class="help-list keys">
       <li><b>${k('Space')}</b><span>再生／停止</span></li>
       <li><b>${k('J')}${k('K')}</b><span>次の文／前の文を読む（${k('Shift')}＋${k('↓')}${k('↑')} でも）</span></li>
-      <li><b>${k('N')}${k('P')}</b><span>次の章／前の章</span></li>
+      <li><b>${k('N')}${k('P')}</b><span>次のページ／前のページ</span></li>
       <li><b>${k('F')}${k('C')}</b><span>追従／連続再生の切り替え</span></li>
       <li><b>${k('B')}</b><span>いまの文にしおり</span></li>
       <li><b>${k('T')}${k(',')}${k('?')}</b><span>目次／設定／この画面</span></li>

@@ -1,0 +1,25 @@
+window.STORY_SECTIONS=window.STORY_SECTIONS||{};
+window.STORY_SECTIONS['chekhov-exile:004']={id:'004',rows:[
+["韃靼人は『先生』の傍へ寄って行った。","The Tatar went up to the Teacher.",1],
+["そしてさも憎らしげに嫌悪の眸をまともに向け、ぶるぶる顫えて、破格なロシヤ語に韃靼語を混ぜながら言った。――","And, looking him straight in the face with hatred and loathing, trembling all over, and mixing Tatar words into his broken Russian, he said:"],
+["「あの人あいい人だ……いい人だ。だがお前は悪い悪い人だ。旦那あ、とてもそりゃいい人間だ。だがお前は獣だ、悪い奴だ。旦那は生きている、お前は斃った獣だ。……神様は人間を創りなすった――生きるためによ。喜びもあり、淋しいこともあり、悲しいこともあるようによ。だがお前は何にも要らねえって言う。つまり生きちゃいねえんだ。石なんだ、粘土なんだ。石にゃ何にも要らねえ。お前にも何にも要らねえ。……お前は石だ――神様はお前を愛さねえ、旦那を愛してるだ。」","“He is good… good. But you—you are bad, bad. The master is very good man. But you are beast, you are bad. The master is alive; you are dead beast… God made man to live. To have joy, and to be lonely, and to have grief. But you say you want nothing. So you are not alive. You are stone, you are clay. Stone wants nothing. You want nothing… You are stone—God does not love you; he loves the master.”",1],
+["皆が笑い出した。","Everyone burst out laughing.",1],
+["韃靼人は気難しげに眉を顰めて、片手を振った。","The Tatar frowned crossly and waved his hand."],
+["そして襤褸にくるまると焚火の方へ行ってしまった。","Then, wrapping himself in his rags, he went off to the fire."],
+["渡船夫とセミョーンはぶらぶらと小屋の中へはいった。","The ferrymen and Semyon sauntered into the hut."],
+["「うう、寒い。」じめじめする粘土の床に敷いた藁の上に大の字なりに転がりながら、一人の渡船夫が嗄れ声を出した。","“Ugh, it's cold,” croaked one of the ferrymen, sprawling full length on the straw spread over the damp clay floor.",1],
+["「うむ、温かくねえ。」もう一人が応じた、「まるで徒刑囚の暮らしだ。……」","“Aye, it's not warm,” another answered. “It's a convict's life…”",1],
+["みんな横になった。","They all lay down.",1],
+["風に戸があふられて、雪が小屋へ舞い込んだ。","The wind blew the door open, and snow swirled into the hut."],
+["誰も起きて戸を閉めに行く気はしなかった。","Nobody felt like getting up to shut it."],
+["寒いし懶い。","It was cold, and they were too lazy."],
+["「俺はいい気持だ。」セミョーンがうとうとしながら言う、「こんな気楽なことはねえさ。」","“I'm fine,” said Semyon, dozing off. “There's no easier life than this.”",1],
+["「お前は極道者よ。悪魔だって攫っちゃ行かねえってよ。」","“You're a hardened one, you are. Even the devils wouldn't take you.”",1],
+["外からは、犬の吠えるような声が聞えて来た。","From outside came a sound like a dog howling.",1],
+["「ありゃ何だ。誰がいるんだ。」","“What's that? Who's out there?”",1],
+["「韃靼人が泣いてるのよ。」","“It's the Tatar, crying.”",1],
+["「へえ……何て妙な奴だい。」","“Well… what a queer fellow.”",1],
+["「今に慣れるってことよ。」セミョーンはそう言ったかと思うと、もう寝入っていた。","“He'll get used to it,” said Semyon, and the next moment he was asleep.",1],
+["間もなく他の者も寝入った。","Soon the others were asleep too.",1],
+["戸は開けっぱなしだった。","The door was left wide open."]
+]};

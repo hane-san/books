@@ -1,4 +1,29 @@
 window.STORY_SECTIONS=window.STORY_SECTIONS||{};
 window.STORY_SECTIONS['melos:007']={id:'007',rows:[
-[`今宵呆然、歓喜に酔っているらしい花嫁に近寄り、「おめでとう。」`,`That evening, he approached the bride, who seemed almost dazed with happiness, and said, “Congratulations.”`],[`「私は疲れてしまったから、ちょっとご免こうむって眠りたい。」`,`“I am exhausted, so I would like to get a little sleep.”`],[`「眼が覚めたら、すぐに市に出かける。」`,`“As soon as I wake up, I will leave for the city.”`],[`「大切な用事があるのだ。」`,`“I have **something important to take care of**.”`],[`「私がいなくても、もうおまえには優しい亭主があるのだから、決して寂しい事は無い。」`,`“Even when I am not here, you have a kind husband now, so you will never be alone.”`],[`「おまえの兄の、一ばんきらいなものは、人を疑う事と、それから、嘘をつく事だ。」`,`“The two things your brother hates most are distrusting people and telling lies.”`],[`「おまえも、それは、知っているね。」`,`“You know that, don't you?”`],[`「亭主との間に、どんな秘密でも作ってはならぬ。」`,`“You must **not keep anything from** your husband.”`],[`「おまえに言いたいのは、それだけだ。」`,`“That is all I wanted to say to you.”`],[`「おまえの兄は、たぶん偉い男なのだから、おまえもその誇りを持っていろ。」`,`“Your brother is probably a great man, so be proud of him.”`],[`花嫁は、夢見心地で首肯いた。`,`The bride nodded as if she were in a dream.`],[`メロスは、それから花婿の肩をたたいて、`,`Melos then patted the bridegroom on the shoulder and said:`],[`「仕度の無いのはお互さまさ。」`,`“Neither of us was properly prepared.”`],[`「私の家にも、宝といっては、妹と羊だけだ。」`,`“My sister and my sheep are **all I have** of any value.”`],[`「他には、何も無い。」`,`“There is nothing else.”`],[`「全部あげよう。」`,`“You can have all of it.”`],[`「もう一つ、メロスの弟になったことを誇ってくれ。」`,`“And one more thing: be proud that you have become Melos's brother.”`],[`花婿は揉み手して、てれていた。`,`The bridegroom rubbed his hands together, looking embarrassed.`],[`メロスは笑って村人たちにも会釈して、宴席から立ち去り、羊小屋にもぐり込んで、死んだように深く眠った。`,`Melos smiled, nodded to the villagers, left the celebration, crawled into the sheep shed and slept as deeply as if he were dead.`],[`眼が覚めたのは翌る日の薄明の頃である。`,`He woke around dawn the following day.`],[`メロスは跳ね起き、南無三、寝過したか、いや、まだまだ大丈夫、これからすぐに出発すれば、約束の刻限までには十分間に合う。`,`Melos jumped up in alarm, wondering whether he had overslept, but quickly realised that if he left at once, he would still **have plenty of time to make the deadline**.`],[`きょうは是非とも、あの王に、人の信実の存するところを見せてやろう。`,`Today, he would show the king that genuine trust between people really existed.`],[`そうして笑って磔の台に上ってやる。`,`Then he would walk to the cross with a smile.`],[`メロスは、悠々と身仕度をはじめた。`,`Melos **took his time getting ready**.`],[`雨も、いくぶん小降りになっている様子である。`,`The rain seemed to have eased slightly.`],[`身仕度は出来た。`,`He was ready.`],[`さて、メロスは、ぶるんと両腕を大きく振って、雨中、矢の如く走り出た。`,`Melos swung his arms, stepped out into the rain and shot forward like an arrow.`],[`私は、今宵、殺される。`,`I will be killed tonight.`],[`殺される為に走るのだ。`,`I am running in order to be killed.`],[`身代りの友を救う為に走るのだ。`,`I am running **for the sake of** the friend who took my place.`],[`王の奸佞邪智を打ち破る為に走るのだ。`,`I am running to defeat the king's deceit and cruelty.`],[`走らなければならぬ。`,`I have to run.`],[`そうして、私は殺される。`,`And then I will be killed.`],[`若い時から名誉を守れ。`,`Protect your honour while you are young.`],[`さらば、ふるさと。`,`Farewell, my home.`]
+["濁流は、メロスの叫びをせせら笑う如く、ますます激しく躍り狂う。","The muddy torrent grew even more violent, as if it were laughing at Melos's cries.",1],
+["浪は浪を呑み、捲き、煽り立て、そうして時は、刻一刻と消えて行く。","Wave crashed into wave as the minutes continued to slip away."],
+["今はメロスも覚悟した。","Melos finally accepted what he had to do."],
+["泳ぎ切るより他に無い。","There was **no option but to swim across**."],
+["ああ、神々も照覧あれ！","Let the gods themselves watch me!"],
+["濁流にも負けぬ愛と誠の偉大な力を、いまこそ発揮して見せる。","Now I will show the true strength of love and trust, strong enough even to overcome this torrent."],
+["メロスは、ざんぶと流れに飛び込み、百匹の大蛇のようにのた打ち荒れ狂う浪を相手に、必死の闘争を開始した。","Melos threw himself into the river and began a desperate struggle against the violent waves."],
+["満身の力を腕にこめて、押し寄せ渦巻き引きずる流れを、なんのこれしきと掻きわけ掻きわけ、めくらめっぽう獅子奮迅の人の子の姿には、神も哀れと思ったか、ついに憐愍を垂れてくれた。","He put every bit of strength into his arms and fought blindly through the current; perhaps even the gods took pity on such determination."],
+["押し流されつつも、見事、対岸の樹木の幹に、すがりつく事が出来たのである。","Although the current kept dragging him away, he eventually **managed to hold on to** a tree on the opposite bank."],
+["ありがたい。","Thank goodness."],
+["メロスは馬のように大きな胴震いを一つして、すぐにまた先きを急いだ。","Melos shook himself violently like a horse and immediately hurried on."],
+["一刻といえども、むだには出来ない。","**Every second counted**."],
+["陽は既に西に傾きかけている。","The sun was already beginning to sink towards the west."],
+["ぜいぜい荒い呼吸をしながら峠をのぼり、のぼり切って、ほっとした時、突然、目の前に一隊の山賊が躍り出た。","Breathing heavily, he climbed the mountain pass, but just as he reached the top and began to relax, a group of bandits suddenly appeared in front of him."],
+["「待て。」","“Stop.”",1],
+["「何をするのだ。」","“What are you doing?”",1],
+["「私は陽の沈まぬうちに王城へ行かなければならぬ。」","“I **have to reach the palace before sunset**.”"],
+["「放せ。」","“Let me go.”"],
+["「どっこい放さぬ。」","“No. You are not going anywhere.”",1],
+["「持ちもの全部を置いて行け。」","“Leave everything you have with us.”"],
+["「私にはいのちの他には何も無い。」","“I **have nothing left but** my life.”",1],
+["「その、たった一つの命も、これから王にくれてやるのだ。」","“And I am about to give even that to the king.”"],
+["「その、いのちが欲しいのだ。」","“That life is exactly what we want.”",1],
+["「さては、王の命令で、ここで私を待ち伏せしていたのだな。」","“So you have been waiting here for me **on the king's orders**.”",1],
+["山賊たちは、ものも言わず一斉に棍棒を振り挙げた。","Without a word, the bandits all raised their clubs at once.",1],
+["メロスはひょいと、からだを折り曲げ、飛鳥の如く身近かの一人に襲いかかり、その棍棒を奪い取って、","Melos ducked quickly, threw himself at the nearest man and seized his club."]
 ]};

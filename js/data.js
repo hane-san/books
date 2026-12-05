@@ -28,8 +28,9 @@ export function escapeHtml(text) {
   return String(text ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 export const plainEnglish = (raw) => String(raw ?? '').replace(/\*\*/g, '');
+// 英語の表示：旧データの「**…**」（フレーズの印）は表示しない（読書の邪魔にならないように）
 export function englishHtml(raw) {
-  return escapeHtml(raw).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  return escapeHtml(plainEnglish(raw));
 }
 export function chunksOf(raw) {
   return [...String(raw ?? '').matchAll(/\*\*(.+?)\*\*/g)].map(m => m[1].trim()).filter(Boolean);
@@ -96,12 +97,24 @@ export async function loadSection(work, sid) {
   if (num.counts[sid] !== actual) num = await numbering(work, { recount: true }); // インデックスが古い
   const start = num.starts[sid] || 1;
   let k = 0;
-  const items = sec.rows.map(([ja, en], i) => {
+  // 3つ目の要素 1 ＝原文でここから段落が始まる（段落の印がひとつもない作品は従来どおりの表示）
+  const hasParas = INDEX[work.id]?.paras ?? sec.rows.some(r => r[2] === 1); // 作品単位（段落の途中だけの章もあるので）
+  const items = sec.rows.map(([ja, en, p], i) => {
     if (isHeading(ja, en)) return { i, heading: true, ja: ja.trim(), en: en.trim() };
     k++;
-    return { i, heading: false, ja, en, k, n: start + k - 1 };
+    return { i, heading: false, ja, en, k, n: start + k - 1, p: p === 1 };
   });
-  return { id: sid, items, count: actual, start, total: num.total };
+  // 段落の途中から始まる章（長すぎる段落を割ったとき）：頭に「段落のつづき」と出す
+  const firstText = items.find(it => !it.heading);
+  const continues = hasParas && !items[0]?.heading && firstText && !firstText.p && work.sections.indexOf(sid) > 0;
+  return { id: sid, items, count: actual, start, total: num.total, hasParas, continues };
+}
+
+// 通し番号 n の文がある章ID（読書位置・しおりを章の区切り直しに強くする）
+export async function sectionForSerial(work, n) {
+  if (!n) return null;
+  const num = await numbering(work);
+  return work.sections.find(sid => n >= num.starts[sid] && n < num.starts[sid] + (num.counts[sid] || 0)) || null;
 }
 
 // ---- 付属ファイル ----

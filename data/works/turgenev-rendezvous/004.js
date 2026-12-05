@@ -1,0 +1,28 @@
+window.STORY_SECTIONS=window.STORY_SECTIONS||{};
+window.STORY_SECTIONS['turgenev-rendezvous:004']={id:'004',rows:[
+["「おかしなことをいうやつだな！　どういえばいいというんだ？」","“What a strange creature you are! What am I supposed to say?”",1],
+["「何とか一ト言くらい……」","“Just one word…”",1],
+["「エーくどい！」ト忌々しそうに言ッて、「ヴィクトル」は起ちあがッた。","“Oh, you keep on and on!” said Viktor irritably, and stood up.",1],
+["「アラかに……かにしてちょうだいよ」ト「アクーリナ」は早や口に言ッた、かろうじて涙を呑みこみながら。","“Oh, don't be angry… please don't be angry,” Akulina said quickly, barely holding back her tears.",1],
+["「腹も立たないが、お前のわからずやにも困る……どうすればいいというんだ？　もともと女房にされないのは得心ずくじゃないか？　得心ずくじゃないか？　そんなら何が不足だ？　何が不足だよ？」トさながら返答を催促するように、グッと「アクーリナ」の顔を覗きこんで、そして指の股をひろげて手をさしだした。","“I'm not angry, but you're impossible… What do you want me to do? You knew all along I couldn't marry you, didn't you? You knew, didn't you? Then what more do you want? What more do you want?” He thrust his face close to hers, as if demanding an answer, and spread out his hands.",1],
+["「何も不足……不足はないけれど」ト吃りながら、「アクーリナ」もまた震える手先をさしだして、「ただ何とか一ト言……」","“I don't want… want anything more,” she stammered, holding out her own trembling hands, “only just one word…”",1],
+["涙をはらはらと流した。","Her tears streamed down.",1],
+["「チョッ極りを始めた」、ト「ヴィクトル」は平気で言ッた、後から眉間へ帽子を滑らしながら。","“Tch, here we go again,” said Viktor calmly, pushing his cap forward over his brows.",1],
+["「何も不足はないけれど」ト「アクーリナ」は両手を顔へ苑てて、啜り上げて泣きながら、ふたたび言葉を続いだ、「今でさえ家にいるのがつらくッてつらくッてならないのだから、これから先はどうなることかと思うと心細くッて心細くッてなりゃアしない……きっとむりやりにお嫁にやられて……苦労するに違いないから……」","“I don't want anything more,” Akulina went on, covering her face with her hands and sobbing, “but it's so hard, so very hard at home even now, and when I think what will become of me I feel so forlorn, so forlorn… they're sure to marry me off by force… and I'll be wretched…”",1],
+["「ならべろならべろ、たんと並べろ」ト「ヴィクトル」は足を踏み替えながら、口の裏で言ッた。","“Go on, go on, keep it coming,” Viktor muttered under his breath, shifting from foot to foot.",1],
+["「だからたッた一ト言、一ト言何とか……『アクーリナ』おれも……お、お、おれも……」","“So just one word, just one word… ‘Akulina, I… I… I too…’”",1],
+["不意に込み上げてくる涙に、胸がつかえて、言いきれない――「アクーリナ」は草の上へうつぶしに倒れて苦しそうに泣きだした……総身をブルブル震わして頂門で高波を打たせた……こらえに堪えた溜め涙の関が一時に切れたので。","A sudden rush of tears choked her and she could not finish; she fell face down on the grass and wept bitterly… her whole body shook and her shoulders heaved… the tears she had held back so long had burst out all at once.",1],
+["「ヴィクトル」は泣くずおれた「アクーリナ」の背なかを眺めて、しばらく眺めて、フト首をすくめて、身を転じて、そして大股にゆうゆうと立ち去ッた。","Viktor looked at her back as she lay there sobbing, looked for a while, then suddenly shrugged, turned, and strode off unhurriedly."],
+["しばらくたッた……「アクーリナ」はようやく涙をとどめて、頭を擡げて、跳り上ッて、あたりを視まわして、手を拍た、跡を追ッて駈けだそうとしたが、足が利かない――バッタリ膝をついた……モウ見るに見かねた、自分は木蔭を躍りでて、かけよろうとすると、「アクーリナ」はフト振りかえッて自分の姿を見るやいなや、たちまち忍び音にアッと叫びながら、ムックと跳ね起きて、木の間へ駈け入ッた、かと思うとモウ姿は見えなくなった。","Some time passed… At last Akulina stopped crying, raised her head, sprang up, looked round and clasped her hands; she tried to run after him, but her legs gave way and she fell to her knees… I could bear it no longer and leapt out from behind the trees to run to her; but the moment she turned and saw me, she gave a stifled cry, jumped up and ran in among the trees — and in an instant she was gone.",1],
+["草花のみは取り残されて、歴乱としてあたりに充ちた。","Only the flowers were left behind, scattered all about."],
+["自分はたちどまった、花束を拾い上げた、そして林を去ッてのらへ出た。","I stood still, picked up the bunch of flowers, and left the wood for the open fields.",1],
+["日は青々とした空に低く漂ッて、射す影も蒼さめて冷かになり、照るとはなくてただジミな水色のぼかしを見るように四方に充ちわたツた。","The sun hung low in the clear blue sky, its rays had grown pale and cold, and it no longer seemed to shine, but spread everywhere like a flat wash of watery blue."],
+["日没にはまだ半時間もあろうに、モウゆうやけがほの赤く天末を染めだした。","There was still half an hour before sunset, yet the afterglow had already begun to tinge the horizon faintly red."],
+["黄ろくからびた刈科をわたッて烈しく吹きつける野分に催されて、そりかえッた細かな落ち葉があわただしく起き上り、林に沿うた往来を横ぎって、自分の側を駈け通ッた、のらに向いて壁のようにたつ林の一面はすべてざわざわざわつき、細末の玉の屑を散らしたように、煌きはしないが、ちらついていた、また枯れ草、莠、藁の嫌いなくそこら一面にからみついた蜘蛛の巣は風に吹き靡かされて波たッていた。","Driven by a fierce wind blowing across the yellow, withered stubble, little curled fallen leaves rose up hurriedly, crossed the road along the edge of the wood and raced past me; the whole side of the wood that faced the fields like a wall was rustling and flickering, not sparkling but glinting, like scattered fragments of tiny beads; and the cobwebs tangled everywhere over dry grass, weeds and straw rippled in the wind."],
+["自分はたちどまった……心細くなッてきた、眼に遮る物象はサッパリとはしていれど、おもしろ気もおかし気もなく、さびれはてたうちにも、どうやら間近になッた冬のすさまじさが見透かされるように思われて。","I stopped… I felt forlorn; the scene before me was clear and fresh, yet it held no gaiety or charm, and in its desolation I seemed to glimpse the grimness of the approaching winter.",1],
+["小心な鵶が重そうに羽ばたきをして、烈しく風を切りながら、頭上を高く飛び過ぎたが、フト首を回らして、横目で自分をにらめて、きゅうに飛び上ッて、声をちぎるように啼きわたりながら、林の向うへかくれてしまッた。","A cautious crow flew heavily overhead, cutting sharply through the wind, then suddenly turned its head, eyed me sideways, soared up abruptly, and vanished beyond the wood with broken, cawing cries."],
+["鳩が幾羽ともなく群をなして勢込んで穀倉の方から飛んできたが、フト柱を建てたように舞い昇ッて、さてパッといっせいに野面に散ッた――ア、秋だ！","A flock of pigeons came flying briskly from the barn, suddenly rose in a column, and then scattered all at once over the fields — ah, it is autumn!"],
+["誰だか禿山の向うを通るとみえて、から車の音が虚空に響きわたッた……","Someone must have been passing beyond the bare hill, for the sound of an empty cart rang out through the air…"],
+["自分は帰宅した、が可哀そうと思ッた「アクーリナ」の姿は久しく眼前にちらついて、忘れかねた。","I went home; but the image of poor Akulina lingered before my eyes for a long time, and I could not forget it.",1],
+["持帰ッた花の束ねは、からびたままで、なおいまだに秘蔵してある………………","The bunch of flowers I brought back is withered now, but I keep it still………"]
+]};

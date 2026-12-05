@@ -138,7 +138,7 @@ attachGestures($('#reader'), {
   onSwipeStart: () => memo.dragStart(),
   onSwipeMove: (dx) => memo.dragMove(dx),
   onSwipeEnd: (dx, vx) => memo.dragEnd(dx, vx),
-  onWheelSwipe: (dir) => { if (memo.canSwipe(dir)) dir === 'right' ? memo.open() : memo.close(); }
+  onWheelSwipe: (dir) => { if (memo.canSwipe(dir)) dir === 'left' ? memo.open() : memo.close(); }
 });
 
 // ネット経由の声が鳴らず端末の声に切り替えたとき（1回だけ知らせる）
@@ -168,8 +168,9 @@ document.addEventListener('keydown', (e) => {
     case ' ': e.preventDefault(); speech.unlock(); togglePlayAt(reader.playingIdx >= 0 ? reader.playingIdx : playableAtOrAfter(a)); break;
     case 'j': case 'ArrowDown': if (e.key === 'j' || e.shiftKey) { e.preventDefault(); stepPlay(1); } break;
     case 'k': case 'ArrowUp': if (e.key === 'k' || e.shiftKey) { e.preventDefault(); stepPlay(-1); } break;
-    case 'm': case 'ArrowRight': memo.open(); break;
-    case 'ArrowLeft': memo.close(); break;
+    case 'm': memo.toggle(); break;
+    case 'ArrowLeft': memo.open(); break;   // メモは右から出る
+    case 'ArrowRight': memo.close(); break;
     case 't': openToc(); break;
     case 'f': toggleSetting('follow', '追従 ON', '追従 OFF'); break;
     case 'c': toggleSetting('continuous', '連続再生 ON', '連続再生 OFF'); break;

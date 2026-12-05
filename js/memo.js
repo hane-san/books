@@ -1,7 +1,7 @@
 // メモ欄（人名辞典・用語集）
 // ------------------------------------------------------------
-// 読書中に左→右フリックで、左から「英語列の手前まで」せり出す。
-// 本文を隠さない非モーダルなので、出したまま英語をタップ再生・スクロールできる。
+// 読書中に右→左フリックで、右から英語列の上にせり出す（日本語列は見えたまま）。
+// 非モーダルなので、出したまま日本語をタップして英語を再生・スクロールできる。
 // 画面に映っている行に出てくる項目は「この画面に登場」として上に表示。
 // 中身は作品ごとに data/works/<id>/notes.js（形式は docs/data-format.md）。
 import { CONFIG } from './config.js';
@@ -24,18 +24,17 @@ const el = () => $('#memo');
 function computeWidth() {
   const root = getComputedStyle(document.documentElement);
   const min = parseFloat(root.getPropertyValue('--memo-min')) || 190;
-  // PC の広い画面：本文の左に十分な余白があれば、本文に重ねず余白に出す
+  // PC の広い画面：本文の右に十分な余白があれば、本文に重ねず余白に出す
   const rows = document.querySelector('#reader .rows');
-  const margin = rows ? rows.getBoundingClientRect().left : 0;
+  const margin = rows ? innerWidth - rows.getBoundingClientRect().right : 0;
   const side = margin >= CONFIG.memo.sideMinMargin;
   if (side) {
     width = Math.round(Math.min(CONFIG.memo.sideMaxWidth, margin - 12));
   } else {
-    // ふだん：左から「英語列の手前まで」
+    // ふだん：右から英語列の上まで（日本語列は隠さない）
     const en = document.querySelector('.row:not(.heading) .cell.en');
     const left = en ? en.getBoundingClientRect().left : innerWidth * 0.45;
-    // 小さい画面では英語に少しもかぶらないよう、最小幅より英語列の位置を優先（ただし狭すぎるときは最小幅）
-    width = Math.round(Math.min(innerWidth * 0.96, left >= 120 ? left : Math.max(min, left)));
+    width = Math.round(Math.min(innerWidth * 0.96, Math.max(min, innerWidth - left)));
   }
   el().classList.toggle('side', side);
   el().style.setProperty('--memo-w', `${width}px`);
@@ -80,7 +79,7 @@ export const memo = {
   // ---- フリックで引き出す／しまう（指に追従） ----
   canSwipe(dir) {
     if (document.querySelector('.sheet.show')) return false;
-    return (!isOpen && dir === 'right') || (isOpen && dir === 'left');
+    return (!isOpen && dir === 'left') || (isOpen && dir === 'right');
   },
   dragStart() {
     if (!isOpen) { computeWidth(); renderBody(); }
@@ -88,16 +87,17 @@ export const memo = {
   },
   dragMove(dx) {
     const W = currentWidth();
-    const x = isOpen ? Math.min(0, Math.max(-W, dx)) : Math.min(0, -W + Math.max(0, dx));
+    // 右から出る：閉じた位置が +W、開いた位置が 0
+    const x = isOpen ? Math.max(0, Math.min(W, dx)) : Math.max(0, W + Math.min(0, dx));
     el().style.transform = `translateX(${x}px)`;
   },
   dragEnd(dx, vx) {
     const W = currentWidth();
     const G = CONFIG.gesture;
     if (!isOpen) {
-      if (dx > W * G.swipeOpenRatio || vx > G.swipeVelocity) this.open(); else this.close();
+      if (-dx > W * G.swipeOpenRatio || vx < -G.swipeVelocity) this.open(); else this.close();
     } else {
-      if (-dx > W * G.swipeOpenRatio || vx < -G.swipeVelocity) this.close(); else this.open();
+      if (dx > W * G.swipeOpenRatio || vx > G.swipeVelocity) this.close(); else this.open();
     }
   },
 

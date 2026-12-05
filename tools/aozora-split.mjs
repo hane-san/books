@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sectionSource } from './lib/works.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -178,8 +179,9 @@ export function splitSentences(para) {
 }
 
 // ---- 段落 → 行 → 章ファイル ------------------------------------------------
+// 原文の1行（＝段落。字下げで始まる地の文も、「で始まる会話も）の最初の文に段落の印 1 を付ける。
 export function toRows(lines) {
-  const rows = [];   // [ja, en]
+  const rows = [];   // [ja, en] / 段落の頭は [ja, en, 1]
   const paraEnds = new Set(); // 段落の最後の行の index（章の区切り候補）
   for (const line of lines) {
     if (!line) continue;
@@ -188,11 +190,12 @@ export function toRows(lines) {
       paraEnds.add(rows.length - 1);
       continue;
     }
+    let first = true;
     for (const s of splitSentences(line)) {
       // R9: 記号だけの行（「――」「……」）は1ブロックにせず、直前のブロックの末尾に付ける
       const prev = rows[rows.length - 1];
       if (/^[―─…‥・　\s]+$/.test(s) && prev && !(KANJI_NUM.test(prev[0]) && /^\d+$/.test(prev[1]))) prev[0] += s;
-      else rows.push([s, '']);
+      else { rows.push(first ? [s, '', 1] : [s, '']); first = false; }
     }
     paraEnds.add(rows.length - 1);
   }
@@ -218,9 +221,14 @@ export function toSections(rows, paraEnds, target = 40) {
   return sections;
 }
 
-function sectionFile(id, sid, rows) {
-  const body = rows.map(([ja, en]) => `[${JSON.stringify(ja)},${JSON.stringify(en)}]`).join(',\n');
-  return `window.STORY_SECTIONS=window.STORY_SECTIONS||{};\nwindow.STORY_SECTIONS['${id}:${sid}']={id:'${sid}',rows:[\n${body}\n]};\n`;
+const sectionFile = sectionSource;
+
+// 青空文庫ファイル → { meta, rows, paraEnds, gaiji, gaijiStat }（他のツールからも使う）
+export function parseSource(file) {
+  const raw = decode(fs.readFileSync(file));
+  const isHtml = /\.x?html?$/i.test(file) || /<html/i.test(raw.slice(0, 500));
+  const cleaned = isHtml ? cleanAozoraHtml(raw) : cleanAozoraText(raw);
+  return { ...cleaned, ...toRows(cleaned.lines) };
 }
 
 // ---- 実行 ---------------------------------------------------------------
@@ -230,10 +238,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     console.error('使い方: node tools/aozora-split.mjs <file.txt|file.html> --id <作品ID> [--rows 40] [--dry] [--force]');
     process.exit(1);
   }
-  const raw = decode(fs.readFileSync(input));
-  const isHtml = /\.x?html?$/i.test(input) || /<html/i.test(raw.slice(0, 500));
-  const { meta, lines, gaiji, gaijiStat } = isHtml ? cleanAozoraHtml(raw) : cleanAozoraText(raw);
-  const { rows, paraEnds } = toRows(lines);
+  const { meta, rows, paraEnds, gaiji, gaijiStat } = parseSource(input);
   const sections = toSections(rows, paraEnds, Number(opt('rows', 40)));
   const outDir = path.resolve(opt('out', path.join(ROOT, 'data/works', id)));
 

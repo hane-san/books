@@ -8,7 +8,7 @@ import { speech } from './speech.js';
 import { toast, haptic } from './ui.js';
 import {
   getWork, loadSection, loadTitles, escapeHtml, englishHtml, plainEnglish,
-  sectionLabel, sectionPreview, partFor
+  sectionLabel, sectionPreview, partFor, sectionForSerial
 } from './data.js';
 
 const $ = (s) => document.querySelector(s);
@@ -30,6 +30,7 @@ export const reader = {
   _saveTimer: 0,
   _bars: { y: 0, down: 0, up: 0, hidden: false },
   _rafPending: false,
+  _scrollGen: 0,
   _width: 0
 };
 
@@ -48,12 +49,45 @@ export async function openWork(workId, target = null) {
   reader.titles = await loadTitles(work);
   const saved = store.position(work.id);
   const pos = target || saved || { s: work.sections[0], i: 0, f: 0 };
-  const sid = work.sections.includes(pos.s) ? pos.s : work.sections[0];
-  await showSection(sid, { i: pos.i ?? 0, f: pos.f ?? 0 });
+  let sid = work.sections.includes(pos.s) ? pos.s : work.sections[0];
+  // 章の区切り直しで行が隣の章へ移っていても、通し番号で同じ文へ戻る
+  if (pos.n) sid = (await sectionForSerial(work, pos.n)) || sid;
+  await showSection(sid, { i: pos.i ?? 0, f: pos.f ?? 0, n: pos.n ?? null });
   return { resumed: !target && !!saved, saved };
 }
 
-export async function showSection(sid, { i = 0, f = 0, edge = null } = {}) {
+// しおり・保存位置へ：通し番号 n を優先し、なければ章ID＋行index
+export async function jumpToSerial(n, { s = null, i = 0 } = {}) {
+  const sid = (n && await sectionForSerial(reader.work, n)) || s || reader.work.sections[0];
+  return showSection(sid, { i, f: 0, n: n || null });
+}
+
+// 行index i が通し番号 n の文を指していなければ、n の行を探す
+function resolveIndex(i, n) {
+  const items = reader.sec.items;
+  const it = items[i];
+  if (it && (it.heading ? serialAt(i) === n : it.n === n)) return i;
+  const j = items.findIndex(x => x.n === n);
+  return j >= 0 ? j : i;
+}
+
+// 次の章などへ移ったら必ずいちばん上から。iOS の慣性スクロールや、フォント読込・バーの出し入れで
+// 位置が押し戻されることがあるので、移った直後に何度か上へ戻す（その間に指で触れたらやめる）
+function pinTop() {
+  const t0 = performance.now();
+  const gen = reader._scrollGen;
+  const go = () => {
+    // 指で触った・別のスクロール（連続再生の追従など）が始まったら手を引く
+    if (reader.userTouchAt > t0 || gen !== reader._scrollGen || !reader.sec) return;
+    if (scrollY !== 0) scrollTo({ top: 0, behavior: 'auto' });
+  };
+  go();
+  requestAnimationFrame(go);
+  setTimeout(go, 120);
+  setTimeout(go, 400);
+}
+
+export async function showSection(sid, { i = 0, f = 0, edge = null, n = null } = {}) {
   const work = reader.work;
   stopPlayback();
   cancelRelayout(); // 前の章の「測り直し待ち」を捨てる（新しい章に古い位置を当てないため）
@@ -64,13 +98,17 @@ export async function showSection(sid, { i = 0, f = 0, edge = null } = {}) {
     console.error(err);
     $('#tbSection').textContent = '読み込めませんでした';
     $('#tbPos').textContent = '';
-    page().innerHTML = `<div class="error">章を読み込めませんでした。<br>電波の良い場所で開き直してください。<br><small>${escapeHtml(err.message)}</small></div>`;
+    page().innerHTML = `<div class="error">ページを読み込めませんでした。<br>電波の良い場所で開き直してください。<br><small>${escapeHtml(err.message)}</small></div>`;
     return false;
   }
   render();
   measure();
   if (edge === 'last') i = lastPlayable();
-  scrollToIndex(i, f, false);
+  else if (n != null) i = resolveIndex(i, n);
+  const toTop = i === 0 && !f && !edge;
+  if (toTop) scrollTo({ top: 0, behavior: 'auto' });
+  else scrollToIndex(i, f, false);
+  if (toTop) pinTop();
   showBars(true);
   updateAnchor(true);
   reader.hooks.onSection.forEach(fn => fn(reader.sec));
@@ -100,12 +138,15 @@ function headingHtml(item) {
 
 function render() {
   const { work, sec } = reader;
-  const marks = new Set(store.bookmarks(work.id).filter(b => b.s === sec.id).map(b => b.i));
+  // しおり：通し番号で照合（古いしおりは章ID＋行index）
+  const markN = new Set(), markI = new Set();
+  for (const b of store.bookmarks(work.id)) { if (b.n) markN.add(b.n); else if (b.s === sec.id) markI.add(b.i); }
   const rowsHtml = sec.items.map(item => {
     if (item.heading) return `<div class="row heading" data-i="${item.i}">${headingHtml(item)}</div>`;
-    return `<div class="row${marks.has(item.i) ? ' marked' : ''}" data-i="${item.i}">`
-      + `<div class="cell ja" lang="ja"><span class="no"><b>${item.n}</b><small>${item.k}/${sec.count}</small></span>${escapeHtml(item.ja)}</div>`
-      + `<div class="cell en" lang="en-GB">${englishHtml(item.en)}</div></div>`;
+    const cls = 'row' + (markN.has(item.n) || markI.has(item.i) ? ' marked' : '') + (item.p ? ' para' : '');
+    return `<div class="${cls}" data-i="${item.i}">`
+      + `<div class="cell ja" lang="ja"><span class="no"><b>${item.n}</b><small>${item.k}/${sec.count}</small></span><span class="tx">${escapeHtml(item.ja)}</span></div>`
+      + `<div class="cell en" lang="en-GB"><span class="tx">${englishHtml(item.en)}</span></div></div>`;
   }).join('');
 
   const prev = prevSectionId();
@@ -116,12 +157,13 @@ function render() {
   const end = sec.start + sec.count - 1;
 
   page().innerHTML = `
-    ${prev ? `<button type="button" class="sec-nav prev" data-act="prev-section"><small>← 前の章</small><strong>${escapeHtml(sectionLabel(work, prev))}</strong></button>` : ''}
+    ${prev ? `<button type="button" class="sec-nav prev" data-act="prev-section"><small>← 前のページ</small><strong>${escapeHtml(sectionLabel(work, prev))}</strong></button>` : ''}
     <div class="sec-head"><h2>${escapeHtml(sectionLabel(work, sec.id))}<small>${escapeHtml(work.enTitle || '')}</small></h2><span>${sec.count ? `${sec.start}–${end} / ${sec.total}` : ''}</span></div>
     ${partBand}
-    <div class="rows">${rowsHtml}</div>
+    ${sec.continues ? '<p class="para-cont">前のページから段落がつづいています</p>' : ''}
+    <div class="rows${sec.hasParas ? ' has-paras' : ''}">${rowsHtml}</div>
     ${next
-      ? `<button type="button" class="sec-nav next" data-act="next-section"><small>次の章へ →</small><strong>${escapeHtml(sectionLabel(work, next))}</strong><span>${escapeHtml(sectionPreview(work, next))}</span></button>`
+      ? `<button type="button" class="sec-nav next" data-act="next-section"><small>次のページへ →</small><strong>${escapeHtml(sectionLabel(work, next))}</strong><span>${escapeHtml(sectionPreview(work, next))}</span></button>`
       : `<p class="the-end">— THE END —</p>`}
   `;
   reader.rows = [...page().querySelectorAll('.row')];
@@ -190,18 +232,21 @@ function scrollForDocY(docY) {
 function anchorAt(s = scrollY) {
   const tops = reader.tops;
   if (!tops.length) return { idx: 0, f: 0 };
-  const docY = s + lineY(s);
+  // +1.5px：スクロール量は整数に丸められるので、行の頭ちょうどに合わせても1つ前の行と判定しないように
+  const raw = s + lineY(s);
+  const docY = raw + 1.5;
   let lo = 0, hi = tops.length - 1, idx = 0;
   if (docY < tops[0]) return { idx: 0, f: 0 };
   while (lo <= hi) {
     const mid = (lo + hi) >> 1;
     if (tops[mid] <= docY) { idx = mid; lo = mid + 1; } else hi = mid - 1;
   }
-  const f = Math.min(1, Math.max(0, (docY - tops[idx]) / reader.heights[idx]));
+  const f = Math.min(1, Math.max(0, (raw - tops[idx]) / reader.heights[idx])); // 位置の割合は丸め前の値で（往復でずれない）
   return { idx, f };
 }
 
 export function scrollToIndex(idx, f = 0, smooth = false) {
+  reader._scrollGen++;
   if (!reader.tops.length) { scrollTo(0, 0); return; }
   idx = Math.max(0, Math.min(idx, reader.tops.length - 1));
   const docY = reader.tops[idx] + reader.heights[idx] * f;

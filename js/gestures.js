@@ -4,7 +4,7 @@
 // 慣性スクロール中に画面を触って止めた場合はタップ扱いにしない（誤再生防止）。
 // PC（マウス・トラックパッド）では：
 //   クリック＝再生、右クリック＝長押しメニュー（Shift＋右クリックはブラウザのメニュー）、
-//   ドラッグ＝文字選択（辞書・コピー用）、トラックパッドの二本指で横スワイプ＝メモの開閉
+//   ドラッグ＝文字選択（辞書・コピー用）、トラックパッドの二本指で横スワイプ＝メモの開閉（左へ＝開く）
 import { CONFIG } from './config.js';
 
 export function attachGestures(root, opts) {
@@ -124,7 +124,7 @@ export function attachGestures(root, opts) {
   });
 
   // トラックパッドの二本指・横スワイプ（Mac・Windows の高精度タッチパッド）
-  //   指を右へ（deltaX < 0）＝左→右フリックと同じ、指を左へ＝しまう
+  //   指を左へ（deltaX > 0）＝右→左フリックと同じ（メモを開く）、指を右へ＝しまう
   let acc = 0, lastWheel = 0, coolUntil = 0;
   root.addEventListener('wheel', (e) => {
     if (!opts.onWheelSwipe || e.ctrlKey) return;               // ctrl＋ホイール＝ピンチ拡大

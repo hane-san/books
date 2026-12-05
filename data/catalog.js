@@ -24,7 +24,7 @@ window.BOOKS_SHELVES = [
 //   parts       : （任意）部の区切り。from の章から次の part の手前までがその部
 //   sectionLabels : （任意）章の表示名を手動で指定したいときだけ
 //   titles      : （任意）見出し行に付ける題名ファイル（遠野物語の「題目」など）
-//   notes       : （任意）メモ（人名辞典など）ファイル。左→右フリックで開く
+//   notes       : （任意）メモ（人名辞典など）ファイル。右→左フリックで開く
 //   headingUnit / headingEn : （任意）見出し行の単位（例：'話' / 'Story'）。既定は「一」/「Chapter 1」
 window.BOOKS_CATALOG = (function () {
 // '001'〜'NNN' を作る小さな補助
@@ -89,14 +89,48 @@ return [
     sections: range(3),
     notes: 'data/works/chekhov-boys/notes.js'
   },
+  {
+    id: 'chekhov-marie', shelf: 'ru', icon: '🎭', title: 'マリ・デル', enTitle: "Mari d'Elle",
+    author: 'チェーホフ', authorEn: 'Anton Chekhov', translator: '神西清',
+    orig: "Mari d'Elle", year: 1886,
+    aozora: 'https://www.aozora.gr.jp/cards/001155/card52294.html',
+    sections: range(2),
+    notes: 'data/works/chekhov-marie/notes.js'
+  },
+  {
+    id: 'chekhov-exile', shelf: 'ru', icon: '⛴️', title: '追放されて', enTitle: 'In Exile',
+    author: 'チェーホフ', authorEn: 'Anton Chekhov', translator: '神西清',
+    orig: 'В ссылке', year: 1892,
+    aozora: 'https://www.aozora.gr.jp/cards/001155/card51735.html',
+    sections: range(4),
+    notes: 'data/works/chekhov-exile/notes.js'
+  },
+  {
+    id: 'chekhov-darling', shelf: 'ru', icon: '🐈', title: '可愛い女', enTitle: 'The Darling',
+    author: 'チェーホフ', authorEn: 'Anton Chekhov', translator: '神西清',
+    orig: 'Душечка', year: 1899,
+    aozora: 'https://www.aozora.gr.jp/cards/001155/card43645.html',
+    sections: range(6),
+    notes: 'data/works/chekhov-darling/notes.js'
+  },
   // ---- ゴーゴリ ----
   {
     id: 'overcoat', shelf: 'ru', icon: '🧥', title: '外套', enTitle: 'The Overcoat',
     author: 'ゴーゴリ', authorEn: 'Nikolai Gogol', translator: '平井肇',
     orig: 'Шинель', year: 1842,
     aozora: 'https://www.aozora.gr.jp/cards/000207/card357.html',
-    sections: range(15),
+    sections: range(10),
     notes: 'data/works/overcoat/notes.js'
+  },
+
+  // ---- ツルゲーネフ ----
+  {
+    id: 'turgenev-rendezvous', shelf: 'ru', icon: '🍂', title: 'あいびき', enTitle: 'The Tryst',
+    author: 'ツルゲーネフ', authorEn: 'Ivan Turgenev', translator: '二葉亭四迷',
+    orig: 'Свидание', year: 1850,
+    aozora: 'https://www.aozora.gr.jp/cards/000005/card5.html',
+    sections: range(4),
+    notes: 'data/works/turgenev-rendezvous/notes.js'
   },
 
   // ---- ドストエフスキー ----
@@ -134,11 +168,29 @@ return [
     notes: 'data/works/garshin-attalea/notes.js'
   },
 
+  // ---- ソログープ ----
+  {
+    id: 'sologub-search', shelf: 'ru', icon: '🔍', title: '身体検査', enTitle: 'The Search',
+    author: 'ソログープ', authorEn: 'Fyodor Sologub', translator: '米川正夫',
+    aozora: 'https://www.aozora.gr.jp/cards/001199/card56654.html',
+    sections: range(4),
+    notes: 'data/works/sologub-search/notes.js'
+  },
+  // ---- アンドレーエフ ----
+  {
+    id: 'andreyev-dog', shelf: 'ru', icon: '🐕', title: '犬', enTitle: 'Biter',
+    author: 'アンドレーエフ', authorEn: 'Leonid Andreyev', translator: '森鴎外',
+    orig: 'Кусака', year: 1901,
+    aozora: 'https://www.aozora.gr.jp/cards/000907/card4251.html',
+    sections: range(4),
+    notes: 'data/works/andreyev-dog/notes.js'
+  },
+
   // ============ 仮収録（動作確認用） ============
   {
     id: 'melos', shelf: 'trial', icon: '🏃', title: '走れメロス', enTitle: 'Run, Melos!',
     author: '太宰治', authorEn: 'Osamu Dazai',
-    sections: range(15),
+    sections: range(12),
     notes: 'data/works/melos/notes.js'
   },
   {

@@ -88,6 +88,8 @@ for (const work of catalog) {
         return;
       }
       const [ja, en] = row;
+      if (row.length > 2 && row[2] !== 1) err(R, '3つ目の要素は段落の印 1 だけです（[日本語, 英語, 1]）');
+      if (row[2] === 1) out.paras = true;
       if (isHeading(ja, en)) { headings.push(ja.trim()); return; }
       count++; serial++;
       out.chars += ja.replace(/[\s　「」『』（）、。！？…―]/g, '').length;
