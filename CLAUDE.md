@@ -23,7 +23,7 @@
 - ページ（章ファイル）の切れ目は段落の切れ目に。新作は `aozora-split.mjs` が自動でそうする。手直し後は `node tools/rechunk.mjs --all` で確認。
 - 新作の手順：`aozora-split.mjs` → 不要行の整理 → `fill-en.mjs --dump` → 英訳ファイル → `fill-en.mjs <id> <file>` → `notes.js` → `data/catalog.js`（`blurb`・`mood` も書く）→ `build.mjs`。
 - 訳者の著作権が切れていること（青空文庫で公開中の訳）を確認してから入れる。日本では 1967 年以前に亡くなった訳者なら切れている（大久保ゆう・結城浩などの現代の訳は不可）。
-- 棚（`data/catalog.js` の `BOOKS_SHELVES`）：`ru` ロシア短編 → `eu` ヨーロッパ短編 → `jp` 日本の短編 → `trial` 仮収録（畳み）。棚の中は作者ごとの小見出し（ヨーロッパ棚は作者の中を発表年順、日本棚は作者を生年順・作者の中を発表年順）。日本の作品は `translator` なし、原作者が 1967 年以前に没していること。
+- 棚（`data/catalog.js` の `BOOKS_SHELVES`）：`ru` ロシア短編 → `eu` ヨーロッパ短編 → `jp` 日本の短編 → `long` 長編・説話・戯曲（作品の中は発表年順）。棚の中は作者ごとの小見出し（ヨーロッパ棚は作者の中を発表年順、日本棚は作者を生年順・作者の中を発表年順）。日本の作品は `translator` なし、原作者が 1967 年以前に没していること。
 - 段落がとても長い作品（カフカなど）でページが偏ったら `node tools/rechunk.mjs <id> --resplit --rows N` で作り直す（catalog の `sections` も直る）。
 
 ## 主なファイル

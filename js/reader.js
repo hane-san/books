@@ -187,7 +187,7 @@ function endCard(work) {
     </div>`;
 }
 
-// 本棚の並びで次の作品（畳んである棚＝仮収録は、その棚の中でだけ続ける）
+// 本棚の並びで次の作品（畳んである棚は、その棚の中でだけ続ける）
 function nextWorkAfter(work) {
   const folded = new Set(shelves.filter(sh => sh.collapsed).map(sh => sh.id));
   const order = shelves.map(sh => sh.id);

@@ -9,8 +9,8 @@ window.BOOKS_SHELVES = [
     note: 'カフカの掌編から、モーパッサン・アンデルセンの名作まで。迷ったら、数分で読める「皇帝の使者」か、結末が有名な「頸飾り」から。' },
   { id: 'jp', ja: '日本の短編', en: 'Japanese Short Stories', byAuthor: true,
     note: '鴎外・芥川から賢治・南吉まで。迷ったら、7分ほどで読める「蜘蛛の糸」か「蜜柑」から。' },
-  { id: 'trial', ja: '仮収録', en: 'Trial titles', collapsed: true,
-    note: '参考アプリから移した動作確認用の作品です。三作とも青空文庫の原文どおりの全文に戻しました（ロミオとヂュリエットはト書き・訳注も含みます）。' }
+  { id: 'long', ja: '長編・説話・戯曲', en: 'Longer Works',
+    note: '何日かかけて少しずつ読む三作。どれも青空文庫の全文です。迷ったら、一話が数行から読める「遠野物語」から。' }
 ];
 
 // 1作品 = 1エントリ。本文は data/works/<id>/001.js … に置く（形式は docs/data-format.md）。
@@ -422,37 +422,13 @@ return [
     notes: 'data/works/niimi-gon/notes.js'
   },
 
-  // ============ 仮収録（動作確認用） ============
+  // ============ 長編・説話・戯曲 ============
   {
-    id: 'kokoro', shelf: 'trial', icon: '🫀', title: 'こころ', enTitle: 'Kokoro',
-    author: '夏目漱石', authorEn: 'Natsume Soseki', year: 1914,
-    aozora: 'https://www.aozora.gr.jp/cards/000148/card773.html',
-    blurb: '鎌倉の海で出会った「先生」。その心の奥にしまわれた過去とは。漱石の代表作（長編）。',
-    mood: ['ずしん'],
-    sections: range(55),
-    parts: [
-      { from: '001', ja: '上　先生と私', en: 'Sensei and I' },
-      { from: '019', ja: '中　両親と私', en: 'My Parents and I' },
-      { from: '028', ja: '下　先生と遺書', en: "Sensei's Testament" }
-    ]
-  },
-  {
-    id: 'tono', shelf: 'trial', icon: '⛰️', title: '遠野物語', enTitle: 'Tales of Tono',
-    author: '柳田國男', authorEn: 'Kunio Yanagita', year: 1910,
-    aozora: 'https://www.aozora.gr.jp/cards/001566/card52504.html',
-    blurb: '岩手・遠野に伝わる山の神、河童、ザシキワラシ……。柳田國男が書きとめた百十九の小さな話。',
-    mood: ['ふしぎ'],
-    sections: range(15),
-    titles: 'data/works/tono/titles.js',
-    sectionLabels: { '001': '序文' },
-    headingUnit: '話', headingEn: 'Story'
-  },
-  {
-    id: 'romeo', shelf: 'trial', icon: '🌹', title: 'ロミオとヂュリエット', enTitle: 'Romeo and Juliet',
+    id: 'romeo', shelf: 'long', icon: '🌹', title: 'ロミオとヂュリエット', enTitle: 'Romeo and Juliet',
     author: 'シェークスピア', translator: '坪内逍遥', authorEn: 'William Shakespeare',
     orig: 'Romeo and Juliet', year: 1597,
     aozora: 'https://www.aozora.gr.jp/cards/000264/card42773.html',
-    blurb: '敵どうしの家に生まれた若い二人の恋。坪内逍遥の訳で読む、シェイクスピアの悲劇（戯曲）。ト書きも訳注もそのまま、全五幕を通して読めます。',
+    blurb: '敵どうしの家に生まれた若い二人の恋。シェイクスピアの悲劇を、逍遥の格調高い戯曲訳で。全五幕、ト書きも訳注もそのまま。',
     mood: ['ほろり'],
     sections: range(34),
     sectionLabels: {
@@ -469,6 +445,30 @@ return [
       '032': '第五幕 第三場（一）', '033': '第五幕 第三場（二）', '034': '第五幕 第三場（三）'
     },
     notes: 'data/works/romeo/notes.js'
+  },
+  {
+    id: 'tono', shelf: 'long', icon: '⛰️', title: '遠野物語', enTitle: 'Tales of Tono',
+    author: '柳田國男', authorEn: 'Kunio Yanagita', year: 1910,
+    aozora: 'https://www.aozora.gr.jp/cards/001566/card52504.html',
+    blurb: '岩手・遠野に伝わる山の神、河童、ザシキワラシ……。柳田國男が書きとめた百十九の小さな話。一話ずつの拾い読みにも。',
+    mood: ['ふしぎ'], start: true,
+    sections: range(15),
+    titles: 'data/works/tono/titles.js',
+    sectionLabels: { '001': '序文' },
+    headingUnit: '話', headingEn: 'Story'
+  },
+  {
+    id: 'kokoro', shelf: 'long', icon: '🫀', title: 'こころ', enTitle: 'Kokoro',
+    author: '夏目漱石', authorEn: 'Natsume Soseki', year: 1914,
+    aozora: 'https://www.aozora.gr.jp/cards/000148/card773.html',
+    blurb: '鎌倉の海で出会った「先生」。その心の奥にしまわれた過去とは。上・中・下の三部からなる漱石の代表作を全文で。',
+    mood: ['ずしん'],
+    sections: range(55),
+    parts: [
+      { from: '001', ja: '上　先生と私', en: 'Sensei and I' },
+      { from: '019', ja: '中　両親と私', en: 'My Parents and I' },
+      { from: '028', ja: '下　先生と遺書', en: "Sensei's Testament" }
+    ]
   }
 ];
 })();
