@@ -7,6 +7,8 @@ window.BOOKS_SHELVES = [
     note: '一話10〜20分ほどが中心。迷ったら、短くてくすっと笑える「富籤」か、心あたたまる「百姓マレイ」から。' },
   { id: 'eu', ja: 'ヨーロッパ短編', en: 'European Short Stories', byAuthor: true,
     note: 'カフカの掌編から、モーパッサン・アンデルセンの名作まで。迷ったら、数分で読める「皇帝の使者」か、結末が有名な「頸飾り」から。' },
+  { id: 'as', ja: 'アジア文学', en: 'Asian Literature', byAuthor: true,
+    note: '明・清の怪異譚から、魯迅の近代小説、ベンガルのタゴール、朝鮮の李孝石まで。迷ったら、数分で読める「些細な事件」か、名作「故郷」から。' },
   { id: 'jp', ja: '日本の短編', en: 'Japanese Short Stories', byAuthor: true,
     note: '鴎外・芥川から賢治・南吉まで。迷ったら、7分ほどで読める「蜘蛛の糸」か「蜜柑」から。' },
   { id: 'long', ja: '長編・説話・戯曲', en: 'Longer Works',
@@ -27,23 +29,37 @@ window.BOOKS_PICKS = {
       { id: 'kafka-judgement',
         why: '婚約を遠くの友人に知らせるかどうか――父との何気ない会話が、いつの間にか審理に変わり、父は息子に「溺死を宣告する」と言い渡します。法廷も裁判官も出てこない「判決」。カフカが一晩で書き上げた出世作で、父の言い分の筋道がどこでねじれるかを追いながら読むと面白いです。' }
     ]},
+    { label: '役人と「小さな人間」', en: 'Officials and the Little Man', items: [
+      { id: 'overcoat',
+        why: 'ペテルブルクの役所で一生清書を続ける「万年九等官」アカーキイ・アカーキエウィッチ。爪に火をともして新調した外套を奪われ、「有力な人物」に訴え出ますが……。官等が人の値打ちを決める帝政ロシアの役所と、脱線だらけの語り口が読みどころ。「小さな人間」の文学の出発点です。' },
+      { id: 'pusongling-cricket',
+        why: '宮中のこおろぎ合わせのために「献上せよ」の催促が上から下へ降りてきて、最後は村役を押しつけられた実直な成ひとりが背負わされます。期限に遅れて百叩き、占いの絵を頼りに虫探し……。末端に負担が集まる仕組みの描写が妙に生々しい、清代の寓話です。' },
+      { id: 'luxun-kongyiji',
+        why: '科挙に受からず、それでも長衫だけは脱げない書生・孔乙己。「窃書は盗みの数に入らない」と言い張り、茴香豆の「茴」の字の四通りの書き方を小僧に教えたがる姿は滑稽で、だからこそ痛ましい。帳場の黒板に残る「十九銭」の借りが、最後にじわりと効いてきます。' }
+    ]},
     { label: 'アジアの歴史と土地', en: 'Asian History and Places', items: [
+      { id: 'luxun-hometown',
+        why: '家を引き払うため二十年ぶりに帰った故郷。記憶の中の閏土は、月夜の西瓜畑で猹を突く銀の頸輪の少年でしたが、再会した彼は「旦那さま」と頭を下げます。香炉と燭台、藁灰といった具体的な物から、民国初期の農村の暮らしが見えてくる一編。結びの「地上にはもともと路はあるものではない」の一節も有名です。' },
+      { id: 'leehyoseok-buckwheat',
+        why: '江原道の五日市を驢馬で渡り歩く行商人たち。月夜の峠道で、許生員は蓬坪の水車小屋でのただ一度の恋を語り、若い童伊は父を知らない身の上を明かします。塩をふりかけたような蕎麦の花の描写が美しく、最後の数行でそれまでの何気ない描写がつながる、よく計算された短編。蓬坪では今も毎年秋に作家の名を冠した祭りが開かれます。' },
       { id: 'nakajima-sangetsuki',
         why: '唐の天宝年間、隴西の秀才李徴は官吏の職を捨てて詩人を目指し、挫折の末に虎になります。山中で旧友の袁傪に語る「臆病な自尊心と、尊大な羞恥心」の独白が核心。漢文訓読調のきびきびした日本語が、英語ではどれだけ平明になるかを見比べるのも一興です。' },
+      { id: 'quyou-peony-lantern',
+        why: '元宵節の夜、牡丹の燈籠を提げた小女と美女が通りかかる。隣の老人が壁の穴から覗くと、男の隣にいたのは紅白粉を塗った骸骨――。浅井了意『伽婢子』を経て三遊亭円朝の『怪談牡丹燈籠』になった話の原典で、最後に道士が亡霊たちを裁き、判決文まで書かせるのが中国らしいところ。' },
       { id: 'tono',
         why: '早池峯・六角牛の山々、オシラサマ、ザシキワラシ、老人を追いやったという蓮台野……。遠野の人・佐々木鏡石（喜善）が語った話を柳田國男が書きとめた119話です。地名の多くが今も残っているので、遠野を歩く前の予習にぴったり。一話数行から拾い読みできます。' }
     ]},
-    { label: 'ロシアの役所と人々', en: 'Russian Officials and Ordinary People', items: [
-      { id: 'overcoat',
-        why: 'ペテルブルクの役所で一生清書を続ける「万年九等官」アカーキイ・アカーキエウィッチ。爪に火をともして新調した外套を奪われ、「有力な人物」に訴え出ますが……。官等が人の値打ちを決める帝政ロシアの役所と、脱線だらけの語り口が読みどころ。「小さな人間」の文学の出発点です。' },
+    { label: '短くて忘れがたい', en: 'Short but Unforgettable', items: [
+      { id: 'luxun-incident',
+        why: '北京の冬の朝、雇った人力車が老女を引っかける。「何でもないよ、早く行ってくれ」とせかす「わたし」と、黙って老女を派出所へ連れていく車夫。車夫の背中がだんだん大きく見えてくる場面と、思わず銅貨を一掴み渡してしまった自分への問いが残ります。' },
+      { id: 'kafka-messenger',
+        why: '臨終の皇帝が「君」ひとりに伝言を託し、使者は走り出すけれど、中庭、階段、また宮殿……と永遠に外へ出られません。3分で読めるカフカの掌編。息の長い日本語の文を、英語ではどこで区切っているかに注目すると、訳の工夫がよく見えます。' },
       { id: 'dostoevsky-marey',
         why: '復活祭のシベリアの監獄で、囚人たちの荒れように嫌気がさした「わたし」は、九つの夏の記憶を思い出します。狼が来ると怯えた少年の唇に、農奴マレイが泥だらけの太い指でそっと触れてなだめてくれたこと。ドストエフスキー自身の流刑体験にもとづく、短くて温かい回想です。' }
     ]},
     { label: '英語で味わう', en: 'For the English', items: [
       { id: 'romeo',
-        why: '逍遥の歌舞伎調の台詞（「そりゃ實か？」）と、現代のイギリス英語を一行ずつ並べて読めます。台詞が短く、ト書きは現在形（Romeo enters.）なので音読の練習にも。全部は長いので、まずは第二幕第二場、いわゆるバルコニーの場からでも。' },
-      { id: 'kafka-messenger',
-        why: '臨終の皇帝が「君」ひとりに伝言を託し、使者は走り出すけれど、中庭、階段、また宮殿……と永遠に外へ出られません。3分で読めるカフカの掌編。息の長い日本語の文を、英語ではどこで区切っているかに注目すると、訳の工夫がよく見えます。' }
+        why: '逍遥の歌舞伎調の台詞（「そりゃ實か？」）と、現代のイギリス英語を一行ずつ並べて読めます。台詞が短く、ト書きは現在形（Romeo enters.）なので音読の練習にも。全部は長いので、まずは第二幕第二場、いわゆるバルコニーの場からでも。' }
     ]}
   ]
 };
@@ -347,6 +363,89 @@ return [
     mood: ['ほろり'],
     sections: range(3),
     notes: 'data/works/andersen-matchgirl/notes.js'
+  },
+
+  // ============ アジア文学 ============
+  // 作者は生年順（瞿佑 → 蒲松齢 → タゴール → 魯迅 → 李孝石）、作者の中は発表年順
+  {
+    id: 'quyou-peony-lantern', shelf: 'as', icon: '🏮', title: '牡丹燈記', enTitle: 'The Peony Lantern',
+    author: '瞿佑', authorEn: 'Qu You', translator: '岡本綺堂',
+    orig: '牡丹燈記（『剪灯新話』）', year: 1378,
+    aozora: 'https://www.aozora.gr.jp/cards/001078/card4999.html',
+    blurb: '元宵の夜、牡丹の燈籠を提げた小女に導かれて現れた美女。男は毎晩通ってくる彼女に夢中になるが……。日本の怪談『牡丹燈籠』のもとになった明代の話を、岡本綺堂の訳で。',
+    mood: ['ぞくっと'],
+    sections: range(2),
+    notes: 'data/works/quyou-peony-lantern/notes.js'
+  },
+  {
+    id: 'pusongling-cricket', shelf: 'as', icon: '🦗', title: '促織', enTitle: 'The Cricket',
+    author: '蒲松齢', authorEn: 'Pu Songling', translator: '田中貢太郎',
+    orig: '促織（『聊斎志異』）', year: 1679,
+    aozora: 'https://www.aozora.gr.jp/cards/001051/card4938.html',
+    blurb: '宮中で流行るこおろぎ合わせのために、村役を押しつけられた実直な男が、一匹の虫を探して追い詰められていく。清代の怪異譚集『聊斎志異』から、役人の強欲を皮肉る一編。',
+    mood: ['ふしぎ'],
+    sections: range(3),
+    notes: 'data/works/pusongling-cricket/notes.js'
+  },
+  {
+    id: 'pusongling-peach', shelf: 'as', icon: '🍑', title: '偸桃', enTitle: 'Stealing a Peach',
+    author: '蒲松齢', authorEn: 'Pu Songling', translator: '田中貢太郎',
+    orig: '偸桃（『聊斎志異』）', year: 1679,
+    aozora: 'https://www.aozora.gr.jp/cards/001051/card4943.html',
+    blurb: '立春の祭りの日、役人に「桃を取ってこい」と命じられた大道芸人は、縄を天へ投げ上げて子どもを登らせる。作者が少年の日に見たという、奇術の一部始終。',
+    mood: ['ふしぎ'],
+    sections: range(2),
+    notes: 'data/works/pusongling-peach/notes.js'
+  },
+  {
+    id: 'tagore-subha', shelf: 'as', icon: '🪷', title: '唖娘スバー', enTitle: 'Subha',
+    author: 'タゴール', authorEn: 'Rabindranath Tagore', translator: '宮本百合子',
+    orig: 'Subha', year: 1893,
+    aozora: 'https://www.aozora.gr.jp/cards/001075/card15956.html',
+    blurb: 'ベンガルの川辺の村に生まれた、口のきけない娘スバー。言葉の代わりに大きな黒い眼で、牛や川と心を通わせて育つ。アジア初のノーベル文学賞作家の短編を、宮本百合子の訳で。',
+    mood: ['ほろり'],
+    sections: range(4),
+    notes: 'data/works/tagore-subha/notes.js'
+  },
+  {
+    id: 'luxun-kongyiji', shelf: 'as', icon: '🍶', title: '孔乙己', enTitle: 'Kong Yiji',
+    author: '魯迅', authorEn: 'Lu Xun', translator: '井上紅梅',
+    orig: '孔乙己', year: 1919,
+    aozora: 'https://www.aozora.gr.jp/cards/001124/card42938.html',
+    blurb: '村の酒場で、ただ一人長衫を着たまま立ち飲みする落第書生・孔乙己。漢文まじりの言い訳で笑い者にされる彼を、酒場の小僧の目から描いた魯迅初期の名短編。',
+    mood: ['ずしん'],
+    sections: range(3),
+    notes: 'data/works/luxun-kongyiji/notes.js'
+  },
+  {
+    id: 'luxun-incident', shelf: 'as', icon: '🌬️', title: '些細な事件', enTitle: 'A Small Incident',
+    author: '魯迅', authorEn: 'Lu Xun', translator: '井上紅梅',
+    orig: '一件小事', year: 1919,
+    aozora: 'https://www.aozora.gr.jp/cards/001124/card43019.html',
+    blurb: '北風の朝、雇った人力車が老女を引っかけた。「何でもないよ、早く行ってくれ」とせかす「わたし」をよそに、車夫は老女を支えて歩き出す。数分で読める小品。',
+    mood: ['しみじみ'], start: true,
+    sections: range(1),
+    notes: 'data/works/luxun-incident/notes.js'
+  },
+  {
+    id: 'luxun-hometown', shelf: 'as', icon: '🌕', title: '故郷', enTitle: 'My Old Home',
+    author: '魯迅', authorEn: 'Lu Xun', translator: '佐藤春夫',
+    orig: '故郷', year: 1921,
+    aozora: 'https://www.aozora.gr.jp/cards/001124/card59433.html',
+    blurb: '家を引き払うため二十年ぶりに帰った故郷で、少年の日の英雄・閏土と再会した「私」。彼の口から出た「旦那さま」の一言が、二人の間の壁を告げる。日本の国語教科書でもおなじみの名作を、佐藤春夫の訳で。',
+    mood: ['しみじみ'], start: true,
+    sections: range(5),
+    notes: 'data/works/luxun-hometown/notes.js'
+  },
+  {
+    id: 'leehyoseok-buckwheat', shelf: 'as', icon: '🌼', title: '蕎麦の花の頃', enTitle: 'When the Buckwheat Blooms',
+    author: '李孝石', authorEn: 'Lee Hyo-seok',
+    orig: '메밀꽃 필 무렵', year: 1936,
+    aozora: 'https://www.aozora.gr.jp/cards/001653/card54261.html',
+    blurb: '月夜の峠道、驢馬を連れた行商人の許生員が、若い仲間に生涯ただ一度の恋を語る。白い蕎麦の花の中を行く三人の道中。朝鮮近代文学の名作を、作者自身の日本語訳で。',
+    mood: ['しみじみ'],
+    sections: range(6),
+    notes: 'data/works/leehyoseok-buckwheat/notes.js'
   },
 
   // ============ 日本の短編 ============
