@@ -14,14 +14,14 @@ window.STORY_SECTIONS['sologub-search:004']={id:'004',rows:[
 ["シューラはシャツ一枚で立ったまま、おいおい泣いていた。","Shura stood there in nothing but his shirt, sobbing.",1],
 ["と、ドアの外で騒々しい人声や、賑かな叫び声などが聞えた。","Then noisy voices and lively shouts were heard outside the door."],
 ["ドアがどしんと壁にぶっつかって、誰やら赤い顔をしてにこにこ笑っている子供がはいって来た。","The door banged against the wall, and in came a boy, red in the face and grinning.",1],
-["はずかしさと、悲しさと、新しいシャツを思う嬉しさのこんぐらかった中で、シューラは誰かのうきうきしたような、もじもじしたような声を聞きわけた。","Through the tangle of shame and misery and joy at the thought of his new shirt, Shura made out someone's excited, flustered voice."],
+["はずかしさと、悲しさと、新しいシャツを思う嬉しさのこんぐらかった中で、シューラは誰かのうきうきしたような、もじもじしたような声を聞きわけた。","Through the tangle of shame and misery and joy at the thought of his new shirt, Shura made out someone’s excited, flustered voice."],
 ["走って来たためにやや息ぎれがしている。","The boy was a little out of breath from running."],
-["「めっかりました、先生。エピファーノフが自分で持ってたんです。ポケットに穴があいてたもんですから、ナイフも銀貨も長靴ん中へ落ちてたんです。今なんだか足の工合が変だと思って見たらめっかったんです。」","“They've been found, sir. Yepifanov had them all the time. There was a hole in his pocket, so the penknife and the rouble fell down into his boot. He thought his foot felt funny, and when he looked, there they were.”",1],
+["「めっかりました、先生。エピファーノフが自分で持ってたんです。ポケットに穴があいてたもんですから、ナイフも銀貨も長靴ん中へ落ちてたんです。今なんだか足の工合が変だと思って見たらめっかったんです。」","“They’ve been found, sir. Yepifanov had them all the time. There was a hole in his pocket, so the penknife and the rouble fell down into his boot. He thought his foot felt funny, and when he looked, there they were.”",1],
 ["すると急に生徒監はシューラにやさしくなって、頭を撫でたり、慰めたり、服を着るのを手伝ったりした。","At once the housemaster turned kind to Shura, stroking his head, comforting him and helping him to dress.",1],
 ["シューラは泣いてみたり、また笑い出したりした。","Shura cried a little, and then began to laugh.",1],
 ["家へ帰っても、また泣いたり笑ったりした。","At home, too, he cried and laughed again."],
 ["ママに様子を話して、訴えた。","He told Mama what had happened and complained to her."],
-["「すっかり服をぬがしちまったんだよ。あの破けたシャツを着てたら、いい恥さらしをするとこだった。」","“They took all my clothes off. If I'd been wearing that torn shirt, I'd have been so ashamed.”",1],
+["「すっかり服をぬがしちまったんだよ。あの破けたシャツを着てたら、いい恥さらしをするとこだった。」","“They took all my clothes off. If I’d been wearing that torn shirt, I’d have been so ashamed.”",1],
 ["それから……それから別に何ごとがあろう？","And then… what more was there to happen?",1],
 ["ママは生徒監のところへ出かけて行った。","Mama went to see the housemaster."],
 ["生徒監を相手にひと騒ぎ持ちあげた上、あとで訴えてやるつもりだったのである。","She meant to make a scene and then lodge a complaint."],
@@ -34,5 +34,5 @@ window.STORY_SECTIONS['sologub-search:004']={id:'004',rows:[
 ["しかし、これも経験なのだ。","But this too was experience."],
 ["人生に有益な経験なのだ。","Useful experience for life."],
 ["ママは泣きながらいった。","Mama said, weeping:",1],
-["「何にもいえないんだからね――大きくなったら、こんな事どこじゃない、まだまだひどい目にあうかも知れないんだよ。この世にはいろんな事があるからね。」","“There's nothing we can say — when you grow up, worse things than this may happen to you, much worse. All sorts of things happen in this world.”",1]
+["「何にもいえないんだからね――大きくなったら、こんな事どこじゃない、まだまだひどい目にあうかも知れないんだよ。この世にはいろんな事があるからね。」","“There’s nothing we can say — when you grow up, worse things than this may happen to you, much worse. All sorts of things happen in this world.”",1]
 ]};

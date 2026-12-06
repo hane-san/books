@@ -68,6 +68,10 @@ svg { width: 22px; height: 22px; flex: none; }
 .book-title { font: 700 16.5px/1.3 var(--font-ja); }
 .nowrap { white-space: nowrap; }
 .book-sub { display: block; margin-top: 2px; font: 500 12px/1.35 var(--font-en); color: var(--muted); }
+.book-blurb { display: block; margin-top: 6px; font: 400 12.5px/1.6 var(--font-ja); color: var(--ink); opacity: .82; }
+.book-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.tag { padding: 2px 7px; border-radius: 999px; background: var(--line); font: 600 10.5px/1.4 var(--font-ui); color: var(--muted); white-space: nowrap; }
+.tag.start { background: transparent; border: 1px solid var(--accent); color: var(--accent); padding: 1px 7px; }
 .book-meta { display: flex; gap: 8px; align-items: center; margin-top: 7px; font: 600 11px/1 var(--font-ui); color: var(--muted); }
 .book-bar { flex: 1; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
 .book-bar i { display: block; height: 100%; background: var(--accent); }
@@ -184,6 +188,7 @@ svg { width: 22px; height: 22px; flex: none; }
 .end-src { margin: 8px 12px 18px; font: 600 12.5px/1.7 var(--font-ja); color: var(--muted); }
 .end-src small { display: block; font: 500 11.5px/1.6 var(--font-en); color: var(--faint); }
 .the-end .next-work { text-align: left; }
+.the-end .nx-blurb { display: block; margin-top: 6px; font: 400 12.5px/1.6 var(--font-ja); font-style: normal; color: var(--ink); opacity: .82; }
 .end-home { margin-top: 16px; }
 
 .loading, .error { margin: 20px 6px; padding: 32px 18px; text-align: center; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--muted); font: 700 14px/1.6 var(--font-ui); }

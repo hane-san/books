@@ -1,12 +1,12 @@
 window.STORY_SECTIONS=window.STORY_SECTIONS||{};
 window.STORY_SECTIONS['chekhov-darling:004']={id:'004',rows:[
-["「わたくしどもの町では獣医の家畜検査というものがちゃんと行なわれておりませんので、そのため色んな病気がはやるんでございますわ。のべつもう、人さまが牛乳から病気をもらったとか、馬や牛から病気が感染なすったとか、そんなお話ばかり伺いますのねえ。まったく家畜の健康と申すことには、人間の健康ということに劣らず、心を配らなくてはなりませんわ」","“There's no proper veterinary inspection in our town, and that's why there's so much disease. You're forever hearing of people catching something from the milk, or being infected by horses and cows. Really, the health of domestic animals must be cared for every bit as much as the health of human beings.”",1],
-["彼女の言うことは例の獣医の考えそのままの受け売りで、今では何事によらず彼と同じ意見なのだった。","She was repeating the vet's ideas word for word, and now she agreed with him about everything.",1],
+["「わたくしどもの町では獣医の家畜検査というものがちゃんと行なわれておりませんので、そのため色んな病気がはやるんでございますわ。のべつもう、人さまが牛乳から病気をもらったとか、馬や牛から病気が感染なすったとか、そんなお話ばかり伺いますのねえ。まったく家畜の健康と申すことには、人間の健康ということに劣らず、心を配らなくてはなりませんわ」","“There’s no proper veterinary inspection in our town, and that’s why there’s so much disease. You’re forever hearing of people catching something from the milk, or being infected by horses and cows. Really, the health of domestic animals must be cared for every bit as much as the health of human beings.”",1],
+["彼女の言うことは例の獣医の考えそのままの受け売りで、今では何事によらず彼と同じ意見なのだった。","She was repeating the vet’s ideas word for word, and now she agreed with him about everything.",1],
 ["してみればもはや、もともと彼女は誰かに打ち込まずには一年と暮せない女で、今やその身の新しい幸福をわが家の離れに見出したのだということは、語るに落ちた次第だった。","It was plain, then, that she could not live a single year without attaching herself to someone, and that she had found her new happiness in the lodge in her own yard."],
 ["ほかの女だったら世間の非難を浴びずに済みそうもないこの出来事も、オーレンカのことだとなると誰ひとりとして悪く思う気にはなれず、彼女の身の上のことは何事によらずもっとも至極とうなずけるのだった。","In any other woman this would have been condemned, but no one could think ill of Olenka; everything in her life seemed perfectly natural."],
 ["彼女も獣医も、二人の仲におこった変化のことは誰にも打ち明けず、ひた隠しに隠していたけれど、あいにくこれが二人の注文どおりに行かなかったというわけは、オーレンカがおよそ秘密なんていうことは柄にもない女だったからである。","Neither she nor the vet told anyone of the change in their relations, and they tried to keep it secret, but they did not succeed, because Olenka was simply not made for secrets."],
 ["男のところへ連隊の同僚がお客にやって来たりすると、彼女はお茶をついでやったり夜食を出してやったりしながら、牛や羊のペストの話、おなじく結核の話、その町の屠殺場の話などを滔々とやりだすので、男の方ではすっかり閉口してしまい、お客の帰ったあとで彼女の手をぐいとつかまえて、腹立たしげに声を尖らせるのだった。――","When his regimental colleagues came to see him, she would pour out tea or serve supper and start holding forth about cattle plague, about tuberculosis in cattle, about the town slaughterhouse, so that he was terribly embarrassed, and when the guests had gone he would seize her by the hand and hiss angrily:"],
-["「自分の分かりもしない話をするじゃないってあんなに頼んどくのにさ！　僕たち獣医同士で話をしている時には、お願いだから口出しはやめて下さい。それは要するに、退屈なだけですからねえ！」","“I've asked you not to talk about things you don't understand! When we vets are talking among ourselves, please don't put your oar in. It's tedious, that's all!”",1],
+["「自分の分かりもしない話をするじゃないってあんなに頼んどくのにさ！　僕たち獣医同士で話をしている時には、お願いだから口出しはやめて下さい。それは要するに、退屈なだけですからねえ！」","“I’ve asked you not to talk about things you don’t understand! When we vets are talking among ourselves, please don’t put your oar in. It’s tedious, that’s all!”",1],
 ["すると彼女は、びっくりしたような眼でおどおどと彼を見て、こう聞き返す。――","And she would look at him timidly, in amazement, and ask:",1],
 ["「ヴォローヂチカ、じゃああたし何の話をすればいいのよ⁈」","“Volodichka, then what am I to talk about?!”",1],
 ["そして彼女は眼に涙をうかべて彼に抱きついて、後生だから怒らないでねと頼む――といった調子で二人は幸福だった。","And with tears in her eyes she would hug him and beg him not to be cross—and so they were happy.",1],
@@ -31,13 +31,13 @@ window.STORY_SECTIONS['chekhov-darling:004']={id:'004',rows:[
 ["町は次第に四方へひろがって行った。","Little by little the town spread out in all directions.",1],
 ["ジプシー部落も今では通りと名が変わり、例の『ティヴォリ』遊園や材木置場のあったあたりには、はや家が立ち並んで、横町がいくつもできていた。","The Gypsy quarter was now called a street, and where the Tivoli garden and the timber yard had been, houses had sprung up and a number of side streets had been laid out."],
 ["時のたつのは何と早いものだろう！","How quickly time passes!"],
-["オーレンカの家は煤ぼけて、屋根は錆び、納屋はかしぎ、庭には丈の高い雑草や刺のある蕁麻がいっぱいにはびこってしまった。","Olenka's house had grown dingy, the roof was rusty, the shed leant to one side, and the whole yard was overgrown with tall weeds and stinging nettles."],
+["オーレンカの家は煤ぼけて、屋根は錆び、納屋はかしぎ、庭には丈の高い雑草や刺のある蕁麻がいっぱいにはびこってしまった。","Olenka’s house had grown dingy, the roof was rusty, the shed leant to one side, and the whole yard was overgrown with tall weeds and stinging nettles."],
 ["当のオーレンカも老け込んで器量が落ちた。","Olenka herself had aged and lost her looks."],
 ["夏になると彼女は例の段々に坐っているが、その胸のうちは相変らずがらんとして、味気なく、例の苦艾の後味がしていたし、冬は冬で彼女は窓ぎわに坐って、じっと雪を見つめている。","In summer she would sit on the steps, and her heart was as empty as ever, and dreary, with that bitter aftertaste of wormwood; in winter she would sit at the window and stare at the snow."],
 ["春の息吹きがそよりとでもしたり、風のまにまに寺院の鐘の音がつたわって来たりすると、突然どっとばかり過去の追憶が押しよせて、あまく胸がしめつけられ、眼からは涙がとめどなく流れるけれど、それもほんの束の間のことで、胸のなかは再びがらんとしてしまい、何を甲斐に生きているのやらつくづく分からなくなる。","When there was a breath of spring in the air, or the wind carried the sound of the church bells, a sudden flood of memories would sweep over her, her heart would ache sweetly and the tears would stream from her eyes; but it lasted only a moment, and then there was emptiness again, and she no longer knew what she was living for."],
-["黒い小猫のブルイスカが甘えかかって、ごろごろと柔しく喉を鳴らすけれど、こうして猫なんぞにちやほやされてみたところで、オーレンカにはさっぱり有難くない。","Bryska, the little black cat, would rub against her and purr softly, but Olenka took no comfort in a cat's caresses."],
+["黒い小猫のブルイスカが甘えかかって、ごろごろと柔しく喉を鳴らすけれど、こうして猫なんぞにちやほやされてみたところで、オーレンカにはさっぱり有難くない。","Bryska, the little black cat, would rub against her and purr softly, but Olenka took no comfort in a cat’s caresses."],
 ["彼女の求めているのはそんなものだろうか？","Was that what she needed?"],
 ["いやいや彼女の欲しいのは、同じ愛といっても自分の全身全霊を、魂のありったけ理性のありったけを、ぎゅっと引っつかんでくれるような愛、自分に思想を、生活の方向を与えてくれるような愛、自分の老い衰えてゆく血潮を温めてくれるような愛なのだ。","No, no—what she wanted was a love that would take hold of her whole being, her whole soul and mind, that would give her ideas, a direction in life, and warm her ageing blood."],
 ["で彼女は黒いブルイスカを裾から振り払って、いまいましげにこう極めつけるのだった。――","And she would shake the black Bryska off her skirt and say irritably:"],
-["「あっちへおいで、あっちへ……。ここには用はないよ！」","“Go away, go away… You're not wanted here!”",1]
+["「あっちへおいで、あっちへ……。ここには用はないよ！」","“Go away, go away… You’re not wanted here!”",1]
 ]};

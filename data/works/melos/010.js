@@ -2,7 +2,7 @@ window.STORY_SECTIONS=window.STORY_SECTIONS||{};
 window.STORY_SECTIONS['melos:010']={id:'010',rows:[
 ["路行く人を押しのけ、跳ねとばし、メロスは黒い風のように走った。","Melos pushed past people on the road and ran like a dark wind.",1],
 ["野原で酒宴の、その宴席のまっただ中を駈け抜け、酒宴の人たちを仰天させ、犬を蹴とばし、小川を飛び越え、少しずつ沈んでゆく太陽の、十倍も早く走った。","He raced straight through a feast in a field, startling everyone there, knocked a dog aside, leapt over a stream and ran as though he could move ten times faster than the sinking sun."],
-["一団の旅人と颯っとすれちがった瞬間、不吉な会話を小耳にはさんだ。","As he rushed past a group of travellers, he **overheard part of a disturbing conversation**."],
+["一団の旅人と颯っとすれちがった瞬間、不吉な会話を小耳にはさんだ。","As he rushed past a group of travellers, he overheard part of a disturbing conversation."],
 ["「いまごろは、あの男も、磔にかかっているよ。」","“By now, that man will be on the cross.”"],
 ["ああ、その男、その男のために私は、いまこんなに走っているのだ。","That man—that is the man I am running for."],
 ["その男を死なせてはならない。","I cannot let him die."],
@@ -25,10 +25,10 @@ window.STORY_SECTIONS['melos:010']={id:'010',rows:[
 ["「もう、駄目でございます。","“It is already too late."],
 ["むだでございます。","There is no point now."],
 ["走るのは、やめて下さい。","Please stop running."],
-["もう、あの方をお助けになることは出来ません。」","You **can no longer save him**.”"],
+["もう、あの方をお助けになることは出来ません。」","You can no longer save him.”"],
 ["「いや、まだ陽は沈まぬ。」","“No. The sun has not set yet.”",1],
 ["「ちょうど今、あの方が死刑になるところです。","“They are about to execute him now.",1],
 ["ああ、あなたは遅かった。","You were too late."],
 ["おうらみ申します。","I cannot help resenting you."],
-["ほんの少し、もうちょっとでも、早かったなら！」","**If only you had been a little earlier**!”"]
+["ほんの少し、もうちょっとでも、早かったなら！」","If only you had been a little earlier!”"]
 ]};

@@ -26,7 +26,7 @@ window.STORY_SECTIONS['mori-takasebune:002']={id:'002',rows:[
 ["庄兵衛は今喜助の話を聞いて、喜助の身の上をわが身の上に引き比べてみた。","Now, hearing Kisuke’s story, Shōbei compared Kisuke’s lot with his own.",1],
 ["喜助は仕事をして給料を取っても、右から左へ人手に渡してなくしてしまうと言った。","Kisuke said that even when he worked and earned wages, he handed them straight over to others and lost them."],
 ["いかにも哀れな、気の毒な境界である。","Truly a pitiful, wretched state."],
-["しかし一転してわが身の上を顧みれば、彼と我れとの間に、はたしてどれほどの差があるか。","But turning to look at his own lot, how much difference was there, really, between him and himself?"],
+["しかし一転してわが身の上を顧みれば、彼と我れとの間に、はたしてどれほどの差があるか。","But turning to look at his own lot, how much difference was there, really, between Kisuke and himself?"],
 ["自分も上からもらう扶持米を、右から左へ人手に渡して暮らしているに過ぎぬではないか。","Did he not himself merely live by handing the rice stipend he received from above straight over to others?"],
 ["彼と我れとの相違は、いわば十露盤の桁が違っているだけで、喜助のありがたがる二百文に相当する貯蓄だに、こっちはないのである。","The difference between them was, so to speak, merely a matter of a different column on the abacus; and as for savings equal to the two hundred mon for which Kisuke was so grateful, he himself had none."],
 ["さて桁を違えて考えてみれば、鳥目二百文をでも、喜助がそれを貯蓄と見て喜んでいるのに無理はない。","Now, if one thought of it in terms of the different column, it was no wonder that Kisuke was glad to regard even two hundred coppers as savings.",1],

@@ -182,7 +182,7 @@ function endCard(work) {
   return `<div class="the-end">
       <p class="end-mark">— THE END —</p>
       <p class="end-src">${escapeHtml(work.title)}　${escapeHtml(work.author || '')}${work.translator ? `（${escapeHtml(work.translator)} 訳）` : ''}${src ? `<small>${escapeHtml(src)}</small>` : ''}</p>
-      ${nx ? `<button type="button" class="sec-nav next next-work" data-open="${escapeHtml(nx.id)}"><small>次の作品へ →</small><strong>${escapeHtml(nx.icon || '📖')} ${escapeHtml(nx.title)}</strong><span>${escapeHtml([nx.enTitle, nx.author].filter(Boolean).join(' ・ '))}</span></button>` : ''}
+      ${nx ? `<button type="button" class="sec-nav next next-work" data-open="${escapeHtml(nx.id)}"><small>次の作品へ →</small><strong>${escapeHtml(nx.icon || '📖')} ${escapeHtml(nx.title)}</strong><span>${escapeHtml([nx.enTitle, nx.author].filter(Boolean).join(' ・ '))}</span>${nx.blurb ? `<em class="nx-blurb">${escapeHtml(nx.blurb)}</em>` : ''}</button>` : ''}
       <button type="button" class="btn end-home" data-act="library">本棚へ戻る</button>
     </div>`;
 }

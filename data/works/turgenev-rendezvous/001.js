@@ -31,13 +31,13 @@ window.STORY_SECTIONS['turgenev-rendezvous:001']={id:'001',rows:[
 ["睫毛はうるんでいて、旁々の頬にもまた蒼さめた唇へかけて、涙の伝った痕が夕日にはえて、アリアリと見えた。","Her lashes were wet, and on her cheek, down towards her pale lips, the traces of tears shone plainly in the evening sun."],
 ["総じて首つきが愛らしく、鼻がすこし大く円すぎたが、それすらさのみ眼障りにはならなかッたほどで。","Her whole head was charming; her nose was a little too large and round, but even that hardly spoilt her looks."],
 ["とり分け自分の気に入ッたはその面ざし、まことに柔和でしとやかで、とり繕ろッた気色は微塵もなく、さも憂わしそうで、そしてまたあどけなく途方に暮れた趣きもあッた。","What I liked best was her expression — so gentle and modest, without the slightest affectation, so sorrowful, and yet with a childlike bewilderment in it too."],
-["たれをか待合わせているのとみえて、何か幽かに物音がしたかと思うと、少女はあわてて頭を擡げて、振り反ってみて、その大方の涼しい眼、牝鹿のもののようにおどおどしたのをば、薄暗い木蔭でひからせた。","She was evidently waiting for someone, for at the faintest sound she would lift her head hastily, look round, and her large, clear eyes, timid as a doe's, would gleam in the dim shade."],
+["たれをか待合わせているのとみえて、何か幽かに物音がしたかと思うと、少女はあわてて頭を擡げて、振り反ってみて、その大方の涼しい眼、牝鹿のもののようにおどおどしたのをば、薄暗い木蔭でひからせた。","She was evidently waiting for someone, for at the faintest sound she would lift her head hastily, look round, and her large, clear eyes, timid as a doe’s, would gleam in the dim shade."],
 ["クワッと見ひらいた眼を物音のした方へ向けて、シゲシゲ視詰めたまま、しばらく聞きすましていたが、やがて溜息を吐いて、静にこなたを振り向いて、前よりはひときわ低く屈みながら、またおもむろに花を択り分け初めた。","She would stare wide-eyed towards the sound and listen for a while, then sigh, turn quietly back, bend lower than before, and slowly begin sorting her flowers again."],
 ["擦りあかめたまぶちに、厳しく拘攣する唇、またしても濃い睫毛の下よりこぼれでる涙の雫は流れよどみて日にきらめいた。","Her eyelids were red from rubbing, her lips twitched bitterly, and again tears welled up from under her thick lashes, stopped, and glistened in the sun."],
 ["こうしてしばらく時刻を移していたが、その間少女は、かわいそうに、みじろぎをもせず、ただおりおり手で涙を拭いながら、聞きすましてのみいた、ひたすら聞きすましてのみいた……フとまたガサガサと物音がした、――少女はブルブルと震えた。","A good while passed like this, and all that time the poor girl never stirred, only wiping away her tears now and then and listening, listening intently… Suddenly there was a rustling again — and she trembled."],
 ["物音は罷まぬのみか、しだいに高まッて、近づいて、ついに思いきッた濶歩の音になると――少女は起きなおッた。","The sound did not stop; it grew louder and nearer, until at last it became a firm, confident stride — and the girl straightened up."],
 ["何となく心おくれのした気色。","She seemed to lose heart somehow."],
 ["ヒタと視詰めた眼ざしにおどおどしたところもあッた、心の焦られて堪えかねた気味も見えた。","In her fixed gaze there was timidity, and there was also an impatience she could hardly bear."],
-["しげみを漏れて男の姿がチラリ。","A man's figure flickered through the bushes."],
+["しげみを漏れて男の姿がチラリ。","A man’s figure flickered through the bushes."],
 ["少女はそなたを注視して、にわかにハッと顔を赧らめて、我も仕合とおもい顔にニッコリ笑ッて、起ち上ろうとして、フトまた萎れて、蒼ざめて、どきまぎして、――先の男が傍に来て立ち留ってから、ようやくおずおず頭を擡げて、念ずるようにその顔を視詰めた。","She looked towards him, suddenly flushed, smiled happily, began to rise — then all at once drooped again, turned pale and flustered, and only when the man had come up and stopped beside her did she timidly raise her head and gaze at his face, as if in prayer."]
 ]};

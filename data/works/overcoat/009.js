@@ -2,10 +2,10 @@ window.STORY_SECTIONS=window.STORY_SECTIONS||{};
 window.STORY_SECTIONS['overcoat:009']={id:'009',rows:[
 ["「何だね、君は、ものの順序というものを御存じないのかね？」","“Do you not understand the proper order of things?”",1],
 ["「君はいったいどこへやって来たんだ？　手続きというものを知らないのかね？」","“Do you know where you are? Are you unfamiliar with the procedure?”"],
-["「こういう場合にはまず第一、事務課へ願書を提出すべきじゃ。」","“In a case like this, you must first **submit a formal request to the administrative office**.”"],
+["「こういう場合にはまず第一、事務課へ願書を提出すべきじゃ。」","“In a case like this, you must first submit a formal request to the administrative office.”"],
 ["「するとそれが主事の手許へ行き、課長のところへ移されて、それから秘書官に廻されるちうと、初めてそれが秘書官の手を経て本官の許へ提出されるのが順序なのじゃ……」","“It then goes to the clerk in charge, then to the section head, then to the secretary, and only after that should it be brought to me. That is the proper process.”"],
 ["「ですけれど閣下、」とアカーキイ・アカーキエウィッチは、なけなしの勇気をふりしぼると同時に、おそろしく汗だくになったと自ら感じながら口を切った。","“But, Your Excellency,” Akaky Akakievich began, using what little courage he had left and feeling himself break into a sweat.",1],
-["「閣下、わたくしが、たって御迷惑なお願いをいたしまするのは、じつは、秘書官などと申しまするものは、その……まったく当てにならない連中でございますからで……」","“The reason I came directly to you is that the secretaries are... well... **not entirely reliable**.”"],
+["「閣下、わたくしが、たって御迷惑なお願いをいたしまするのは、じつは、秘書官などと申しまするものは、その……まったく当てにならない連中でございますからで……」","“The reason I came directly to you is that the secretaries are... well... not entirely reliable.”"],
 ["「なに、なに、なんだと？」と、有力者はせきこんだ。","“What? What did you say?” the official demanded.",1],
 ["「君はいったいどこからそんな精神を仕入れてきたのだ？　どこからそのような思想を持ってきたのだ？」","“Where did you get such ideas?”"],
 ["「長官や上長に対して、若い者の間には、何たる不埒な考えが拡がっとることか！」","“What extraordinary disrespect for senior officials and superiors is spreading among the younger generation!”"],
@@ -22,7 +22,7 @@ window.STORY_SECTIONS['overcoat:009']={id:'009',rows:[
 ["たちまち彼は扁桃腺を冒されて、家へたどりつくなり、一言も口をきくどころか、全身にすっかりむくみがきて、そのままどっと寝込んでしまった。","By the time he reached home, he was seriously ill and immediately took to his bed."],
 ["翌日になるとひどい熱が出た。","By the next day, he had developed a high fever."],
 ["ペテルブルグの気候の仮借なき援助によって、病勢が予想外に早く昂進した。","With the St Petersburg climate working against him, his condition deteriorated far more quickly than expected."],
-["医者は来たけれど、脈をとってみただけで、如何とも手の施しようがなかった。","The doctor came, checked his pulse and concluded that **nothing more could be done**."],
+["医者は来たけれど、脈をとってみただけで、如何とも手の施しようがなかった。","The doctor came, checked his pulse and concluded that nothing more could be done."],
 ["しかもその場で、一昼夜半もすれば間違いなく駄目だと宣告した。","He said that Akaky Akakievich would almost certainly die within a day and a half."],
 ["アカーキイ・アカーキエウィッチは、こうした自分にとって致命的な言葉を耳にしただろうか。","Whether Akaky Akakievich heard those words is impossible to know."],
 ["なぜなら、彼はずっと高熱にうかされて夢幻の境を彷徨していたからである。","He remained delirious with fever."],
@@ -36,9 +36,9 @@ window.STORY_SECTIONS['overcoat:009']={id:'009',rows:[
 ["それというのも第一には相続人がなかったし、第二に遺産といってもほとんど取るに足らなかったからである。","There were no heirs and almost nothing of value to inherit."],
 ["アカーキイ・アカーキエウィッチの遺骸は運び出されて、埋葬された。","His body was taken away and buried."],
 ["かくして、そんな人間は初めから生存しなかったもののように、アカーキイ・アカーキエウィッチの存在はペテルブルグから消失したのである。","And so Akaky Akakievich disappeared from St Petersburg as if he had never existed."],
-["その死後数日たって、彼の宿へ役所から、即刻出頭すべしという局長の命令をもった守衛が遣わされた。","A few days after his death, a messenger from the department arrived with an order for him to **report to the office immediately**."],
+["その死後数日たって、彼の宿へ役所から、即刻出頭すべしという局長の命令をもった守衛が遣わされた。","A few days after his death, a messenger from the department arrived with an order for him to report to the office immediately."],
 ["しかし守衛は空しく立ち帰って、彼がもはや登庁し得ないことを報告した。","The messenger returned and reported that Akaky Akakievich could no longer come to work."],
-["「なぜ？」という質問に対しては、「なぜって、亡くなってしまったんですよ。一昨々日、葬らいも済みましたそうで。」と、答えるほかはなかった。","Asked why, he could only reply, “Because he's dead. He was buried three days ago.”"],
+["「なぜ？」という質問に対しては、「なぜって、亡くなってしまったんですよ。一昨々日、葬らいも済みましたそうで。」と、答えるほかはなかった。","Asked why, he could only reply, “Because he’s dead. He was buried three days ago.”"],
 ["こんな具合にして、アカーキイ・アカーキエウィッチの死は局内に知れ渡った。","That was how news of his death spread through the department."],
 ["もうその翌日からは、彼の席に新しい役人が坐っていた。","By the very next day, a new official was sitting at his desk."]
 ]};

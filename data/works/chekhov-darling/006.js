@@ -19,9 +19,9 @@ window.STORY_SECTIONS['chekhov-darling:006']={id:'006',rows:[
 ["行き会う人々はその顔をつくづく眺めて、思わずうれしくなってこう話しかける。――","People meeting her would look at her with pleasure and say:"],
 ["「こんにちは、可愛いオリガ・セミョーノヴナ！　ご機嫌はいかが、可愛い女？」","“Good morning, Olga Semyonovna, darling! How are you, darling?”",1],
 ["「当節では中学の勉強もなかなか難しくなりましてねえ」と彼女は市場でそんな話をする。","“The lessons at the high school are very hard nowadays,” she would say at the market.",1],
-["「ほんとに冗談じゃありませんわ、昨日なんかも一年生はお伽詩の暗誦と、ラテン語のお訳と、もう一つ何か宿題が出たんでございますよ。まったく、小っちゃな子にあれでいいものでしょうかねえ？」","“It's no joke, I can tell you. Only yesterday the first form had a fable to learn by heart, a Latin translation and some other homework besides. Really, is that right for a little child?”"],
+["「ほんとに冗談じゃありませんわ、昨日なんかも一年生はお伽詩の暗誦と、ラテン語のお訳と、もう一つ何か宿題が出たんでございますよ。まったく、小っちゃな子にあれでいいものでしょうかねえ？」","“It’s no joke, I can tell you. Only yesterday the first form had a fable to learn by heart, a Latin translation and some other homework besides. Really, is that right for a little child?”"],
 ["それから彼女は先生がたの噂、授業の話、教科書の話と、かねがねサーシャから聞いていることをそのままに述べ立てる。","And then she would talk about the teachers, the lessons, the textbooks—just what Sasha had told her.",1],
-["二時すぎに二人そろって昼食をとり、晩になると二人そろって予習をしたり泣いたりする。","After two o'clock they had dinner together, and in the evening they prepared his lessons together and cried together.",1],
+["二時すぎに二人そろって昼食をとり、晩になると二人そろって予習をしたり泣いたりする。","After two o’clock they had dinner together, and in the evening they prepared his lessons together and cried together.",1],
 ["やがて彼を寝床へ入れてやりながら、彼女は長いあいだ彼のために十字を切ったり、小声でお祈りを唱えたりして、それが済んで自分も寝床へはいると、夢ともなく現ともなしに遠いおぼろげな行く末々のこと、サーシャが大学を出て、医者かそれとも技師になって、借家ならぬ自分の大きな邸宅を構え、自家用の馬からしゃれた半幌の馬車までそろい、嫁をもらい、子どもができる……といったふうのことを空想して楽しむ。","When she put him to bed, she would make the sign of the cross over him for a long time and murmur a prayer, and then, going to bed herself, she would dream, half awake, of the distant, misty future, when Sasha would have finished at the university and become a doctor or an engineer, and would have a big house of his own, horses and a smart carriage, and would marry and have children…"],
 ["とろとろと眠りに落ちながら、やはり同じことを考えつづけて、涙がつぶった眼からあふれて両の頬をつたわり落ちる。","She would fall asleep still thinking the same thoughts, and tears would run from her closed eyes down her cheeks."],
 ["そして黒い小猫が彼女の小脇にそい寝をして、しきりに喉を鳴らしている。――","And the little black cat would lie at her side, purring:"],
@@ -30,7 +30,7 @@ window.STORY_SECTIONS['chekhov-darling:006']={id:'006',rows:[
 ["オーレンカははっと眼ざめて、恐ろしさに息もつけない。","Olenka woke with a start, breathless with fear."],
 ["心臓の鼓動はわれるようだ。","Her heart was pounding fit to burst."],
 ["半分間ほどすると、またもや叩く音。","Half a minute later came another knock."],
-["『ハリコフから電報が来たんだわ』と彼女は、からだじゅうがくがく顫えだしながら考える。","‘It's a telegram from Kharkov,’ she thought, beginning to tremble all over.",1],
+["『ハリコフから電報が来たんだわ』と彼女は、からだじゅうがくがく顫えだしながら考える。","‘It’s a telegram from Kharkov,’ she thought, beginning to tremble all over.",1],
 ["『あれの母親が、サーシャをハリコフへ呼び寄せようって言うんだわ。……ああどうしよう！』","‘His mother wants Sasha to come to her in Kharkov… Oh, heavens!’"],
 ["彼女は身も世もあらぬ気持になる。","She was in despair.",1],
 ["頭も、足も、手も冷たくなって、自分ほど不仕合せな人間は世界じゅうに一人もないような気がする。","Her head, her feet and her hands went cold, and it seemed to her that there was no one in the whole world so unhappy as she."],
@@ -40,5 +40,5 @@ window.STORY_SECTIONS['chekhov-darling:006']={id:'006',rows:[
 ["心臓のおもしがだんだんひいて行って、ふたたびほっと楽な気持になる。","Little by little the weight lifted from her heart, and she felt at ease again.",1],
 ["彼女はまた横になって、サーシャのことを考えつづける。","She lay down again and went on thinking about Sasha."],
 ["当のサーシャは隣の部屋でぐっすり寝入っていて、時々こんな寝言をいっている。――","Sasha himself was fast asleep in the next room and every now and then said in his sleep:"],
-["「よおし覚えてろ！　あっちい行けったら！　乱暴するない！」","“I'll give it to you! Get away! Stop fighting!”",1]
+["「よおし覚えてろ！　あっちい行けったら！　乱暴するない！」","“I’ll give it to you! Get away! Stop fighting!”",1]
 ]};
