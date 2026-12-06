@@ -8,7 +8,7 @@ window.BOOKS_SHELVES = [
   { id: 'eu', ja: 'ヨーロッパ短編', en: 'European Short Stories', byAuthor: true,
     note: 'カフカの掌編から、モーパッサン・アンデルセンの名作まで。迷ったら、数分で読める「皇帝の使者」か、結末が有名な「頸飾り」から。' },
   { id: 'as', ja: 'アジア文学', en: 'Asian Literature', byAuthor: true,
-    note: 'ペルシアの四行詩『ルバイヤート』、明・清の怪異譚から、魯迅の「狂人日記」「阿Q正伝」、ベンガルのタゴール、朝鮮の李孝石まで。迷ったら、数分で読める「些細な事件」か、名作「故郷」から。' },
+    note: 'ペルシアの四行詩『ルバイヤート』、明・清の怪異譚から、魯迅の「狂人日記」「薬」「阿Q正伝」、ベンガルのタゴール、朝鮮の李孝石まで。迷ったら、数分で読める「些細な事件」か、名作「故郷」から。' },
   { id: 'jp', ja: '日本の短編', en: 'Japanese Short Stories', byAuthor: true,
     note: '鴎外・芥川から賢治・南吉まで。迷ったら、7分ほどで読める「蜘蛛の糸」か「蜜柑」から。' },
   { id: 'long', ja: '長編・説話・戯曲', en: 'Longer Works',
@@ -452,6 +452,16 @@ return [
     mood: ['ずしん'],
     sections: range(3),
     notes: 'data/works/luxun-kongyiji/notes.js'
+  },
+  {
+    id: 'luxun-medicine', shelf: 'as', icon: '🫖', title: '薬', enTitle: 'Medicine',
+    author: '魯迅', authorEn: 'Lu Xun', translator: '井上紅梅',
+    orig: '药', year: 1919,
+    aozora: 'https://www.aozora.gr.jp/cards/001124/card42937.html',
+    blurb: '夜明け前の丁字街。茶館の主人・華老栓は、肺病の息子に効くという「薬」を、銀貨と引き換えに受け取る。その「薬」の出どころをめぐる茶館の噂話と、清明節の墓地の場面。',
+    mood: ['ぞくっと', 'ずしん'],
+    sections: range(4),
+    notes: 'data/works/luxun-medicine/notes.js'
   },
   {
     id: 'luxun-incident', shelf: 'as', icon: '🌬️', title: '些細な事件', enTitle: 'A Small Incident',
