@@ -10,7 +10,7 @@ window.BOOKS_SHELVES = [
   { id: 'jp', ja: '日本の短編', en: 'Japanese Short Stories', byAuthor: true,
     note: '鴎外・芥川から賢治・南吉まで。迷ったら、7分ほどで読める「蜘蛛の糸」か「蜜柑」から。' },
   { id: 'trial', ja: '仮収録', en: 'Trial titles', collapsed: true,
-    note: '参考アプリから移した動作確認用の作品です。遠野物語は青空文庫の原文どおりに戻しましたが、こころは日本語の本文に手直し・省略があり、ロミオとヂュリエットは原文と未照合です。' }
+    note: '参考アプリから移した動作確認用の作品です。遠野物語は青空文庫の原文どおりに戻しましたが、こころは日本語の本文に手直し・省略があり、ロミオとヂュリエットは原文の約3分の1に縮めた抄録（ト書き・訳注は省略）です。' }
 ];
 
 // 1作品 = 1エントリ。本文は data/works/<id>/001.js … に置く（形式は docs/data-format.md）。
@@ -425,7 +425,8 @@ return [
   // ============ 仮収録（動作確認用） ============
   {
     id: 'kokoro', shelf: 'trial', icon: '🫀', title: 'こころ', enTitle: 'Kokoro',
-    author: '夏目漱石', authorEn: 'Natsume Soseki',
+    author: '夏目漱石', authorEn: 'Natsume Soseki', year: 1914,
+    aozora: 'https://www.aozora.gr.jp/cards/000148/card773.html',
     blurb: '鎌倉の海で出会った「先生」。その心の奥にしまわれた過去とは。漱石の代表作（長編）。',
     mood: ['ずしん'],
     sections: range(55),
@@ -437,7 +438,8 @@ return [
   },
   {
     id: 'tono', shelf: 'trial', icon: '⛰️', title: '遠野物語', enTitle: 'Tales of Tono',
-    author: '柳田國男', authorEn: 'Kunio Yanagita',
+    author: '柳田國男', authorEn: 'Kunio Yanagita', year: 1910,
+    aozora: 'https://www.aozora.gr.jp/cards/001566/card52504.html',
     blurb: '岩手・遠野に伝わる山の神、河童、ザシキワラシ……。柳田國男が書きとめた百十九の小さな話。',
     mood: ['ふしぎ'],
     sections: range(15),
@@ -448,7 +450,9 @@ return [
   {
     id: 'romeo', shelf: 'trial', icon: '🌹', title: 'ロミオとヂュリエット', enTitle: 'Romeo and Juliet',
     author: 'シェークスピア', translator: '坪内逍遥', authorEn: 'William Shakespeare',
-    blurb: '敵どうしの家に生まれた若い二人の恋。坪内逍遥の訳で読む、シェイクスピアの悲劇（戯曲）。',
+    orig: 'Romeo and Juliet', year: 1597,
+    aozora: 'https://www.aozora.gr.jp/cards/000264/card42773.html',
+    blurb: '敵どうしの家に生まれた若い二人の恋。坪内逍遥の訳で読む、シェイクスピアの悲劇（戯曲）。※原文の約3分の1の抄録です。',
     mood: ['ほろり'],
     sections: range(15)
   }
