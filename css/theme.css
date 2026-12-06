@@ -4,6 +4,7 @@
    ・色、書体、文字サイズ、列の比率、余白はすべてここの変数。
    ・app.css はこの変数だけを参照するので、ここを書き換えれば全体が変わる。
    ・テーマは data-theme 属性で切替: paper（既定）/ daylight（屋外向け高コントラスト）/ night（夜行バス・機内）
+     / sage（若草：薄い緑の紙）/ indigo（藍：紺の夜）。設定画面の見本の色は app.css の .theme-pick
    ============================================================ */
 @import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap");
 
@@ -122,6 +123,67 @@
   --memo-bg: #1c1713;
   --shadow: 0 14px 40px rgba(0, 0, 0, .45);
   --on-chip: #6f97a6;
+  color-scheme: dark;
+}
+
+/* 若草：薄い緑の紙。白より柔らかく、紙色より涼しい。長く読む日に */
+:root[data-theme="sage"] {
+  --bg: #e8eee3;
+  --bg-grad: linear-gradient(180deg, #dbe5d3 0, #eef3ea 16rem, #e8eee3 100%);
+  --card: #f6f9f2;
+  --cell-ja: #ecf2e6;
+  --cell-en: #f7faf4;
+  --ink: #2e3a2d;
+  --ink-en: #283327;
+  --muted: #687865;
+  --faint: #9fab9a;
+  --line: #cdd8c6;
+  --line-strong: #b3c2aa;
+  --accent: #3d5840;
+  --accent-ink: #f3f8ef;
+  --chunk: #56702f;
+  --chunk-mark: rgba(104, 138, 66, .16);
+  --heading-bg: #dde7d5;
+  --heading-ink: #3d5840;
+  --playing-bg: #e3edee;
+  --playing-ring: #5f8a94;
+  --anchor-mark: #6a8c4a;
+  --bar-bg: rgba(239, 244, 235, .94);
+  --bar-ink: #3d5840;
+  --sheet-bg: #f6f9f2;
+  --memo-bg: #eef3e9;
+  --shadow: 0 14px 40px rgba(38, 58, 38, .10);
+  --on-chip: #6a8c4a;
+}
+
+/* 藍：深い紺の夜。「夜」より青く引き締まった暗さ（有機 EL の画面にも） */
+:root[data-theme="indigo"] {
+  --bg: #0e1420;
+  --bg-grad: none;
+  --card: #141b29;
+  --cell-ja: #151d2c;
+  --cell-en: #192233;
+  --ink: #ccd5e3;
+  --ink-en: #d6deeb;
+  --muted: #8591a6;
+  --faint: #5a657a;
+  --line: #263046;
+  --line-strong: #323e58;
+  --accent: #9fb6da;
+  --accent-ink: #0e1420;
+  --chunk: #bccff0;
+  --chunk-mark: rgba(159, 182, 218, .14);
+  --heading-bg: #1b2436;
+  --heading-ink: #aabfe2;
+  --playing-bg: #172739;
+  --playing-ring: #6c9dc0;
+  --anchor-mark: #9fb6da;
+  --bar-bg: rgba(15, 21, 33, .94);
+  --bar-ink: #c4d1ea;
+  --sheet-bg: #161e2e;
+  --memo-bg: #121927;
+  --shadow: 0 14px 40px rgba(0, 0, 0, .5);
+  --on-chip: #6c9dc0;
   color-scheme: dark;
 }
 

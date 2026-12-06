@@ -14,7 +14,7 @@ function write(key, value) {
 }
 
 const DEFAULT_SETTINGS = {
-  theme: 'auto',          // auto / paper / daylight / night
+  theme: 'auto',          // auto / paper / daylight / night / sage / indigo
   scale: 1,               // 文字サイズ倍率
   rate: CONFIG.speech.defaultRate,
   voice: '',              // voiceURI。空なら自動

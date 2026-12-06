@@ -188,6 +188,11 @@ export function setSetting(key, value) {
 
 const seg = (key, options, current) =>
   `<div class="seg" data-seg="${key}">${options.map(([v, label]) => `<button type="button" data-v="${v}" aria-pressed="${String(v) === String(current)}">${label}</button>`).join('')}</div>`;
+// テーマは色の見本で選ぶ（クリック処理は seg と共通：data-seg の直下の button）
+const THEMES = [['auto', '自動'], ['paper', '紙'], ['sage', '若草'], ['daylight', '昼'], ['night', '夜'], ['indigo', '藍']];
+const themePick = (current) =>
+  `<div class="theme-pick" data-seg="theme" role="group" aria-label="テーマ">${THEMES.map(([v, label]) =>
+    `<button type="button" data-v="${v}" aria-pressed="${v === current}"><span class="tp-page" aria-hidden="true"><i></i><i></i></span><span class="tp-name">${label}</span></button>`).join('')}</div>`;
 const sw = (key, on) => `<button type="button" class="switch" role="switch" data-sw="${key}" aria-checked="${!!on}"></button>`;
 
 // 端末ごとの「声が出ない・機械っぽい」ときの案内（OS の版でメニュー名が少し違うことがあります）
@@ -224,7 +229,7 @@ export async function openSettings() {
     <div class="set-group">
       <h3>表示</h3>
       <div class="set-row"><span>文字サイズ</span>${seg('scale', [[0.9, 'A−'], [1, '標準'], [1.12, 'A+'], [1.25, 'A++']], s.scale)}</div>
-      <div class="set-row"><span>テーマ<small>屋外は「昼」、夜行バス・機内は「夜」</small></span>${seg('theme', [['auto', '自動'], ['paper', '紙'], ['daylight', '昼'], ['night', '夜']], s.theme)}</div>
+      <div class="set-row stack"><span>テーマ<small>屋外は「昼」、夜行バス・機内は「夜」か「藍」。長く読む日は落ち着いた緑の「若草」も</small></span>${themePick(s.theme)}</div>
       <div class="set-row"><span>通し番号<small>作品全体での番号</small></span>${sw('showSerial', s.showSerial)}</div>
       <div class="set-row"><span>ページ内番号<small>このページの何番目か</small></span>${sw('showLocal', s.showLocal)}</div>
       <div class="set-row"><span>文字選択モード<small>長押しで単語を選んで辞書を引く（長押しメニューは止まります）</small></span>${sw('selectable', s.selectable)}</div>

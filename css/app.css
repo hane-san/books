@@ -313,6 +313,27 @@ svg { width: 22px; height: 22px; flex: none; }
 .seg { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--line); border-radius: 11px; background: var(--card); }
 .seg button { min-width: 44px; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; font: 700 12.5px/1 var(--font-ui); color: var(--muted); }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+/* テーマの見本：小さな「ページ」に左右の列と文字の線。色は各テーマの紙・文字・枠 */
+.set-row.stack { flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 2px 12px; }
+.theme-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (min-width: 560px) { .theme-pick { grid-template-columns: repeat(6, 1fr); } }
+.theme-pick button { display: grid; gap: 6px; justify-items: center; padding: 7px 6px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--muted); font: 700 12.5px/1 var(--font-ui); }
+.theme-pick button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; color: var(--ink); }
+.tp-page { --p-bg: #f3eadf; --p-ja: #f8efe3; --p-en: #fffaf4; --p-ink: #45342b; --p-line: #dcc8b6;
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 100%; max-width: 92px; height: 46px; padding: 5px; border: 1px solid var(--p-line); border-radius: 8px; background: var(--p-bg); overflow: hidden; }
+.tp-page i { display: block; border-radius: 4px; background: var(--p-ja); }
+.tp-page i:nth-child(2) { background: var(--p-en); }
+.tp-page i::before { content: ""; display: block; margin: 7px 5px 0; height: 14px;
+  background: repeating-linear-gradient(180deg, var(--p-ink) 0 2px, transparent 2px 6px); opacity: .7; border-radius: 1px; }
+[data-v="paper"] .tp-page { --p-bg: #f3eadf; --p-ja: #f8efe3; --p-en: #fffaf4; --p-ink: #45342b; --p-line: #dcc8b6; }
+[data-v="sage"] .tp-page { --p-bg: #e8eee3; --p-ja: #ecf2e6; --p-en: #f7faf4; --p-ink: #2e3a2d; --p-line: #cdd8c6; }
+[data-v="daylight"] .tp-page { --p-bg: #ffffff; --p-ja: #f6f6f4; --p-en: #ffffff; --p-ink: #111111; --p-line: #d4d4d4; }
+[data-v="night"] .tp-page { --p-bg: #17130f; --p-ja: #1f1a15; --p-en: #231d17; --p-ink: #d9cbbb; --p-line: #3a3027; }
+[data-v="indigo"] .tp-page { --p-bg: #0e1420; --p-ja: #151d2c; --p-en: #192233; --p-ink: #ccd5e3; --p-line: #263046; }
+/* 自動：左上が「紙」、右下が「夜」 */
+[data-v="auto"] .tp-page { --p-ja: #f8efe3; --p-en: #231d17; --p-line: #b9a998; background: linear-gradient(135deg, #f3eadf 0 50%, #17130f 50% 100%); }
+[data-v="auto"] .tp-page i:nth-child(1)::before { background: repeating-linear-gradient(180deg, #45342b 0 2px, transparent 2px 6px); }
+[data-v="auto"] .tp-page i:nth-child(2)::before { background: repeating-linear-gradient(180deg, #d9cbbb 0 2px, transparent 2px 6px); }
 .switch { position: relative; width: 50px; height: 30px; flex: none; border: 0; padding: 0; border-radius: 999px; background: var(--line-strong); transition: background .18s ease; }
 .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.2); transition: transform .18s ease; }
 .switch[aria-checked="true"] { background: var(--on-chip); }
