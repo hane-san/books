@@ -1,7 +1,7 @@
 // 本棚：続きから読むカード＋作品一覧
 import { store } from './store.js';
 import { relativeTime } from './ui.js';
-import { catalog, shelves, getWork, numbering, sectionLabel, escapeHtml, authorLine, readingMinutes } from './data.js';
+import { catalog, shelves, picks, getWork, numbering, sectionLabel, escapeHtml, authorLine, readingMinutes } from './data.js';
 import { isWorkSaved } from './offline.js';
 import { install } from './platform.js';
 
@@ -47,13 +47,18 @@ export async function renderLibrary() {
       <ul class="book-list">${items.join('')}</ul>
     </details>`;
   }));
+  // おすすめ（テーマ別の入口）。棚と同じく畳める
+  const pickHtml = await picksBlock();
+  const pickCount = picks ? picks.groups.reduce((n, g) => n + g.items.filter(it => getWork(it.id)).length, 0) : 0;
   // 棚が2つ以上あれば、上に「棚へ移動」のボタン列（下のほうの棚までスクロールしなくて済むように）
-  const jump = groups.length > 1
-    ? `<nav class="shelf-jump" aria-label="棚へ移動">${groups.map(({ shelf, works }) =>
-        `<button type="button" data-jump="${escapeHtml(shelf.id)}">${escapeHtml(shelf.ja)}<small>${works.length}</small></button>`).join('')}</nav>`
+  const jumps = [...(pickHtml ? [{ id: 'picks', ja: 'おすすめ', n: pickCount }] : []),
+    ...groups.map(({ shelf, works }) => ({ id: shelf.id, ja: shelf.ja, n: works.length }))];
+  const jump = jumps.length > 1
+    ? `<nav class="shelf-jump" aria-label="棚へ移動">${jumps.map(j =>
+        `<button type="button" data-jump="${escapeHtml(j.id)}">${escapeHtml(j.ja)}<small>${j.n}</small></button>`).join('')}</nav>`
     : '';
   const box = $('#shelves');
-  box.innerHTML = jump + html.join('');
+  box.innerHTML = jump + pickHtml + html.join('');
   box.querySelectorAll('details.shelf').forEach(d => d.addEventListener('toggle', () => store.set(`shelf:${d.dataset.shelf}`, d.open)));
   box.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
     const d = [...box.querySelectorAll('details.shelf')].find(x => x.dataset.shelf === b.dataset.jump);
@@ -63,6 +68,43 @@ export async function renderLibrary() {
     d.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
   }));
   renderFoot();
+}
+
+// おすすめ：テーマの小見出し → 作品カード（なぜ読むかの解説つき）
+async function picksBlock() {
+  if (!picks) return '';
+  const items = [];
+  for (const g of picks.groups) {
+    const works = g.items.map(it => ({ it, w: getWork(it.id) })).filter(x => x.w);
+    if (!works.length) continue;
+    items.push(`<li class="shelf-author">${escapeHtml(g.label)}${g.en ? `<small>${escapeHtml(g.en)}</small>` : ''}</li>`);
+    for (const { it, w } of works) items.push(await pickItem(w, it));
+  }
+  if (!items.length) return '';
+  const open = store.get('shelf:picks', true);
+  return `<details class="shelf picks" data-shelf="picks"${open ? ' open' : ''}>
+      <summary><span class="shelf-name">${escapeHtml(picks.ja || 'おすすめ')}</span>${picks.en ? `<span class="shelf-en">${escapeHtml(picks.en)}</span>` : ''}</summary>
+      ${picks.note ? `<p class="shelf-note">${escapeHtml(picks.note)}</p>` : ''}
+      <ul class="book-list">${items.join('')}</ul>
+    </details>`;
+}
+
+async function pickItem(w, it) {
+  const num = await numbering(w);
+  const pos = store.position(w.id);
+  const far = store.furthest(w.id);
+  const done = num.total && far >= num.total;
+  const pct = num.total ? Math.min(100, Math.round((pos?.n || 0) / num.total * 100)) : 0;
+  const min = readingMinutes(w);
+  const meta = done ? '読了' : pos ? `${pct}% まで読んだ` : (min ? `約${min}分` : '');
+  return `<li><button type="button" class="book pick" data-open="${w.id}">
+      <span class="book-emoji">${escapeHtml(w.icon || '📖')}</span>
+      <span>
+        <span class="book-title">${escapeHtml(w.title)}</span>
+        <span class="book-sub"><span class="nowrap">${escapeHtml(authorLine(w))}</span>${meta ? ` ・ <span class="nowrap">${escapeHtml(meta)}</span>` : ''}</span>
+        <span class="pick-why">${escapeHtml(it.why)}</span>
+      </span>
+    </button></li>`;
 }
 
 // 本棚の下：出典と、ホーム画面に追加（インストール）の案内

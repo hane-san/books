@@ -8,6 +8,7 @@ export const catalog = Array.isArray(window.BOOKS_CATALOG) ? window.BOOKS_CATALO
 const INDEX = window.BOOKS_INDEX?.works || {};
 
 export const shelves = Array.isArray(window.BOOKS_SHELVES) ? window.BOOKS_SHELVES : [];
+export const picks = window.BOOKS_PICKS?.groups?.length ? window.BOOKS_PICKS : null;
 
 export const getWork = (id) => catalog.find(w => w.id === id) || null;
 

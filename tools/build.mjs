@@ -55,6 +55,16 @@ if (!Array.isArray(catalog)) {
   process.exit(1);
 }
 
+// おすすめ（BOOKS_PICKS）の作品 id がカタログにあるか
+const picks = sandbox.window.BOOKS_PICKS;
+if (picks) {
+  const ids = new Set(catalog.map(w => w.id));
+  for (const g of picks.groups || []) for (const it of g.items || []) {
+    if (!ids.has(it.id)) err('[picks]', `${it.id} がカタログにありません`);
+    if (!it.why) err('[picks]', `${it.id} に why がありません`);
+  }
+}
+
 const index = { works: {} };
 const seenIds = new Set();
 

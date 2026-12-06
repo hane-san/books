@@ -3,7 +3,7 @@
 // ・アプリ本体（HTML/CSS/JS/カタログ/アイコン）は版ごとに事前キャッシュ（VERSION は tools/build.mjs が更新）
 // ・作品の本文は 'aozora-data-v1' に保存。手元にあれば即表示し、裏で最新版に更新（stale-while-revalidate）
 // ・Google Fonts も一度読んだら保存して、圏外でも同じ書体で表示
-const VERSION = '368d85fc79';
+const VERSION = '65759a1612';
 const SHELL_CACHE = `aozora-shell-${VERSION}`;
 const DATA_CACHE = 'aozora-data-v1';
 const FONT_CACHE = 'aozora-fonts-v1';

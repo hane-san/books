@@ -69,6 +69,9 @@ svg { width: 22px; height: 22px; flex: none; }
 .nowrap { white-space: nowrap; }
 .book-sub { display: block; margin-top: 2px; font: 500 12px/1.35 var(--font-en); color: var(--muted); }
 .book-blurb { display: block; margin-top: 6px; font: 400 12.5px/1.6 var(--font-ja); color: var(--ink); opacity: .82; }
+.pick { grid-template-columns: 46px 1fr; align-items: start; }
+.pick .book-emoji { padding-top: 2px; }
+.pick-why { display: block; margin-top: 7px; font: 400 13px/1.75 var(--font-ja); color: var(--ink); }
 .book-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .tag { padding: 2px 7px; border-radius: 999px; background: var(--line); font: 600 10.5px/1.4 var(--font-ui); color: var(--muted); white-space: nowrap; }
 .tag.start { background: transparent; border: 1px solid var(--accent); color: var(--accent); padding: 1px 7px; }
