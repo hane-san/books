@@ -146,9 +146,9 @@ return [
     author: 'ゴーゴリ', authorEn: 'Nikolai Gogol', translator: '平井肇',
     orig: 'Шинель', year: 1842,
     aozora: 'https://www.aozora.gr.jp/cards/000207/card357.html',
-    blurb: 'ペテルブルグの役所で清書ひとすじの小役人アカーキイ。すり切れた外套の新調が、彼の人生の一大事業になる。※日本語は参考アプリ由来の短縮版（青空文庫の原文の約6割）です。',
+    blurb: 'ペテルブルグの役所で清書ひとすじの小役人アカーキイ。すり切れた外套の新調が、彼の人生の一大事業になる。',
     mood: ['くすっと', 'ほろり'],
-    sections: range(10),
+    sections: range(8),
     notes: 'data/works/overcoat/notes.js'
   },
 
