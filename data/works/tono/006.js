@@ -36,7 +36,7 @@ window.STORY_SECTIONS['tono:006']={id:'006',rows:[
 ["境木峠と和山峠との間にて、昔は駄賃馬を追う者、しばしば狼に逢いたりき。","In the past, packhorse drivers travelling between Sakaige and Wayama passes often encountered wolves."],
 ["馬方らは夜行には、たいてい十人ばかりも群をなし、その一人が牽く馬は一端綱とてたいてい五六七匹までなれば、常に四五十匹の馬の数なり。","For night journeys the drivers usually travelled in groups of around ten. Each man led a line of five to seven horses, so a party would normally include forty or fifty horses in total."],
 ["ある時二三百ばかりの狼追い来たり、その足音山もどよむばかりなれば、あまりの恐ろしさに馬も人も一所に集まりて、そのめぐりに火を焼きてこれを防ぎたり。","On one occasion, two or three hundred wolves pursued them, their footsteps seeming to shake the mountain. Terrified, the men and horses crowded together and lit fires around themselves to keep the wolves back."],
-["されどなおその火を躍り越えて入り来るにより、ついには馬の綱を解きこれを張り回らせしに、陥穴などなりとや思いけん、それよりのちは中に飛び入らず。","The wolves still leapt over the flames, so the drivers finally untied the horses’ ropes and stretched them around the group. Perhaps mistaking them for some kind of trap, the wolves stopped trying to break through."],
+["されどなおその火を躍り越えて入り来るにより、ついには馬の綱を解きこれを張り回らせしに、穽などなりとや思いけん、それよりのちは中に飛び入らず。","The wolves still leapt over the flames, so the drivers finally untied the horses’ ropes and stretched them around the group. Perhaps mistaking them for some kind of trap, the wolves stopped trying to break through."],
 ["遠くより取り囲みて夜の明るまで吠えてありきとぞ。","They remained at a distance, surrounding the group and howling until dawn."],
 ["三八","38"],
 ["小友村の旧家の主人にて今も生存せる某爺という人、町より帰りに頻に御犬の吠ゆるを聞きて、酒に酔いたればおのれもまたその声をまねたりしに、狼も吠えながら跡より来るようなり。","An old man who still lives and was head of an established household in Otomo village once heard wolves repeatedly howling as he returned from town. Being drunk, he imitated their calls, and the wolves seemed to follow behind him, howling as they came."],
@@ -70,5 +70,5 @@ window.STORY_SECTIONS['tono:006']={id:'006',rows:[
 ["なお強く突き入れながら人を喚ぶに、誰も誰も怖れて近よらず。","He pushed his arm in further while calling for help, but everyone was too frightened to come near."],
 ["その間に鉄の腕は狼の腹まで入り、狼は苦しまぎれに鉄の腕骨を噛み砕きたり。","By then Tetsu’s arm had gone deep into the animal’s body, and in its struggle the wolf crushed the bones of his arm."],
 ["狼はその場にて死したれども、鉄も担がれて帰り程なく死したり。","The wolf died on the spot, but Tetsu was carried home and died soon afterwards."],
-["ワッポロは上羽織のことなり。","Wapporo means an outer coat.",1]
+["○ワッポロは上羽織のことなり。","Wapporo means an outer coat.",1]
 ]};

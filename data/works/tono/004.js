@@ -18,7 +18,7 @@ window.STORY_SECTIONS['tono:004']={id:'004',rows:[
 ["さては座敷ワラシなりけりと思えり。","She then concluded that it must be the Zashiki-warashi."],
 ["この家にも座敷ワラシ住めりということ、久しき以前よりの沙汰なりき。","It had long been said that a Zashiki-warashi lived in this house as well."],
 ["この神の宿りたもう家は富貴自在なりということなり。","A household where this spirit resides is said to enjoy lasting wealth and prosperity."],
-["ザシキワラシは座敷童衆なり。","The name Zashiki-warashi means, literally, a child of the sitting room.",1],
+["○ザシキワラシは座敷童衆なり。","The name Zashiki-warashi means, literally, a child of the sitting room.",1],
 ["この神のこと『石神問答』中にも記事あり。","This spirit is also discussed in Ishigami Mondo."],
 ["一八","18"],
 ["ザシキワラシまた女の児なることあり。","A Zashiki-warashi may also appear as a girl."],
@@ -51,11 +51,11 @@ window.STORY_SECTIONS['tono:004']={id:'004',rows:[
 ["平生腰かがみて衣物の裾の引きずるを、三角に取り上げて前に縫いつけてありしが、まざまざとその通りにて、縞目にも見覚えあり。","In life she had walked bent forward and had sewn the dragging hem of her robe up into a triangle at the front. The figure looked exactly the same, down to the familiar striped pattern of the cloth."],
 ["あなやと思う間もなく、二人の女の坐れる炉の脇を通り行くとて、裾にて炭取にさわりしに、丸き炭取なればくるくるとまわりたり。","Before they had time to react, the figure passed beside the hearth where the two women sat; her hem brushed the round charcoal basket and sent it spinning."],
 ["母人は気丈の人なれば振り返りあとを見送りたれば、親縁の人々の打ち臥したる座敷の方へ近より行くと思うほどに、かの狂女のけたたましき声にて、おばあさんが来たと叫びたり。","The mother was a strong-minded woman and turned to watch the figure continue towards the room where the relatives lay sleeping. Just then the troubled daughter cried out loudly, “Grandmother has come!”"],
-["その余の人々はこの声に睡を覚ましただ打ち驚くばかりなりしといえり。","The others woke at her cry and could do nothing but stare in astonishment."],
-["マーテルリンクの『侵入者』を想い起こさしむ。","This brings Maeterlinck’s The Intruder to mind.",1],
+["その余の人々はこの声に睡を覚しただ打ち驚くばかりなりしといえり。","The others woke at her cry and could do nothing but stare in astonishment."],
+["○マーテルリンクの『侵入者』を想い起こさしむ。","This brings Maeterlinck’s The Intruder to mind.",1],
 ["二三","23"],
 ["同じ人の二七日の逮夜に、知音の者集まりて、夜更くるまで念仏を唱え立ち帰らんとする時、門口の石に腰掛けてあちらを向ける老女あり。","On the eve of the memorial held two weeks after the woman’s death, friends and acquaintances gathered and chanted prayers until late at night. As they prepared to leave, they saw an old woman sitting on a stone by the gate with her back turned."],
-["そのうしろ付き正しく亡くなりし人の通りなりき。","From behind, she looked exactly like the woman who had died."],
+["そのうしろ付正しく亡くなりし人の通りなりき。","From behind, she looked exactly like the woman who had died."],
 ["これは数多の人見たる故に誰も疑わず。","So many people saw her that no one doubted what they had seen."],
 ["いかなる執着のありしにや、ついに知る人はなかりしなり。","No one ever discovered what attachment might have caused her to remain."]
 ]};

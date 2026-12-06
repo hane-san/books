@@ -10,7 +10,7 @@ window.BOOKS_SHELVES = [
   { id: 'jp', ja: '日本の短編', en: 'Japanese Short Stories', byAuthor: true,
     note: '鴎外・芥川から賢治・南吉まで。迷ったら、7分ほどで読める「蜘蛛の糸」か「蜜柑」から。' },
   { id: 'trial', ja: '仮収録', en: 'Trial titles', collapsed: true,
-    note: '参考アプリから移した動作確認用の作品です。日本語の本文に手直し・省略があり、青空文庫の原文どおりではありません。' }
+    note: '参考アプリから移した動作確認用の作品です。遠野物語は青空文庫の原文どおりに戻しましたが、こころは日本語の本文に手直し・省略があり、ロミオとヂュリエットは原文と未照合です。' }
 ];
 
 // 1作品 = 1エントリ。本文は data/works/<id>/001.js … に置く（形式は docs/data-format.md）。

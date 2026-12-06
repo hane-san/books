@@ -1,5 +1,6 @@
 window.STORY_SECTIONS=window.STORY_SECTIONS||{};
 window.STORY_SECTIONS['tono:001']={id:'001',rows:[
+["この書を外国に在る人々に呈す","This book is dedicated to those who live in foreign lands.",1],
 ["この話はすべて遠野の人佐々木鏡石君より聞きたり。","All of these stories were told to me by Kyoseki Sasaki, a man from Tono.",1],
 ["昨明治四十二年の二月ごろより始めて夜分おりおり訪ね来たりこの話をせられしを筆記せしなり。","From around February last year, 1909, he would visit me from time to time in the evening, and I wrote down what he told me."],
 ["鏡石君は話上手にはあらざれども誠実なる人なり。","Kyoseki was not a particularly gifted storyteller, but he was a sincere man."],
@@ -16,7 +17,7 @@ window.STORY_SECTIONS['tono:001']={id:'001',rows:[
 ["或いは新道なるが故に民居の来たり就ける者少なきか。","Perhaps this was because the road was new and few people had yet settled along it."],
 ["遠野の城下はすなわち煙花の街なり。","The old castle town of Tono, by contrast, was a lively place."],
 ["馬を駅亭の主人に借りて独り郊外の村々を巡りたり。","I borrowed a horse from the innkeeper and travelled alone through the surrounding villages."],
-["その馬は黒き海草をもって作りたる厚総を掛けたり。","The horse wore a thick fringe made from black seaweed."],
+["その馬は黔き海草をもって作りたる厚総を掛けたり。","The horse wore a thick fringe made from black seaweed."],
 ["虻多きためなり。","This was to protect it from the many horseflies."],
 ["猿ヶ石の渓谷は土肥えてよく拓けたり。","The Sarugaishi valley had fertile soil and was well cultivated."],
 ["路傍に石塔の多きこと諸国その比を知らず。","I know of no other part of the country with so many stone monuments by the roadside."],
@@ -51,7 +52,7 @@ window.STORY_SECTIONS['tono:001']={id:'001',rows:[
 ["かかる話を聞きかかる処を見てきてのちこれを人に語りたがらざる者果してありや。","After hearing stories like these and seeing places like these, is there really anyone who would not want to tell other people about them?"],
 ["そのような沈黙にしてかつ慎み深き人は少なくも自分の友人の中にはあることなし。","At least among my friends, I know no one quite so silent and restrained."],
 ["いわんやわが九百年前の先輩『今昔物語』のごときはその当時にありてすでに今は昔の話なりしに反しこれはこれ目前の出来事なり。","And unlike the tales in Konjaku Monogatari, which were already stories of the past nine hundred years ago, these are events from the world immediately around us."],
-["たとえ敬虔の意と誠実の態度とにおいてはあえて彼を凌ぐことを得という能わざらんも人の耳を経ること多からず人の口と筆とを倩いたること甚だ僅かなりし点においては彼の淡泊無邪気なる大納言殿かえって来たり聴くに値せり。","I would not claim to surpass that earlier work in reverence or sincerity, but these stories have passed through very few ears, mouths or pens, and in that respect even its straightforward and innocent compiler might find them worth hearing."],
+["たとえ敬虔の意と誠実の態度とにおいてはあえて彼を凌ぐことを得という能わざらんも人の耳を経ること多からず人の口と筆とを倩いたること甚だ僅なりし点においては彼の淡泊無邪気なる大納言殿かえって来たり聴くに値せり。","I would not claim to surpass that earlier work in reverence or sincerity, but these stories have passed through very few ears, mouths or pens, and in that respect even its straightforward and innocent compiler might find them worth hearing."],
 ["近代の御伽百物語の徒に至りてはその志やすでに陋かつ決してその談の妄誕にあらざることを誓いえず。","As for more recent collections of strange tales, their purpose is already rather different, and I cannot say with confidence that their stories are free from invention."],
 ["窃にもってこれと隣を比するを恥とせり。","I would be ashamed to place this book in the same category."],
 ["要するにこの書は現在の事実なり。","In short, this book deals with present realities."],
@@ -61,5 +62,6 @@ window.STORY_SECTIONS['tono:001']={id:'001',rows:[
 ["明神の山の木兎のごとくあまりにその耳を尖らしあまりにその眼を丸くし過ぎたりと責むる人あらば如何。","What if we are accused of listening too closely and staring too widely, like the owl on Mount Myojin?"],
 ["はて是非もなし。","Well, there is nothing to be done about that."],
 ["この責任のみは自分が負わねばならぬなり。","For this, at least, I must take responsibility."],
-["おきなさび飛ばず鳴かざるをちかたの森のふくろふ笑ふらんかも","Perhaps the owl in the distant woods is laughing at this old-looking creature who neither flies nor calls.",1]
+["おきなさび飛ばず鳴かざるをちかたの森のふくろふ笑ふらんかも","Perhaps the owl in the distant woods is laughing at this old-looking creature who neither flies nor calls.",1],
+["柳田国男","Kunio Yanagita",1]
 ]};
