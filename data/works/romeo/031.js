@@ -1,0 +1,28 @@
+window.STORY_SECTIONS=window.STORY_SECTIONS||{};
+window.STORY_SECTIONS['romeo:031']={id:'031',rows:[
+["第二場　ヹローナ。ロレンス法師の庵室。","Scene Two: Verona. Friar Laurence’s cell.",1],
+["フランシス派の僧ヂョン出る。","Friar John, a Franciscan, enters.",1],
+["ヂョン　フランシス宗の御僧はゐさしますか！","Friar John: Is the holy Franciscan friar here?",1],
+["なう〳〵、御坊！","Brother, brother!"],
+["ロレンス法師出る。","Friar Laurence enters.",1],
+["ロレ　あれはヂョン坊の聲ぢゃ。","Friar Laurence: That sounds like Friar John’s voice.",1],
+["……さてようこそお戻りゃったマンチュアから。","… Welcome back from Mantua."],
+["してロミオは何と被言った？","What does Romeo say?"],
+["若し筆に物せられたならば、其書面を見せやれ、","If he has written, show me his letter,"],
+["ヂョン　いやの、同伴者に連立たうとて、同門跣足の或御坊を尋ねて、町で或病家をお見舞やってゐるのに逢うたところ、町の檢疫の役人衆に兩人ながら時疫の家にゐたものぢゃと疑はれて、戸外へ出ることを禁められた、それゆゑマンチュアの急用も其場で止められてしまうたわいの。","Friar John: Well, I went to find a barefoot brother of our order to go with me, and met him visiting a sick house in the town; but the town’s health officers, suspecting that we had both been in a house where the plague was raging, forbade us to go out of doors, so my urgent journey to Mantua was stopped there and then.",1],
+["ロレ　すれば誰が持って往んだぞ、ロミオへの予の書状は？","Friar Laurence: Then who carried my letter to Romeo?",1],
+["ヂョン　はて、屆けることを能うせなんだのぢゃ。","Friar John: Why, I could not send it.",1],
+["……これ、此通り持って戻った。","… Here it is — I have brought it back."],
+["……此庵へ屆けうと思うてもな、皆が傳染を怖がりをるによって、使の男さへも雇へなんだわいの。","… I couldn’t even find a messenger to bring it back to you here, everyone was so afraid of infection."],
+["ロレ　はれ、それは物怪の不運の！","Friar Laurence: Oh, what bad luck!",1],
+["眞實、重大な容易ならぬ用向の其書面、それが等閑になった上は、どのやうな一大事が出來うも知れぬ。","That letter was no trifle; it was full of matters of great importance, and its neglect may lead to great disaster."],
+["御坊よ、早う往て、何處ぞで、鐵梃を才覺して、急いで此處へ持って來て下され。","Brother, go quickly, find an iron crowbar somewhere, and bring it here at once."],
+["ヂョン　うゝ、すれば、往て持來う。","Friar John: Very well, I’ll go and fetch it.",1],
+["ヂョン坊入る。","Friar John goes out.",1],
+["ロレ　此上は、そっと墓所まで往かねばならぬ。","Friar Laurence: Now I must go to the tomb alone.",1],
+["此三時が間に、ヂュリエットは目を覺さう。","Within these three hours, Juliet will wake."],
+["始終をロミオに知らせなんだとお知りゃったら嘸予を怨むであらう。","She will blame me bitterly when she finds that Romeo has not been told of all this."],
+["したが、マンチュアへは改めて書送り、ロミオがお來やるまでは、姫を庵室にかくまっておかう。","But I’ll write again to Mantua, and keep her hidden in my cell until Romeo comes."],
+["不便や、生きた骸となって、死人の墓の中に埋れてゐやる！","Poor living corpse, shut up in a dead man’s tomb!"],
+["ロレンス入る。","Friar Laurence goes out.",1]
+]};
