@@ -41,7 +41,7 @@ window.STORY_SECTIONS['kokoro:021']={id:'021',rows:[
 ["私は今度の事件について先生に手紙を書こうかと思って、筆を執りかけた。","I began to write to Sensei about what had happened.",1],
 ["私はそれを十行ばかり書いて已めた。","After about ten lines, I stopped."],
 ["書いた所は寸々に引き裂いて屑籠へ投げ込んだ。","I tore what I had written into pieces and threw them into the waste-paper basket."],
-["先生に宛ててそういう事を書いても仕方がないとも思ったし、前例に徴してみると、とても返事をくれそうになかったから。","I felt there was little point writing such things to Sensei, and judging from what had happened before, he was unlikely to reply anyway."],
+["（先生に宛ててそういう事を書いても仕方がないとも思ったし、前例に徴してみると、とても返事をくれそうになかったから）。","I felt there was little point writing such things to Sensei, and judging from what had happened before, he was unlikely to reply anyway."],
 ["私は淋しかった。","I was lonely."],
 ["それで手紙を書くのであった。","That was why I wanted to write."],
 ["そうして返事が来れば好いと思うのであった。","And I wanted a reply."],

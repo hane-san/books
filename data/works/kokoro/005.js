@@ -3,7 +3,7 @@ window.STORY_SECTIONS['kokoro:005']={id:'005',rows:[
 ["九","9"],
 ["私の知る限り先生と奥さんとは、仲の好い夫婦の一対であった。","As far as I could tell, Sensei and his wife were a happy couple.",1],
 ["家庭の一員として暮した事のない私のことだから、深い消息は無論解らなかったけれども、座敷で私と対坐している時、先生は何かのついでに、下女を呼ばないで、奥さんを呼ぶ事があった。","Since I had never lived as part of their household, I naturally knew little about the deeper details of their marriage; but while sitting with me, Sensei would sometimes call for his wife rather than the maid."],
-["奥さんの名は静といった。","His wife’s name was Shizu."],
+["（奥さんの名は静といった）。","His wife’s name was Shizu."],
 ["先生は「おい静」といつでも襖の方を振り向いた。","Whenever Sensei called, “Shizu,” he would turn towards the sliding doors."],
 ["その呼びかたが私には優しく聞こえた。","The way he called her sounded gentle to me."],
 ["返事をして出て来る奥さんの様子も甚だ素直であった。","She too appeared perfectly natural and affectionate when she answered and came into the room."],

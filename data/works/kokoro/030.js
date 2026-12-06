@@ -1,11 +1,11 @@
 window.STORY_SECTIONS=window.STORY_SECTIONS||{};
 window.STORY_SECTIONS['kokoro:030']={id:'030',rows:[
 ["五","5"],
-["私が夏休みを利用して始めて国へ帰った時、両親の死に断えた私の住居には、新しい主人として、叔父夫婦が入れ代って住んでいました。","When I returned home for the first time during the summer holiday, my uncle and aunt were living in the house left empty by my parents’ deaths, almost as its new master and mistress.",1],
+["「私が夏休みを利用して始めて国へ帰った時、両親の死に断えた私の住居には、新しい主人として、叔父夫婦が入れ代って住んでいました。","When I returned home for the first time during the summer holiday, my uncle and aunt were living in the house left empty by my parents’ deaths, almost as its new master and mistress.",1],
 ["これは私が東京へ出る前からの約束でした。","This had been agreed before I left for Tokyo."],
 ["たった一人取り残された私が家にいない以上、そうでもするより外に仕方がなかったのです。","Since I had been left alone and was not going to be there, there was really no other practical option."],
 ["叔父はその頃市にある色々な会社に関係していたようです。","At the time, my uncle seems to have been involved with several companies in the town.",1],
-["業務の都合からいえば、今までの居宅に寝起きする方が、二里も隔たった私の家に移るより遥かに便利だといって笑いました。","He laughed and said that, from a practical point of view, it was far more convenient for his work to remain at his existing home than to move to mine some distance away."],
+["業務の都合からいえば、今までの居宅に寝起きする方が、二里も隔った私の家に移るより遥かに便利だといって笑いました。","He laughed and said that, from a practical point of view, it was far more convenient for his work to remain at his existing home than to move to mine some distance away."],
 ["これは私の父母が亡くなった後、どう邸を始末して、私が東京へ出るかという相談の時、叔父の口を洩れた言葉であります。","He made this remark when we were discussing what to do with the house after my parents’ deaths and how I was to leave for Tokyo."],
 ["私の家は旧い歴史をもっているので、少しはその界隈で人に知られていました。","My family home had a long history and was reasonably well known in the area."],
 ["あなたの郷里でも同じ事だろうと思いますが、田舎では由緒のある家を、相続人があるのに壊したり売ったりするのは大事件です。","I imagine it is the same where you come from: in the countryside, demolishing or selling a long-established family home while there is still an heir is no small matter."],
@@ -40,7 +40,7 @@ window.STORY_SECTIONS['kokoro:030']={id:'030',rows:[
 ["しかし東京へ修業に出たばかりの私には、それが遠眼鏡で物を見るように、遥か先の距離に望まれるだけでした。","But I had only just come to Tokyo to study, and marriage seemed far too distant to think about seriously."],
 ["私は叔父の希望に承諾を与えないで、ついにまた私の家を去りました。","So I left home again without agreeing to what my uncle wanted."],
 ["六","6"],
-["私は縁談の事をそれなり忘れてしまいました。","After that, I forgot about the proposed marriage.",1],
+["「私は縁談の事をそれなり忘れてしまいました。","After that, I forgot about the proposed marriage.",1],
 ["私の周囲を取り捲いている青年の顔を見ると、世帯染みたものは一人もいません。","Looking at the young men around me, not one of them seemed burdened with domestic responsibilities."],
 ["みんな自由です、そうして悉く単独らしく思われたのです。","They all seemed free and entirely unattached."],
 ["こういう気楽な人の中にも、裏面にはいり込んだら、あるいは家庭の事情に余儀なくされて、すでに妻を迎えていたものがあったかも知れませんが、子供らしい私はそこに気が付きませんでした。","Perhaps some of these carefree young men had already married because of family circumstances that were invisible to me, but I was too immature to notice."],

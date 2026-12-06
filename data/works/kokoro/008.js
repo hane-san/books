@@ -27,7 +27,7 @@ window.STORY_SECTIONS['kokoro:008']={id:'008',rows:[
 ["告白はぼうとしていた。","The confession itself was vague."],
 ["それでいて明らかに私の神経を震わせた。","Yet it clearly unsettled me."],
 ["私は先生のこの人生観の基点に、或る強烈な恋愛事件を仮定してみた。","I began to assume that some intense experience of love lay at the root of Sensei’s view of life.",1],
-["無論先生と奥さんとの間に起った。","Naturally, I imagined it had involved Sensei and his wife."],
+["（無論先生と奥さんとの間に起った）。","Naturally, I imagined it had involved Sensei and his wife."],
 ["先生がかつて恋は罪悪だといった事から照らし合せて見ると、多少それが手掛りにもなった。","His earlier statement that love was a sin seemed to provide at least some clue."],
 ["しかし先生は現に奥さんを愛していると私に告げた。","Yet Sensei had explicitly told me that he loved his wife."],
 ["すると二人の恋からこんな厭世に近い覚悟が出ようはずがなかった。","If that was true, it was hard to see how their love alone could have produced such a deeply pessimistic outlook."],

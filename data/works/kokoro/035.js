@@ -1,7 +1,7 @@
 window.STORY_SECTIONS=window.STORY_SECTIONS||{};
 window.STORY_SECTIONS['kokoro:035']={id:'035',rows:[
 ["十五","15"],
-["私は奥さんの態度を色々綜合して見て、私がここの家で充分信用されている事を確かめました。","Putting together everything I had observed in Okusan’s behaviour, I became certain that I was fully trusted in that house.",1],
+["「私は奥さんの態度を色々綜合して見て、私がここの家で充分信用されている事を確かめました。","Putting together everything I had observed in Okusan’s behaviour, I became certain that I was fully trusted in that house.",1],
 ["しかもその信用は初対面の時からあったのだという証拠さえ発見しました。","I even found evidence that this trust had existed from the very first time we met."],
 ["他を疑り始めた私の胸には、この発見が少し奇異なくらいに響いたのです。","For someone who had begun to distrust everyone, the discovery felt almost strange."],
 ["私は男に比べると女の方がそれだけ直覚に富んでいるのだろうと思いました。","I thought perhaps women possessed stronger intuition than men."],
@@ -49,7 +49,7 @@ window.STORY_SECTIONS['kokoro:035']={id:'035',rows:[
 ["だから私は信念と迷いの途中に立って、少しも動く事ができなくなってしまいました。","I was caught between certainty and doubt, unable to move in either direction."],
 ["私にはどっちも想像であり、またどっちも真実であったのです。","Both possibilities were imagined, and yet both felt equally true to me."],
 ["十六","16"],
-["私は相変らず学校へ出席していました。","I continued attending university as usual.",1],
+["「私は相変らず学校へ出席していました。","I continued attending university as usual.",1],
 ["しかし教壇に立つ人の講義が、遠くの方で聞こえるような心持がしました。","But the lecturers at the front of the room sounded as though they were speaking from far away."],
 ["勉強もその通りでした。","My studying was much the same."],
 ["眼の中へはいる活字は心の底まで浸み渡らないうちに烟のごとく消えて行くのです。","The printed words entered my eyes and vanished like smoke before they could sink into my mind."],
@@ -80,7 +80,7 @@ window.STORY_SECTIONS['kokoro:035']={id:'035',rows:[
 ["お嬢さんや奥さんの返事は、また極めて簡単でした。","The answers from Okusan and her daughter were invariably brief."],
 ["私は物足りない顔を二人に見せながら、物足りるまで追窮する勇気をもっていなかったのです。","Although my dissatisfaction must have shown, I never had the courage to press them for a full answer."],
 ["権利は無論もっていなかったのでしょう。","Of course, I had no right to do so."],
-["私は自分の品格を重んじなければならないという教育から来た自尊心と、現にその自尊心を裏切っている物欲しそうな顔付とを同時に彼らの前に示すのです。","In front of them, I simultaneously displayed the pride of someone taught to preserve his dignity and the hungry curiosity that betrayed that very pride."],
+["私は自分の品格を重んじなければならないという教育から来た自尊心と、現にその自尊心を裏切している物欲しそうな顔付とを同時に彼らの前に示すのです。","In front of them, I simultaneously displayed the pride of someone taught to preserve his dignity and the hungry curiosity that betrayed that very pride."],
 ["彼らは笑いました。","They laughed."],
 ["それが嘲笑の意味でなくって、好意から来たものか、また好意らしく見せるつもりなのか、私は即坐に解釈の余地を見出し得ないほど落付を失ってしまうのです。","I became so unsettled that I could not tell whether the laughter came from genuine warmth or was only meant to look friendly rather than mocking."],
 ["そうして事が済んだ後で、いつまでも、馬鹿にされたのだ、馬鹿にされたんじゃなかろうかと、何遍も心のうちで繰り返すのです。","And long afterwards, I would keep asking myself whether they had been laughing at me."],

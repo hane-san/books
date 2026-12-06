@@ -5,7 +5,7 @@ window.STORY_SECTIONS['kokoro:026']={id:'026',rows:[
 ["「こないだ話したじゃないか」と私は答えた。","“I told you the other day,” I replied.",1],
 ["私は自分で質問をしておきながら、すぐ他の説明を忘れてしまう兄に対して不快の念を起した。","I felt irritated that my brother could ask questions and then immediately forget the explanations he had been given."],
 ["「聞いた事は聞いたけれども」","“I remember hearing about him, but...”",1],
-["兄は畢竟聞いても解らないというのであった。","What he really meant was that he still did not understand.",1],
+["兄は必竟聞いても解らないというのであった。","What he really meant was that he still did not understand.",1],
 ["私から見ればなにも無理に先生を兄に理解してもらう必要はなかった。","As far as I was concerned, there was no particular need for my brother to understand Sensei."],
 ["けれども腹は立った。","Even so, I was annoyed."],
 ["また例の兄らしい所が出て来たと思った。","It felt like another example of his usual way of thinking."],

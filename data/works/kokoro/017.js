@@ -54,7 +54,7 @@ window.STORY_SECTIONS['kokoro:017']={id:'017',rows:[
 ["先生はちょっと顔だけ向け直して、奥さんの言葉を否定した。","Sensei turned his head just enough to deny the accusation.",1],
 ["三十四","34"],
 ["私はその夜十時過ぎに先生の家を辞した。","I left Sensei’s house a little after ten that night.",1],
-["二、三日うちに帰国するはずになっていたので、座を立つ前に私はちょっと暇乞の言葉を述べた。","Since I was due to return home within a few days, I said a few words of farewell before getting up to leave."],
+["二、三日うちに帰国するはずになっていたので、座を立つ前に私はちょっと暇乞いの言葉を述べた。","Since I was due to return home within a few days, I said a few words of farewell before getting up to leave."],
 ["「また当分お目にかかれませんから」","“I probably won’t see you again for a while.”",1],
 ["「九月には出ていらっしゃるんでしょうね」","“You’ll be back in September, won’t you?”",1],
 ["私はもう卒業したのだから、必ず九月に出て来る必要もなかった。","Now that I had graduated, there was no particular reason I had to return in September.",1],

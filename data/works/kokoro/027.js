@@ -63,7 +63,7 @@ window.STORY_SECTIONS['kokoro:027']={id:'027',rows:[
 ["机の前に坐るや否や、また兄から大きな声で呼ばれそうでならなかった。","The moment I sat at my desk, I felt certain that my brother would call out for me again."],
 ["そうして今度呼ばれれば、それが最後だという畏怖が私の手を顫わした。","The fear that the next call would mean the end made my hands tremble."],
 ["私は先生の手紙をただ無意味に頁だけ剥繰って行った。","I turned through the pages of Sensei’s letter almost without meaning."],
-["私の眼は几帳面に枠の中に嵌められた字画を見た。","My eyes saw the carefully formed characters sitting within their ruled lines."],
+["私の眼は几帳面に枠の中に篏められた字画を見た。","My eyes saw the carefully formed characters sitting within their ruled lines."],
 ["けれどもそれを読む余裕はなかった。","But I did not have the mental space to read them."],
 ["拾い読みにする余裕すら覚束なかった。","I could not even manage to skim them."],
 ["私は一番しまいの頁まで順々に開けて見て、またそれを元の通りに畳んで机の上に置こうとした。","I opened the pages one by one to the very end, then began folding them back as they had been so I could put them on the desk."],
@@ -97,7 +97,7 @@ window.STORY_SECTIONS['kokoro:027']={id:'027',rows:[
 ["私には凝として彼の帰るのを待ち受ける時間がなかった。","I had no time to wait there for him to return."],
 ["心の落ち付きもなかった。","Nor did I have the composure to do so."],
 ["私はすぐ俥を停車場へ急がせた。","I immediately had a rickshaw hurry me to the station."],
-["私は停車場の壁へ紙片を宛がって、その上から鉛筆で母と兄あてで手紙を書いた。","At the station, I pressed a scrap of paper against the wall and wrote a note in pencil to my mother and brother.",1],
+["私は停車場の壁へ紙片を宛てがって、その上から鉛筆で母と兄あてで手紙を書いた。","At the station, I pressed a scrap of paper against the wall and wrote a note in pencil to my mother and brother.",1],
 ["手紙はごく簡単なものであったが、断らないで走るよりまだ増しだろうと思って、それを急いで宅へ届けるように車夫に頼んだ。","The note was extremely brief, but I thought it was better than leaving without a word, so I asked the rickshaw driver to deliver it home at once."],
 ["そうして思い切った勢いで東京行きの汽車に飛び乗ってしまった。","Then, having made up my mind, I jumped onto the train for Tokyo."],
 ["私はごうごう鳴る三等列車の中で、また袂から先生の手紙を出して、ようやく始めからしまいまで眼を通した。","In the roaring third-class carriage, I took Sensei’s letter from my sleeve and at last read it from beginning to end."]

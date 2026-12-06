@@ -1,7 +1,7 @@
 window.STORY_SECTIONS=window.STORY_SECTIONS||{};
 window.STORY_SECTIONS['kokoro:029']={id:'029',rows:[
 ["三","3"],
-["私が両親を亡くしたのは、まだ私の廿歳にならない時分でした。","I lost both my parents before I was even twenty.",1],
+["「私が両親を亡くしたのは、まだ私の廿歳にならない時分でした。","I lost both my parents before I was even twenty.",1],
 ["いつか妻があなたに話していたようにも記憶していますが、二人は同じ病気で死んだのです。","I seem to remember my wife telling you this at some point, but they both died of the same illness."],
 ["しかも妻があなたに不審を起させた通り、ほとんど同時といっていいくらいに、前後して死んだのです。","And, just as my wife’s account made you wonder, they died one after the other, so close together that they might almost be said to have died at the same time."],
 ["実をいうと、父の病気は恐るべき腸窒扶斯でした。","The truth is that my father had a severe case of typhoid fever."],
@@ -18,7 +18,7 @@ window.STORY_SECTIONS['kokoro:029']={id:'029',rows:[
 ["そこに居合せた私を指さすようにして、「この子をどうぞ何分」といいました。","Gesturing towards me, who was there beside her, she said, “Please, take care of this boy for me.”"],
 ["私はその前から両親の許可を得て、東京へ出るはずになっていましたので、母はそれもついでにいうつもりらしかったのです。","I had already obtained my parents’ permission to go to Tokyo, and my mother apparently meant to mention that as well."],
 ["それで「東京へ」とだけ付け加えましたら、叔父がすぐ後を引き取って、「よろしい決して心配しないがいい」と答えました。","When she added only, “To Tokyo...”, my uncle immediately understood and replied, “Of course. You needn’t worry about anything.”"],
-["母は強い熱に堪え得る体質の女なんでしたろうか、叔父は「確りしたものだ」といって、私に向って母の事を褒めていました。","Perhaps my mother had an unusually strong constitution and could withstand the high fever; my uncle praised her to me, saying how remarkably clear-headed she remained."],
+["母は強い熱に堪え得る体質の女なんでしたろうか、叔父は「確かりしたものだ」といって、私に向って母の事を褒めていました。","Perhaps my mother had an unusually strong constitution and could withstand the high fever; my uncle praised her to me, saying how remarkably clear-headed she remained."],
 ["しかしこれがはたして母の遺言であったのかどうだか、今考えると分らないのです。","But looking back now, I cannot be sure whether those words truly amounted to my mother’s final wishes."],
 ["母は無論父の罹った病気の恐るべき名前を知っていたのです。","Of course, my mother knew the frightening name of the disease my father had contracted."],
 ["そうして、自分がそれに伝染していた事も承知していたのです。","She also knew that she herself had caught it."],
@@ -39,7 +39,7 @@ window.STORY_SECTIONS['kokoro:029']={id:'029',rows:[
 ["私はむしろ落ち付いた気分で紙に向っているのです。","I am, in fact, facing these pages in a remarkably calm state of mind."],
 ["不馴れのためにペンが横へ外れるかも知れませんが、頭が悩乱して筆がしどろに走るのではないように思います。","My inexperience with writing may cause my pen to wander, but I do not think my words are wandering because my mind is confused."],
 ["四","4"],
-["とにかくたった一人取り残された私は、母のいい付け通り、この叔父を頼るより外に途はなかったのです。","In any case, left entirely on my own, I had no choice but to rely on my uncle, just as my mother had told me to.",1],
+["「とにかくたった一人取り残された私は、母のいい付け通り、この叔父を頼るより外に途はなかったのです。","In any case, left entirely on my own, I had no choice but to rely on my uncle, just as my mother had told me to.",1],
 ["叔父はまた一切を引き受けて凡ての世話をしてくれました。","My uncle took care of everything for me."],
 ["そうして私を私の希望する東京へ出られるように取り計らってくれました。","He also made the necessary arrangements for me to go to Tokyo as I wished."],
 ["私は東京へ来て高等学校へはいりました。","I came to Tokyo and entered higher school.",1],

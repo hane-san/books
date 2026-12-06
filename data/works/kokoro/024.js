@@ -69,7 +69,7 @@ window.STORY_SECTIONS['kokoro:024']={id:'024',rows:[
 ["父は彼に向かって妹の事をあれこれと尋ねていた。","My father asked him all sorts of questions about my sister."],
 ["「身体が身体だからむやみに汽車になんぞ乗って揺れない方が好い。","“Given her condition, she shouldn’t be travelling unnecessarily on a train."],
 ["無理をして見舞に来られたりすると、かえってこっちが心配だから」といっていた。","If she forced herself to come and see me, I’d only end up worrying about her.”"],
-["「なに今に治ったら赤ん坊の顔でも見に、久しぶりにこっちから出掛けるから差支ない」ともいっていた。","He also said, “Never mind. Once I’m better, I’ll go and see the baby myself.”"],
+["「なに今に治ったら赤ん坊の顔でも見に、久しぶりにこっちから出掛けるから差支えない」ともいっていた。","He also said, “Never mind. Once I’m better, I’ll go and see the baby myself.”"],
 ["乃木大将の死んだ時も、父は一番さきに新聞でそれを知った。","When General Nogi died, my father was the first of us to read the news.",1],
 ["「大変だ大変だ」といった。","“Something terrible has happened,” he said.",1],
 ["何事も知らない私たちはこの突然な言葉に驚かされた。","Not knowing what he meant, we were startled by the sudden remark.",1],

@@ -57,7 +57,7 @@ window.STORY_SECTIONS['kokoro:018']={id:'018',rows:[
 ["町はまだ宵の口であった。","It was still early in the evening."],
 ["用事もなさそうな男女がぞろぞろ動く中に、私は今日私といっしょに卒業したなにがしに会った。","Among the crowds of men and women strolling with no apparent purpose, I ran into a man who had graduated with me that day."],
 ["彼は私を無理やりにある酒場へ連れ込んだ。","He practically dragged me into a bar."],
-["私はそこで麦酒の泡のような彼の気焔を聞かされた。","There I listened to his high spirits bubbling over like beer foam."],
+["私はそこで麦酒の泡のような彼の気燄を聞かされた。","There I listened to his high spirits bubbling over like beer foam."],
 ["私の下宿へ帰ったのは十二時過ぎであった。","It was after midnight when I finally returned to my lodgings."],
 ["三十六","36"],
 ["私はその翌日も暑さを冒して、頼まれものを買い集めて歩いた。","The next day, despite the heat, I went around buying the things people at home had asked me to bring back.",1],

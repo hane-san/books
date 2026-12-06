@@ -1,11 +1,11 @@
 window.STORY_SECTIONS=window.STORY_SECTIONS||{};
 window.STORY_SECTIONS['kokoro:051']={id:'051',rows:[
 ["四十七","47"],
-["私はそのまま二、三日過ごしました。","I let two or three days pass like that.",1],
+["「私はそのまま二、三日過ごしました。","I let two or three days pass like that.",1],
 ["その二、三日の間Ｋに対する絶えざる不安が私の胸を重くしていたのはいうまでもありません。","Needless to say, constant anxiety about K weighed heavily on me."],
 ["私はただでさえ何とかしなければ、彼に済まないと思ったのです。","I already felt that I owed him some kind of explanation."],
 ["その上奥さんの調子や、お嬢さんの態度が、始終私を突ッつくように刺戟するのですから、私はなお辛かったのです。","Okusan’s manner and the daughter’s behaviour kept reminding me of what I had done, making the strain worse."],
-["どこか男らしい気性を具えた奥さんは、いつ私の事を食卓でＫに素っぱ抜かないとも限りません。","There was no telling when the forthright Okusan might simply reveal the whole matter to K at dinner."],
+["どこか男らしい気性を具えた奥さんは、いつ私の事を食卓でＫに素ぱ抜かないとも限りません。","There was no telling when the forthright Okusan might simply reveal the whole matter to K at dinner."],
 ["それ以来ことに目立つように思えた私に対するお嬢さんの挙止動作も、Ｋの心を曇らす不審の種とならないとは断言できません。","Nor could I be sure that the daughter’s newly noticeable behaviour towards me would not arouse his suspicion."],
 ["私は何とかして、私とこの家族との間に成り立った新しい関係を、Ｋに知らせなければならない位置に立ちました。","I had reached the point where I had to tell K about the new relationship between me and the family."],
 ["しかし倫理的に弱点をもっていると、自分で自分を認めている私には、それがまた至難の事のように感ぜられたのです。","But knowing that I had acted dishonourably made that almost unbearably difficult."],
@@ -43,7 +43,7 @@ window.STORY_SECTIONS['kokoro:051']={id:'051',rows:[
 ["それから「何かお祝いを上げたいが、私は金がないから上げる事ができません」といったそうです。","Then he said, “I’d like to give you something, but I have no money.”"],
 ["奥さんの前に坐っていた私は、その話を聞いて胸が塞るような苦しさを覚えました。","Listening to this, I felt my chest close with pain."],
 ["四十八","48"],
-["勘定して見ると奥さんがＫに話をしてからもう二日余りになります。","By then, more than two days had passed since Okusan told K.",1],
+["「勘定して見ると奥さんがＫに話をしてからもう二日余りになります。","By then, more than two days had passed since Okusan told K.",1],
 ["その間Ｋは私に対して少しも以前と異なった様子を見せなかったので、私は全くそれに気が付かずにいたのです。","During that time, K had behaved towards me exactly as before, and I had noticed nothing."],
 ["彼の超然とした態度はたとい外観だけにもせよ、敬服に値すべきだと私は考えました。","Even if his composure was only outward, I felt it deserved respect."],
 ["彼と私を頭の中で並べてみると、彼の方が遥かに立派に見えました。","Comparing the two of us, K seemed far nobler."],
@@ -82,6 +82,7 @@ window.STORY_SECTIONS['kokoro:051']={id:'051',rows:[
 ["私は私に取ってどんなに辛い文句がその中に書き列ねてあるだろうと予期したのです。","I had expected accusations that would be unbearable to read."],
 ["そうして、もしそれが奥さんやお嬢さんの眼に触れたら、どんなに軽蔑されるかも知れないという恐怖があったのです。","I had also feared what Okusan and her daughter would think of me if they saw them."],
 ["私はちょっと眼を通しただけで、まず助かったと思いました。","After only a glance, I felt a shameful sense of relief: at least I had not been exposed."],
+["（固より世間体の上だけで助かったのですが、その世間体がこの場合、私にとっては非常な重大事件に見えたのです。）","(I was saved only in the eyes of the world, of course, but in this case the eyes of the world seemed to me a matter of the utmost importance.)"],
 ["手紙の内容は簡単でした。","The letter was brief.",1],
 ["そうしてむしろ抽象的でした。","It was also strangely abstract."],
 ["自分は薄志弱行で到底行先の望みがないから、自殺するというだけなのです。","K wrote only that he was weak in will and character and saw no hope for his future, and therefore would die."],
@@ -91,9 +92,9 @@ window.STORY_SECTIONS['kokoro:051']={id:'051',rows:[
 ["国元へは私から知らせてもらいたいという依頼もありました。","He asked me to notify his family back home."],
 ["必要な事はみんな一口ずつ書いてある中にお嬢さんの名前だけはどこにも見えません。","Every necessary matter was mentioned briefly, but the daughter’s name appeared nowhere."],
 ["私はしまいまで読んで、すぐＫがわざと回避したのだという事に気が付きました。","By the end, I understood that he had deliberately left her out."],
-["しかし私のもっとも痛切に感じたのは、最後に墨の余りで書き添えたらしく見える文句でした。","But what struck me most painfully was a final line, apparently added with the remaining ink."],
+["しかし私のもっとも痛切に感じたのは、最後に墨の余りで書き添えたらしく見える、","But what struck me most painfully was a final line, apparently added with the remaining ink."],
 ["もっと早く死ぬべきだのになぜ今まで生きていたのだろうという意味の文句でした。","Its meaning was: Why had I gone on living until now when I should have died much sooner?"],
 ["私は顫える手で、手紙を巻き収めて、再び封の中へ入れました。","With trembling hands, I folded the letter and returned it to the envelope.",1],
-["私はわざとそれを皆の眼に着くように、元の通り机の上に置きました。","I deliberately put it back on the desk where everyone would see it."],
+["私はわざとそれを皆なの眼に着くように、元の通り机の上に置きました。","I deliberately put it back on the desk where everyone would see it."],
 ["そうして振り返って、襖に迸っている血潮を始めて見たのです。","Then I turned and, for the first time, saw the blood splashed across the partition."]
 ]};

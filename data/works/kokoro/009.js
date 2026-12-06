@@ -39,7 +39,7 @@ window.STORY_SECTIONS['kokoro:009']={id:'009',rows:[
 ["あなたから見てですよ。","I’m asking from your point of view."],
 ["あなたから見て、先生は幸福になるでしょうか、不幸になるでしょうか」","In your view, would he become happier or unhappier?”"],
 ["「そりゃ私から見れば分っています。","“From my point of view, I know the answer.",1],
-["先生はそう思っていないかも知れませんが。","Sensei himself may not see it that way."],
+["（先生はそう思っていないかも知れませんが）。","Sensei himself may not see it that way."],
 ["先生は私を離れれば不幸になるだけです。","Without me, he would only become unhappy."],
 ["あるいは生きていられないかも知れませんよ。","He might not even be able to go on living."],
 ["そういうと、己惚になるようですが、私は今先生を人間としてできるだけ幸福にしているんだと信じていますわ。","It may sound conceited to say so, but I believe I make him as happy as anyone can."],

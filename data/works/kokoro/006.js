@@ -82,7 +82,7 @@ window.STORY_SECTIONS['kokoro:006']={id:'006',rows:[
 ["或る時花時分に私は先生といっしょに上野へ行った。","One spring, during blossom season, I went to Ueno with Sensei."],
 ["そうしてそこで美しい一対の男女を見た。","There we saw a handsome young couple."],
 ["彼らは睦まじそうに寄り添って花の下を歩いていた。","They were walking close together beneath the blossoms, clearly devoted to one another."],
-["場所が場所なので、花よりもそちらを向いて眼を峙てている人が沢山あった。","Given the setting, plenty of people were watching the couple more closely than the flowers."],
+["場所が場所なので、花よりもそちらを向いて眼を峙だてている人が沢山あった。","Given the setting, plenty of people were watching the couple more closely than the flowers."],
 ["「新婚の夫婦のようだね」と先生がいった。","“They look like newlyweds,” Sensei said.",1],
 ["「仲が好さそうですね」と私が答えた。","“They seem very close,” I replied.",1],
 ["先生は苦笑さえしなかった。","Sensei did not even give his usual wry smile.",1],

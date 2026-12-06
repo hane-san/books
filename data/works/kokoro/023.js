@@ -1,7 +1,7 @@
 window.STORY_SECTIONS=window.STORY_SECTIONS||{};
 window.STORY_SECTIONS['kokoro:023']={id:'023',rows:[
 ["九","9"],
-["私がいよいよ立とうという間際になって、たしか二日前の夕方の事であったと思うが、父はまた突然引っ繰り返った。","Just as I was finally preparing to leave—two evenings before my planned departure, I think—my father suddenly collapsed again.",1],
+["私がいよいよ立とうという間際になって、（たしか二日前の夕方の事であったと思うが、）父はまた突然引っ繰り返った。","Just as I was finally preparing to leave—two evenings before my planned departure, I think—my father suddenly collapsed again.",1],
 ["私はその時書物や衣類を詰めた行李をからげていた。","At the time, I was tying up the trunk in which I had packed my books and clothes."],
 ["父は風呂へ入ったところであった。","My father had just gone into the bath."],
 ["父の背中を流しに行った母が大きな声を出して私を呼んだ。","My mother, who had gone in to wash his back, called me loudly."],
@@ -28,7 +28,7 @@ window.STORY_SECTIONS['kokoro:023']={id:'023',rows:[
 ["しかし父は私の心をよく見抜いているらしかった。","But he seemed to understand exactly what I was thinking."],
 ["「気の毒だね」といって、庭の方を向いた。","“I’m sorry to hold you back,” he said, turning towards the garden.",1],
 ["私は自分の部屋にはいって、そこに放り出された行李を眺めた。","I went back to my room and looked at the trunk lying there.",1],
-["行李はいつ持ち出しても差支ないように、堅く括られたままであった。","It remained tightly bound, ready to be carried out at any time."],
+["行李はいつ持ち出しても差支えないように、堅く括られたままであった。","It remained tightly bound, ready to be carried out at any time."],
 ["私はぼんやりその前に立って、また縄を解こうかと考えた。","I stood in front of it vaguely wondering whether I should untie it again."],
 ["私は坐ったまま腰を浮かした時の落ち付かない気分で、また三、四日を過ごした。","I spent another three or four days in the unsettled state of someone half-risen from a chair, neither staying nor leaving.",1],
 ["すると父がまた卒倒した。","Then my father collapsed again."],
@@ -60,7 +60,7 @@ window.STORY_SECTIONS['kokoro:023']={id:'023',rows:[
 ["だから父の危険が眼の前に逼らないうちに呼び寄せる自由は利かなかった。","So I could not reasonably ask either of them to come before the danger was clearly imminent."],
 ["といって、折角都合して来たには来たが、間に合わなかったといわれるのも辛かった。","At the same time, it would be painful if they made the effort to come only to be told they had arrived too late."],
 ["私は電報を掛ける時機について、人の知らない責任を感じた。","I felt a private burden of responsibility over when to send the telegram."],
-["「そう判然した事になると私にも分りません。","“I can’t give you a definite answer on something that precise.",1],
+["「そう判然りした事になると私にも分りません。","“I can’t give you a definite answer on something that precise.",1],
 ["しかし危険はいつ来るか分らないという事だけは承知していて下さい」","But please understand that the situation could become dangerous at any time.”"],
 ["停車場のある町から迎えた医者は私にこういった。","That was what the doctor we had brought from the railway town told me.",1],
 ["私は母と相談して、その医者の周旋で、町の病院から看護婦を一人頼む事にした。","After discussing it with my mother, we arranged through the doctor to hire a nurse from the town hospital."],
@@ -92,6 +92,11 @@ window.STORY_SECTIONS['kokoro:023']={id:'023',rows:[
 ["近所にいる親類などは、二日に一人ぐらいの割で代る代る見舞に来た。","Relatives living nearby came in turn, roughly one visitor every couple of days."],
 ["中には比較的遠くにいて平生疎遠なものもあった。","Some came from further away and were people we rarely saw."],
 ["「どうかと思ったら、この様子じゃ大丈夫だ。","“I was worried, but looking at him now, he seems all right."],
-["話も自由だし、だいち顔がちっとも痩せていないじゃないか」などといって帰るものがあった。","He can talk normally, and his face hasn’t even lost weight,” some would say before leaving."],
-["私の帰った当時はひっそりし過ぎるほど静かであった家庭が、こんな事で段々ざわざわし始めた。","The household, which had been almost too quiet when I first returned, gradually became busy and unsettled with all this coming and going."]
+["話も自由だし、だいち顔がちっとも瘠せていないじゃないか」などといって帰るものがあった。","He can talk normally, and his face hasn’t even lost weight,” some would say before leaving."],
+["私の帰った当時はひっそりし過ぎるほど静かであった家庭が、こんな事で段々ざわざわし始めた。","The household, which had been almost too quiet when I first returned, gradually became busy and unsettled with all this coming and going."],
+["その中に動かずにいる父の病気は、ただ面白くない方へ移って行くばかりであった。","In the midst of it all, my father’s illness, which never budged, only kept drifting in the wrong direction.",1],
+["私は母や伯父と相談して、とうとう兄と妹に電報を打った。","After talking it over with my mother and my uncle, I finally sent telegrams to my brother and my sister."],
+["兄からはすぐ行くという返事が来た。","My brother replied at once that he would come."],
+["妹の夫からも立つという報知があった。","My sister’s husband also sent word that he was setting off."],
+["妹はこの前懐妊した時に流産したので、今度こそは癖にならないように大事を取らせるつもりだと、かねていい越したその夫は、妹の代りに自分で出て来るかも知れなかった。","My sister had miscarried the last time she was expecting, and her husband, who had told us before that this time he meant to take every care so that it would not become a habit, might well come himself in her place."]
 ]};

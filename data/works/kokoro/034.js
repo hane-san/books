@@ -1,7 +1,7 @@
 window.STORY_SECTIONS=window.STORY_SECTIONS||{};
 window.STORY_SECTIONS['kokoro:034']={id:'034',rows:[
 ["十三","13"],
-["奥さんのこの態度が自然私の気分に影響して来ました。","Her way of treating me naturally began to affect my state of mind.",1],
+["「奥さんのこの態度が自然私の気分に影響して来ました。","Her way of treating me naturally began to affect my state of mind.",1],
 ["しばらくするうちに、私の眼はもとほどきょろ付かなくなりました。","Before long, I stopped looking around so nervously."],
 ["自分の心が自分の坐っている所に、ちゃんと落ち付いているような気にもなれました。","I began to feel that my mind had finally settled where I was."],
 ["要するに奥さん始め家のものが、僻んだ私の眼や疑い深い私の様子に、てんから取り合わなかったのが、私に大きな幸福を与えたのでしょう。","In short, the fact that Okusan and the rest of the household simply paid no attention to my suspicious manner was probably a great blessing to me."],
@@ -42,9 +42,9 @@ window.STORY_SECTIONS['kokoro:034']={id:'034',rows:[
 ["あまり長くなるので、茶の間から母に呼ばれても、「はい」と返事をするだけで、容易に腰を上げない事さえありました。","Sometimes she stayed so long that even when her mother called from the living room, she would merely answer “Yes” and make no immediate move to leave."],
 ["それでいてお嬢さんは決して子供ではなかったのです。","And yet she was certainly no child."],
 ["私の眼にはよくそれが解っていました。","I could see that very clearly."],
-["よく解るように振舞って見せる痕跡さえ明らかでした。","Indeed, there were clear signs that she sometimes behaved in ways deliberately meant to make me aware of it."],
+["よく解るように振舞って見せる痕迹さえ明らかでした。","Indeed, there were clear signs that she sometimes behaved in ways deliberately meant to make me aware of it."],
 ["十四","14"],
-["私はお嬢さんの立ったあとで、ほっと一息するのです。","After she left, I would breathe a sigh of relief.",1],
+["「私はお嬢さんの立ったあとで、ほっと一息するのです。","After she left, I would breathe a sigh of relief.",1],
 ["それと同時に、物足りないようなまた済まないような気持になるのです。","At the same time, I would feel both dissatisfied and vaguely guilty."],
 ["私は女らしかったのかも知れません。","Perhaps I was timid in a way people then associated with women."],
 ["今の青年のあなたがたから見たらなおそう見えるでしょう。","To young men of your generation, I must seem even more so."],

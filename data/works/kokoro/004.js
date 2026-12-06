@@ -95,9 +95,9 @@ window.STORY_SECTIONS['kokoro:004']={id:'004',rows:[
 ["「子供でもあると好いんですがね」と奥さんは私の方を向いていった。","Turning to me, his wife said, “It would be nice if we had a child.”",1],
 ["私は「そうですな」と答えた。","“Yes, I suppose it would,” I replied."],
 ["しかし私の心には何の同情も起らなかった。","But I felt no sympathy at the time."],
-["子供を持った事のないその時の私は、子供をただ煩いもののように考えていた。","Having never had children, I thought of them simply as troublesome."],
+["子供を持った事のないその時の私は、子供をただ蒼蠅いもののように考えていた。","Having never had children, I thought of them simply as troublesome."],
 ["「一人貰ってやろうか」と先生がいった。","“Shall we adopt one?” Sensei said.",1],
-["「貰いッ子じゃ、ねえあなた」と奥さんはまた私の方を向いた。","“An adopted child wouldn’t be the same, would it?” his wife said, turning to me again."],
+["「貰ッ子じゃ、ねえあなた」と奥さんはまた私の方を向いた。","“An adopted child wouldn’t be the same, would it?” his wife said, turning to me again.",1],
 ["「子供はいつまで経ったってできっこないよ」と先生がいった。","“We are never going to have children,” Sensei said.",1],
 ["奥さんは黙っていた。","His wife fell silent.",1],
 ["「なぜです」と私が代りに聞いた時先生は「天罰だからさ」といって高く笑った。","When I asked in her place, “Why?”, Sensei laughed loudly and said, “Because it is a punishment from heaven.”"]

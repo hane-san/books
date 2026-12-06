@@ -1,11 +1,11 @@
 window.STORY_SECTIONS=window.STORY_SECTIONS||{};
 window.STORY_SECTIONS['kokoro:032']={id:'032',rows:[
 ["九","9"],
-["一口でいうと、叔父は私の財産を胡魔化したのです。","To put it plainly, my uncle had cheated me out of part of my inheritance.",1],
+["「一口でいうと、叔父は私の財産を胡魔化したのです。","To put it plainly, my uncle had cheated me out of part of my inheritance.",1],
 ["事は私が東京へ出ている三年の間に容易く行われたのです。","He had been able to do it easily during the three years I was away in Tokyo."],
 ["すべてを叔父任せにして平気でいた私は、世間的にいえば本当の馬鹿でした。","By ordinary worldly standards, I had been a complete fool to leave everything in his hands without question."],
 ["世間的以上の見地から評すれば、あるいは純なる尊い男とでもいえましょうか。","From a higher point of view, perhaps you might call me innocent, even honourable."],
-["私はその時の己を顧みて、なぜもっと人が悪く生れて来なかったかと思うと、正直過ぎた自分が口惜しくって堪りません。","When I look back at the person I was then, I cannot help resenting my own excessive honesty and wondering why I was not born a little more suspicious."],
+["私はその時の己れを顧みて、なぜもっと人が悪く生れて来なかったかと思うと、正直過ぎた自分が口惜しくって堪りません。","When I look back at the person I was then, I cannot help resenting my own excessive honesty and wondering why I was not born a little more suspicious."],
 ["しかしまたどうかして、もう一度ああいう生れたままの姿に立ち帰って生きて見たいという心持も起るのです。","And yet part of me longs somehow to return to that unspoilt state and live that way once more."],
 ["記憶して下さい、あなたの知っている私は塵に汚れた後の私です。","Please remember: the man you know is the man I became after I had been dirtied by experience."],
 ["きたなくなった年数の多いものを先輩と呼ぶならば、私はたしかにあなたより先輩でしょう。","If seniority means simply having spent more years becoming stained, then I am certainly your senior."],
@@ -46,7 +46,7 @@ window.STORY_SECTIONS['kokoro:032']={id:'032',rows:[
 ["実をいうと私はそれから出る利子の半分も使えませんでした。","In fact, I could not even spend half the interest it produced."],
 ["この余裕ある私の学生生活が私を思いも寄らない境遇に陥し入れたのです。","That comfortable financial position during my student years eventually led me into circumstances I could never have anticipated."],
 ["十","10"],
-["金に不自由のない私は、騒々しい下宿を出て、新しく一戸を構えてみようかという気になったのです。","Because I was financially comfortable, I began to consider leaving my noisy lodgings and setting up a small place of my own.",1],
+["「金に不自由のない私は、騒々しい下宿を出て、新しく一戸を構えてみようかという気になったのです。","Because I was financially comfortable, I began to consider leaving my noisy lodgings and setting up a small place of my own.",1],
 ["しかしそれには世帯道具を買う面倒もありますし、世話をしてくれる婆さんの必要も起りますし、その婆さんがまた正直でなければ困るし、宅を留守にしても大丈夫なものでなければ心配だし、といった訳で、ちょくらちょいと実行する事は覚束なく見えたのです。","But that would mean buying household goods, finding an older woman to look after the place, making sure she was trustworthy, and knowing I could safely leave the house in her care. In practice, it did not seem easy to put the idea into effect."],
 ["ある日私はまあ宅だけでも探してみようかというそぞろ心から、散歩がてらに本郷台を西へ下りて小石川の坂を真直に伝通院の方へ上がりました。","One day, thinking I might at least look for a house, I took a walk west from Hongo and up through Koishikawa towards Denzuin."],
 ["電車の通路になってから、あそこいらの様子がまるで違ってしまいましたが、その頃は左手が砲兵工廠の土塀で、右は原とも丘ともつかない空地に草が一面に生えていたものです。","The area changed completely after the tram line was built, but in those days the wall of the artillery arsenal ran along the left, while on the right grass covered open ground somewhere between a field and a hill."],

@@ -11,7 +11,7 @@ window.STORY_SECTIONS['kokoro:011']={id:'011',rows:[
 ["家内のものは軽症の脳溢血と思い違えて、すぐその手当をした。","The family mistook it for a mild cerebral haemorrhage and treated him accordingly."],
 ["後で医者からどうもそうではないらしい、やはり持病の結果だろうという判断を得て、始めて卒倒と腎臓病とを結び付けて考えるようになったのである。","Only later, when the doctor said it probably was not that and was more likely connected with his existing condition, did they begin to link the collapse to his kidney disease."],
 ["冬休みが来るにはまだ少し間があった。","There was still some time before the winter holiday.",1],
-["私は学期の終りまで待っていても差支あるまいと思って一日二日そのままにしておいた。","I thought it would probably be all right to wait until the end of term, so I left things as they were for a day or two."],
+["私は学期の終りまで待っていても差支えあるまいと思って一日二日そのままにしておいた。","I thought it would probably be all right to wait until the end of term, so I left things as they were for a day or two."],
 ["するとその一日二日の間に、父の寝ている様子だの、母の心配している顔だのが時々眼に浮かんだ。","During those two days, however, I kept picturing my father lying in bed and my mother’s worried face."],
 ["そのたびに一種の心苦しさを嘗めた私は、とうとう帰る決心をした。","Each time, I felt a pang of guilt, and in the end I decided to go home."],
 ["国から旅費を送らせる手数と時間を省くため、私は暇乞いかたがた先生の所へ行って、要るだけの金を一時立て替えてもらう事にした。","To avoid the delay and trouble of having travel money sent from home, I went to say goodbye to Sensei and decided to ask him to lend me what I needed for the time being."],

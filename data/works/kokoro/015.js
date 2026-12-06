@@ -61,7 +61,7 @@ window.STORY_SECTIONS['kokoro:015']={id:'015',rows:[
 ["あの植木屋の庭で休んでいる時に。","When we were resting in the nursery garden."],
 ["私は先生の昂奮したのを滅多に見た事がないんですが、今日は珍しいところを拝見したような気がします」","I’ve hardly ever seen you lose your composure, so I feel as though I’ve seen a rare side of you today.”"],
 ["先生はすぐ返事をしなかった。","Sensei did not answer immediately.",1],
-["私はそれを手応のあったようにも思った。","For a moment, I thought my remark had struck home."],
+["私はそれを手応えのあったようにも思った。","For a moment, I thought my remark had struck home."],
 ["また的が外れたようにも感じた。","Then I wondered whether I had missed the mark completely."],
 ["仕方がないから後はいわない事にした。","So I decided not to push it any further."],
 ["すると先生がいきなり道の端へ寄って行った。","Then Sensei suddenly moved to the side of the road."],

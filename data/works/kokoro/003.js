@@ -10,7 +10,7 @@ window.STORY_SECTIONS['kokoro:003']={id:'003',rows:[
 ["先生は同じ言葉を二遍繰り返した。","He repeated the same words twice.",1],
 ["その言葉は森閑とした昼の中に異様な調子をもって繰り返された。","In the stillness of midday, the repetition had a strangely unsettling tone."],
 ["私は急に何とも応えられなくなった。","I suddenly had no idea how to respond."],
-["「私の後をつけて来たのですか。","“Did you follow me here?",1],
+["「私の後を跟けて来たのですか。","“Did you follow me here?",1],
 ["どうして……」","How...?”"],
 ["先生の態度はむしろ落ち付いていた。","His manner was actually calm.",1],
 ["声はむしろ沈んでいた。","His voice was low."],

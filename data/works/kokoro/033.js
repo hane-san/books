@@ -1,7 +1,7 @@
 window.STORY_SECTIONS=window.STORY_SECTIONS||{};
 window.STORY_SECTIONS['kokoro:033']={id:'033',rows:[
 ["十一","11"],
-["私は早速その家へ引き移りました。","I moved into the house almost immediately.",1],
+["「私は早速その家へ引き移りました。","I moved into the house almost immediately.",1],
 ["私は最初来た時に未亡人と話をした座敷を借りたのです。","I rented the room in which I had first spoken with the widow."],
 ["そこは宅中で一番好い室でした。","It was the best room in the house."],
 ["本郷辺に高等下宿といった風の家がぽつぽつ建てられた時分の事ですから、私は書生として占領し得る最も好い間の様子を心得ていました。","At the time, a few higher-class student lodgings had begun to appear around Hongo, so I knew what counted as the best sort of room a student could normally hope for."],
@@ -48,7 +48,7 @@ window.STORY_SECTIONS['kokoro:033']={id:'033',rows:[
 ["しかも叱られると全く出なくなるのです。","And if she was corrected, she stopped singing altogether."],
 ["私は喜んでこの下手な活花を眺めては、まずそうな琴の音に耳を傾けました。","I happily admired her clumsy flower arrangements and listened to her rather doubtful koto playing.",1],
 ["十二","12"],
-["私の気分は国を立つ時すでに厭世的になっていました。","By the time I left home, my outlook had already become deeply pessimistic.",1],
+["「私の気分は国を立つ時すでに厭世的になっていました。","By the time I left home, my outlook had already become deeply pessimistic.",1],
 ["他は頼りにならないものだという観念が、その時骨の中まで染み込んでしまったように思われたのです。","The belief that other people could not be relied upon seemed to have sunk into my very bones."],
 ["私は私の敵視する叔父だの叔母だの、その他の親戚だのを、あたかも人類の代表者のごとく考え出しました。","I began to treat the uncle, aunt and relatives I now regarded as enemies as though they represented humanity as a whole."],
 ["汽車へ乗ってさえ隣のものの様子を、それとなく注意し始めました。","Even on a train, I found myself quietly watching the person sitting beside me."],
@@ -66,7 +66,7 @@ window.STORY_SECTIONS['kokoro:033']={id:'033',rows:[
 ["おれは物を偸まない巾着切みたようなものだ、私はこう考えて、自分が厭になる事さえあったのです。","I sometimes thought of myself as a pickpocket who stole nothing and ended up despising myself for it."],
 ["あなたは定めて変に思うでしょう。","You must find this strange.",1],
 ["その私がそこのお嬢さんをどうして好く余裕をもっているか。","How could a man in that state still have room to fall for the daughter of the house?"],
-["そのお嬢さんの下手な活花を、どうして嬉がって眺める余裕があるか。","How could I enjoy looking at her awkward flower arrangements?"],
+["そのお嬢さんの下手な活花を、どうして嬉しがって眺める余裕があるか。","How could I enjoy looking at her awkward flower arrangements?"],
 ["同じく下手なその人の琴をどうして喜んで聞く余裕があるか。","How could I take pleasure in listening to her equally awkward koto playing?"],
 ["そう質問された時、私はただ両方とも事実であったのだから、事実としてあなたに教えて上げるというより外に仕方がないのです。","If you ask me that, I can only tell you that both things were true and leave the facts as they are."],
 ["解釈は頭のあるあなたに任せるとして、私はただ一言付け足しておきましょう。","I will leave the interpretation to you, but I should add one thing."],
