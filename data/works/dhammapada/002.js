@@ -1,0 +1,28 @@
+window.STORY_SECTIONS=window.STORY_SECTIONS||{};
+window.STORY_SECTIONS['dhammapada:002']={id:'002',rows:[
+["第二　不放逸の部","Chapter 2: Heedfulness",1],
+["二一","21"],
+["不放逸は不死に到り、放逸は死に到る、不放逸の者は死せず、放逸の者は死せるに同じ。","Heedfulness is the path to the deathless; heedlessness is the path to death. The heedful do not die; the heedless are as if dead already.",1],
+["二二","22"],
+["明かに此の理を知りて善く不放逸なる人々は不放逸を歡こび、聖者の境界を樂しむ。","Those who understand this clearly and are truly heedful delight in heedfulness, and rejoice in the realm of the noble ones.",1],
+["二三","23"],
+["彼等は靜慮し、堅忍し、常に勇猛に、聰慧にして無上安穩の涅槃を得。","Meditating, steadfast, ever strenuous, the wise attain Nirvana, the supreme peace.",1],
+["二四","24"],
+["奮勵し、熟慮し、淨き作業を勉め、自ら制し、如法に生活し、不放逸なれば、其人の稱譽は増長す。","He who is energetic and thoughtful, pure in his deeds, self-restrained, lives rightly and is heedful — his glory increases.",1],
+["二五","25"],
+["奮勵により、不放逸により、制御により、又訓練により智者は暴流に漂蕩せられざる洲を作るべし。","By effort, by heedfulness, by restraint and by discipline, let the wise man make for himself an island that no flood can sweep away.",1],
+["二六","26"],
+["愚なる凡夫は放逸に耽る、智者は不放逸を護ること猶ほ珍財を護るが如くす。","Foolish, ignorant men give themselves up to heedlessness; the wise man guards his heedfulness as his greatest treasure.",1],
+["二七","27"],
+["放逸に耽る勿れ、欲樂を習ふ勿れ、靜慮不放逸なる人は大なる樂を得。","Do not give yourselves up to heedlessness; do not become intimate with sensual pleasure. He who meditates and is heedful attains great happiness.",1],
+["二八","28"],
+["不放逸により放逸を却けたる識者は智慧の閣に昇り、憂なく、憂ある人を觀る、山上に居る人が平地の人を（觀るが）如く、泰然として愚者を觀る。","The wise man who has driven out heedlessness by heedfulness climbs the tower of wisdom and, free from sorrow, looks down on the sorrowing; as one on a mountain looks down on those in the plain, so he calmly looks upon the foolish.",1],
+["二九","29"],
+["逸放の中に在りて不放逸に、眠れる中に處して能く寤めたる賢人は駿馬の如く駑馬を後にして進む。","Heedful among the heedless, wide awake among the sleeping, the wise man goes forward like a swift horse, leaving the hack behind.",1],
+["三〇","30"],
+["摩掲梵は不放逸によりて諸神の主となるを得たり、人咸な不放逸を稱贊す、放逸は常に非難せらる。","By heedfulness Maghavan became lord of the gods. Heedfulness is praised by all; heedlessness is always blamed.",1],
+["三一","31"],
+["不放逸を樂しみ放逸を畏るゝ出家は行きつゝ粗細の結を燒く、猶ほ火の如し。","The monk who delights in heedfulness and fears heedlessness goes through life burning up his fetters, great and small, like a fire.",1],
+["三二","32"],
+["不放逸を樂しみ放逸を畏るゝ出家は退轉するの理なし、彼は既に涅槃に近づけり。","The monk who delights in heedfulness and fears heedlessness cannot fall back; he is already close to Nirvana.",1]
+]};

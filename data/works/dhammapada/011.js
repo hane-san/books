@@ -1,0 +1,26 @@
+window.STORY_SECTIONS=window.STORY_SECTIONS||{};
+window.STORY_SECTIONS['dhammapada:011']={id:'011',rows:[
+["第十一　老耄の部","Chapter 11: Old Age",1],
+["一四六","146"],
+["何を笑ひ何ぞ喜ばん、（世は）常に熾然たり、汝等黒闇に擁蔽さる、奚ぞ燈明を求めざる。","Why laugh, why rejoice, when the world is always burning? Shrouded in darkness, why do you not seek a lamp?",1],
+["一四七","147"],
+["見よ、雜色の影像は積集せる瘡痍の體なり、痛み、欲望多し、此に堅固常住あることなし。","Look at this painted image, a body of heaped-up sores, full of pain and full of desires; there is nothing firm or lasting in it.",1],
+["一四八","148"],
+["此の容色は衰ふ、病の巣なり、敗亡に歸す、臭穢の積集は壞る、生は必ず死に終る。","This form wastes away; it is a nest of disease and doomed to perish. This heap of corruption falls apart; life ends in death.",1],
+["一四九","149"],
+["秋の（棄てられたる）瓢の如き、此の棄てられたる、灰白の骨を見て何ぞ愛樂あらん。","What delight can there be in looking at these greyish-white bones, cast away like gourds in autumn?",1],
+["一五〇","150"],
+["骨を以て城とし、肉と血とを塗り、中に老と死と慢と覆とを藏す。","It is a city built of bones, plastered with flesh and blood, in which old age and death, pride and concealment are stored.",1],
+["一五一","151"],
+["王車の美はしきも必らず朽つ、身もまた是の如く衰ふ、但だ善の徳は衰へず、これ善士の互に語る所なり。","Even the splendid chariots of kings wear out, and so too the body grows old; but the virtue of the good does not grow old — so the good tell one another.",1],
+["一五二","152"],
+["愚人の老ゆるは牛の（老ゆるが）如し、彼の肉は増すも彼の慧は増さず。","The ignorant man grows old like an ox: his flesh increases, but his wisdom does not.",1],
+["一五三","153"],
+["吾れ屋宅の作者を求めて此を見ず、多生の輪廻を經たり、生々苦ならざるなし。","I sought the builder of this house and did not find him; I have passed through the round of many births, and every birth is suffering.",1],
+["一五四","154"],
+["屋宅の作者よ、汝は見られたり、再び屋宅を造る勿れ、汝のあらゆる桷は折れたり、棟梁は毀れたり、心は造作すること無し、愛欲を盡し了る。","Builder of the house, you have been seen! You shall not build the house again. All your rafters are broken, the ridgepole is shattered; my mind builds no more, and craving is at an end.",1],
+["一五五","155"],
+["淨行を行ぜず、壯にして財を得ずんば魚なき池の中にて衰へたる鵝の（死する）如く死す。","Those who have not led a pure life, nor gained wealth in their youth, die like worn-out geese by a pond with no fish.",1],
+["一五六","156"],
+["淨行を行ぜず、壯にして財を得ずんば往事を追懷して臥す、敗箭の如し。","Those who have not led a pure life, nor gained wealth in their youth, lie brooding over the past, like spent arrows.",1]
+]};

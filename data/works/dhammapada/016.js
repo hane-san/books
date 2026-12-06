@@ -1,0 +1,28 @@
+window.STORY_SECTIONS=window.STORY_SECTIONS||{};
+window.STORY_SECTIONS['dhammapada:016']={id:'016',rows:[
+["第十六　愛好の部","Chapter 16: Affection",1],
+["二〇九","209"],
+["不相應に相應し、相應に相應せず、實義を捨てて可愛を執取する人は自ら相應する人を妬む。","He who devotes himself to what does not deserve devotion and neglects what does, who gives up the true goal and grasps at what is pleasant, comes to envy those who devote themselves rightly.",1],
+["二一〇","210"],
+["所愛と會ふ勿れ、決して非愛と（會ふ勿れ）、所愛を見ざるは苦なり、又非愛を見るも（苦なり）。","Do not cling to what is dear, nor ever to what is not dear; not to see what is dear is painful, and so is seeing what is not dear.",1],
+["二一一","211"],
+["故に愛を造る勿れ、所愛を失ふは災なり、愛非愛なき人には諸の繋累あることなし。","Therefore hold nothing dear, for losing what is dear is misfortune. For those to whom nothing is dear or not dear, there are no bonds.",1],
+["二一二","212"],
+["愛より憂を生じ、愛より畏を生ず、愛を離れたる人に憂なし、何の處にか畏あらん。","From what is dear comes grief; from what is dear comes fear. For one who is free from what is dear there is no grief — so whence can fear come?",1],
+["二一三","213"],
+["親愛より憂を生じ、親愛より畏を生ず、親愛を離れたる人に憂なし、何の處にか畏あらん。","From affection comes grief; from affection comes fear. For one who is free from affection there is no grief — so whence can fear come?",1],
+["二一四","214"],
+["愛樂より憂を生じ、愛樂より畏を生ず、愛樂を離れたる人に憂なし、何の處にか畏あらん。","From attachment comes grief; from attachment comes fear. For one who is free from attachment there is no grief — so whence can fear come?",1],
+["二一五","215"],
+["愛欲より憂を生じ、愛欲より畏を生ず、愛欲を離れたる人に憂なし、何の處にか畏あらん。","From lust comes grief; from lust comes fear. For one who is free from lust there is no grief — so whence can fear come?",1],
+["二一六","216"],
+["渇愛より憂を生じ、渇愛より畏を生ず、渇愛を離れたる人に憂なし、何の處にか畏あらん。","From craving comes grief; from craving comes fear. For one who is free from craving there is no grief — so whence can fear come?",1],
+["二一七","217"],
+["戒と見とを具へ、正しく、實語し、自の所作を作す人は衆に愛せらる。","He who is endowed with virtue and insight, who is righteous, speaks the truth and does his own work — him the people hold dear.",1],
+["二一八","218"],
+["無名を希望し、作意して怠らず、心諸欲に拘礙せられざれば、彼は上流と名づけらる。","He who longs for the ineffable, whose mind is intent and never slack, and whose heart is not bound by desires, is called “one who goes upstream”.",1],
+["二一九","219"],
+["久しく遠方に行き安全にして還る人を親戚及び朋友が歡こんで迎ふる如く、","As kinsmen and friends gladly welcome a man who returns safely after a long time far away,",1],
+["二二〇","220"],
+["是の如く福を造り此の世より他（世）に往ける人は、福業に迎へらる、還り來れる所愛が親戚に（迎へらるゝが）如く。","so his good deeds welcome the man who has done good and gone from this world to the next, as kinsmen welcome a dear one who has come home.",1]
+]};

@@ -1,0 +1,28 @@
+window.STORY_SECTIONS=window.STORY_SECTIONS||{};
+window.STORY_SECTIONS['dhammapada:013']={id:'013',rows:[
+["第十三　世俗の部","Chapter 13: The World",1],
+["一六七","167"],
+["下劣の法を習ふべからず、放逸に住すべからず、邪見を習ふべからず、世俗を助長すべからず。","Do not follow base ways; do not live in heedlessness; do not follow false views; do not strengthen the world.",1],
+["一六八","168"],
+["發起せよ、放逸なる勿れ、妙行の法を行ぜよ、如法の行者は快く寐ぬ、今世にも亦他（世）にも。","Rouse yourself; do not be heedless; follow the Dharma of good conduct. He who lives by the Dharma sleeps happily, in this world and in the next.",1],
+["一六九","169"],
+["妙行の法を行ぜよ、惡行の法を行ずる勿れ、如法の行者は快く寐ぬ、今世にも亦他（世）にも。","Follow the Dharma of good conduct; do not follow the way of bad conduct. He who lives by the Dharma sleeps happily, in this world and in the next.",1],
+["一七〇","170"],
+["（世は）泡沫の如しと觀よ、（世は）陽炎の如しと觀よ、斯く世間を觀察する人を死王は見ることなし。","Look upon the world as a bubble; look upon it as a mirage. The King of Death does not see the man who looks upon the world in this way.",1],
+["一七一","171"],
+["來れ、雜色の王車に等しき此の世間を見よ、愚者は此中に沈溺す、智者に執著あることなし。","Come, look at this world, like a painted royal chariot! Fools sink into it, but the wise are not attached.",1],
+["一七二","172"],
+["人若し先に放逸なるも後に不放逸なれば能く此の世間を照す、雲を出たる月の如く。","He who was once heedless but afterwards becomes heedful lights up this world, like the moon freed from a cloud.",1],
+["一七三","173"],
+["人若し先に惡業を作るも（後に）善を以て此を滅せば能く此の世間を照す、雲を出たる月の如く。","He who once did evil but afterwards blots it out with good lights up this world, like the moon freed from a cloud.",1],
+["一七四","174"],
+["此の世は黒暗なり、此の中にて能く見るもの稀なり、網を脱れて天に到る鳥の稀なるが如く。","This world is dark; few here can see. As few birds escape the net and reach the sky, so few go to heaven.",1],
+["一七五","175"],
+["鵝鳥は日の道を行く、（人は）通力によりて虚空を行く、賢人は魔と其軍衆とを亡ぼし世間を離る。","Swans travel the path of the sun; men travel through the air by magic powers; the wise, having conquered Mara and his host, leave the world behind.",1],
+["一七六","176"],
+["一法を犯し、（且つ）妄語し、他世を信ぜざる人は惡として造らざるなし。","There is no evil that a man will not do who has broken the one law, who speaks falsely and does not believe in another world.",1],
+["一七七","177"],
+["貪る人は天に往かず、愚者は決して施與を贊せず、賢人は施與を隨喜し、此に由つて他生に樂を受く。","The miserly do not go to the world of the gods; fools never praise giving; but the wise rejoice in giving, and so find happiness in the next life.",1],
+["一七八","178"],
+["地上を統治するよりも、また天に往くよりも、一切世界の王位よりも預流の果を勝れたりとす。","Better than sole rule over the earth, better than going to heaven, better than lordship over all the worlds, is the fruit of entering the stream.",1]
+]};

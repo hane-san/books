@@ -1,0 +1,28 @@
+window.STORY_SECTIONS=window.STORY_SECTIONS||{};
+window.STORY_SECTIONS['dhammapada:015']={id:'015',rows:[
+["第十五　安樂の部","Chapter 15: Happiness",1],
+["一九七","197"],
+["怨の中に處て慍らず、極めて樂しく生を過さん、怨ある人の中に處て怨なく住せん。","Let us live most happily, without hatred among those who hate; among men who hate, let us dwell free from hatred.",1],
+["一九八","198"],
+["痛の中に處て痛まず、極めて樂しく生を過さん、痛める人の中に處て痛なく住せん。","Let us live most happily, free from pain among those in pain; among men who suffer, let us dwell free from pain.",1],
+["一九九","199"],
+["貪の中に處て貪らず、極めて樂しく生を過さん、貪る人の中に處て貪らずして住せん。","Let us live most happily, free from greed among the greedy; among men who crave, let us dwell free from craving.",1],
+["二〇〇","200"],
+["少物をも所有せず、極めて樂しく生を過さん、喜を以て食とせん、極光淨天の如く。","Let us live most happily, owning nothing at all; let us feed on joy, like the gods of radiant light.",1],
+["二〇一","201"],
+["勝利は怨を生ず、敗者は苦しんで臥す、勝敗を離れて寂靜なる人は樂しく臥す。","Victory breeds hatred; the defeated lie down in misery. The peaceful, who have given up both victory and defeat, lie down in happiness.",1],
+["二〇二","202"],
+["貪に比すべき火なく、瞋に比すべき罪なく、蘊に比すべき苦なく、寂に勝るゝ樂なし。","There is no fire like greed, no crime like hatred, no suffering like the aggregates of existence, and no happiness higher than peace.",1],
+["二〇三","203"],
+["飢は最上の病なり、蘊は最上の苦なり、若し人如實に此を知れば最上樂の涅槃あり。","Hunger is the greatest illness; the aggregates are the greatest suffering. He who knows this as it truly is has Nirvana, the highest happiness.",1],
+["二〇四","204"],
+["利の第一は無病なり、滿足の第一は財なり、親族の第一は信頼なり、樂の第一は涅槃なり。","Health is the greatest gain; contentment is the greatest wealth; trust is the best of kin; Nirvana is the highest happiness.",1],
+["二〇五","205"],
+["遠離の液を飮み、又寂靜の液を（飮み）、（又）法喜の液を飮みて罪過を離れ（又）惡を離る。","Having tasted the sweetness of solitude and the sweetness of peace, and drinking the sweetness of joy in the Dharma, one is free from fault and free from evil.",1],
+["二〇六","206"],
+["善い哉聖を見ること、（聖と）共に住するは樂なり、凡愚を見ずんば常に樂なるべし。","Good it is to see the noble ones; to live with them is happiness. One would always be happy if one never had to see fools.",1],
+["二〇七","207"],
+["凡愚と倶に道を行けば、長途に憂ふ、凡愚と共に住するは敵と（共に住するが）如く恆に苦なり、智者と共に住するは樂なり、猶ほ親族と會ふが如し。","He who walks in the company of fools grieves for a long time; to live with fools is always painful, like living with an enemy. To live with the wise is happiness, like meeting one's kin.",1],
+["二〇八","208"],
+["是れに由つて、彼の賢く、智ある、多く學べる、忍辱なる、戒を具せる、聖き、是の如き善士聰慧者に隨ふべし、月の星宿を行くが如く。","Therefore follow the wise man — the sage, the learned, the patient, the dutiful, the noble — follow such a good and intelligent man, as the moon follows the path of the stars.",1]
+]};

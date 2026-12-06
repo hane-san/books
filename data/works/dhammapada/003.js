@@ -1,0 +1,26 @@
+window.STORY_SECTIONS=window.STORY_SECTIONS||{};
+window.STORY_SECTIONS['dhammapada:003']={id:'003',rows:[
+["第三　心の部","Chapter 3: The Mind",1],
+["三三","33"],
+["心は輕躁動轉し護り難く御し難し、智者は之を正しくす、猶ほ弓匠の箭に於けるが如し。","The mind is fickle and restless, hard to guard and hard to control; the wise man straightens it, as a fletcher straightens an arrow.",1],
+["三四","34"],
+["水の住處より取り出され、陸に投ぜられたる魚の如く、魔の支配を逃れんとして我等の心は戰慄す。","Like a fish taken from its watery home and thrown on dry land, our mind quivers as it struggles to escape the dominion of Mara.",1],
+["三五","35"],
+["輕く止め難き、恣まゝなる心の調伏善い哉、調伏されたる心は樂を引く。","Good it is to tame the mind, so light, so hard to hold, flitting wherever it pleases; a tamed mind brings happiness.",1],
+["三六","36"],
+["甚だ見難き、甚だ微細なる、恣まゝなる心を智者は護るべし、護られたる心は樂を引く。","The mind is very hard to see, very subtle, flitting wherever it pleases; let the wise man guard it, for a guarded mind brings happiness.",1],
+["三七","37"],
+["遠く去り、獨り行き、身なき、密處に隱るゝ心を能く制御する人は魔の縛を脱る。","The mind travels far, moves alone, has no body, and hides in a secret place; those who can master it escape the bonds of Mara.",1],
+["三八","38"],
+["心安住せず、正法を知らず、信心浮動すれば智圓滿せず。","If the mind is unsteady, if one does not know the true Dharma, if one's faith wavers, wisdom does not come to fullness.",1],
+["三九","39"],
+["心の貪著を離れ、思慮擾亂せず、已に罪福（の想）を離れ、覺悟せる人には怖畏あることなし。","For one whose mind is free from craving, whose thoughts are undisturbed, who has gone beyond thoughts of evil and good, and is awake, there is no fear.",1],
+["四〇","40"],
+["此の身は瓶の如しと觀、此の心を城の如く安住せしめ、慧の武器を以て魔と戰ひ、彼の捕虜を守り懈廢すること勿れ。","Seeing this body as fragile as a jar, making this mind as firm as a fortress, fight Mara with the weapon of wisdom; guard what you have won, and do not slacken.",1],
+["四一","41"],
+["嗟、此の身久しからずして地上に横たはらん、神識逝けば棄てられ、猶ほ無用の材の如けん。","Alas, before long this body will lie on the earth, cast aside when consciousness has gone, like a useless log.",1],
+["四二","42"],
+["怨が怨に對して爲し、敵が敵に對して爲す處は如何なりとも、邪に向ふ心の造る害惡に若くものなし。","Whatever harm one foe may do to another, or one who hates to one he hates, a mind set on the wrong path does greater harm still.",1],
+["四三","43"],
+["母、父、また其他の親戚の爲す所は如何なりとも、正に向ふ心の造れる幸福に若くものなし。","Whatever a mother, a father or other kin may do, a mind set on the right path does greater good still.",1]
+]};
