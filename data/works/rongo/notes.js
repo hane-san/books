@@ -130,7 +130,10 @@ window.BOOK_NOTES['rongo'] = {
      "ja": "子禽",
      "en": "Ziqin",
      "aliases": [
-      "Ziqin"
+      "Ziqin",
+      "陳亢",
+      "陳子禽",
+      "Chen Kang"
      ],
      "desc": "陳亢。子貢の門人だったとも、孔子の門人でもあったともいわれる。",
      "descEn": "Chen Kang, said to have been a follower of Zigong and perhaps of Confucius himself."
@@ -169,7 +172,11 @@ window.BOOK_NOTES['rongo'] = {
      "aliases": [
       "Zizhang",
       "師と商",
-      "Shi or Shang"
+      "Shi or Shang",
+      "友人の張",
+      "張の態度",
+      "friend Zhang",
+      "Zhang’s bearing"
      ],
      "desc": "顓孫師。仕官に熱心な若い門人。",
      "descEn": "Zhuansun Shi, a young disciple eager for office."
@@ -178,7 +185,10 @@ window.BOOK_NOTES['rongo'] = {
      "ja": "子游",
      "en": "Ziyou",
      "aliases": [
-      "Ziyou"
+      "Ziyou",
+      "偃が",
+      "言游",
+      "Yan You"
      ],
      "desc": "言偃。のちに武城の長官となり、礼楽で治めた。",
      "descEn": "Yan Yan, who later governed the town of Wucheng by the rites and music."
@@ -214,6 +224,7 @@ window.BOOK_NOTES['rongo'] = {
      "en": "Zai Wo",
      "aliases": [
       "宰予",
+      "予は",
       "Zai Wo",
       "Zai Yu"
      ],
@@ -1218,7 +1229,9 @@ window.BOOK_NOTES['rongo'] = {
      "ja": "子供の鯉",
      "en": "Li",
      "aliases": [
-      "son Li"
+      "son Li",
+      "伯魚",
+      "Boyu"
      ],
      "desc": "孔子の一人息子。字は伯魚。父に先立って亡くなった。下村は、孔子は妻にも子にもめぐまれなかったと註する。",
      "descEn": "Confucius’s only son, styled Boyu, who died before his father. Shimomura notes that Confucius was not blessed in his wife or his son."
@@ -1909,6 +1922,799 @@ window.BOOK_NOTES['rongo'] = {
      ],
      "desc": "「己を修めて以て人を安んず」「己を修めて以て百姓を安んず」。",
      "descEn": "“Cultivate yourself and bring peace to others… to all the people.”"
+    }
+   ]
+  },
+  {
+   "label": "衛霊公〜堯曰の人びと",
+   "items": [
+    {
+     "ja": "史魚",
+     "en": "Shi Yu",
+     "aliases": [
+      "Shi Yu"
+     ],
+     "desc": "衛の大夫。字は子魚。死んでもなお屍で君主を諌めた「尸諌」の話で知られる。下村は、孔子は蘧伯玉を一段上に見たらしいが、日本人にはむしろ史魚に好感をもつ人が多いだろう、と註する。",
+     "descEn": "A high officer of Wei, styled Ziyu, known for remonstrating with his ruler even through his own corpse. Shimomura notes that Confucius seems to rank Qu Boyu higher, but many Japanese readers will warm more to Shi Yu."
+    },
+    {
+     "ja": "柳下恵",
+     "en": "Liuxia Hui",
+     "aliases": [
+      "Liuxia Hui"
+     ],
+     "desc": "魯の大夫、展獲。恵はおくり名、柳下に領地があった。三度免職になっても魯を去らなかった。",
+     "descEn": "Zhan Huo, a high officer of Lu; Hui is his posthumous name and Liuxia the site of his fief. Dismissed three times, he still would not leave Lu."
+    },
+    {
+     "ja": "顓叟",
+     "en": "Zhuanyu",
+     "aliases": [
+      "Zhuanyu"
+     ],
+     "desc": "魯の保護下にあった小国。周王から東蒙山の祭祀を任されていた。",
+     "descEn": "A small state under the protection of Lu, entrusted by the king of Zhou with the sacrifices to Mount Dongmeng."
+    },
+    {
+     "ja": "周任",
+     "en": "Zhou Ren",
+     "aliases": [
+      "Zhou Ren"
+     ],
+     "desc": "古代の史官。",
+     "descEn": "A historian of ancient times."
+    },
+    {
+     "ja": "三桓",
+     "en": "the Three Huan families",
+     "aliases": [
+      "Three Huan"
+     ],
+     "desc": "魯の三家、孟孫・叔孫・季孫。いずれも魯の桓公の子孫なのでこう呼ぶ。",
+     "descEn": "The Three Families of Lu — Mengsun, Shusun and Jisun — so called because all descended from Duke Huan of Lu."
+    },
+    {
+     "ja": "陪臣",
+     "en": "retainers of the high officers",
+     "aliases": [
+      "retainers of the high officers"
+     ],
+     "desc": "「またげらい」。ここでは諸侯から見た大夫の家臣。陽貨のような家臣が国政を握る時代を指す。",
+     "descEn": "Retainers once removed — here the retainers of high officers, like Yang Huo, seizing power in the state."
+    },
+    {
+     "ja": "陽貨",
+     "en": "Yang Huo",
+     "aliases": [
+      "Yang Huo",
+      "陽虎"
+     ],
+     "desc": "季氏の家臣で、名は虎（陽虎）。主人の季桓子を拘禁して一時国政を握った。豚を贈って孔子をおびき出そうとしたが、孔子も留守をねらって礼に行く。匡の難の遠因を作った人（第二一〇章）。",
+     "descEn": "A retainer of the Ji family, personal name Hu (Yang Hu), who imprisoned his master Ji Huanzi and seized power for a time. He sent pork to lure Confucius, who returned the call when Yang Huo was out. He was the distant cause of the danger at Kuang (Chapter 210)."
+    },
+    {
+     "ja": "公山弗擾",
+     "en": "Gongshan Furao",
+     "aliases": [
+      "Gongshan"
+     ],
+     "desc": "季氏の家宰。陽虎とともに季桓子を拘禁し、費に拠って叛いた。孔子が招きに応じかけた話は古来非難の種で、下村は長い註で孔子を弁護する。",
+     "descEn": "A steward of the Ji family who joined Yang Hu in imprisoning Ji Huanzi and held Bi in revolt. That Confucius nearly accepted his invitation has long been held against him; Shimomura defends Confucius in a long note."
+    },
+    {
+     "ja": "仏肸",
+     "en": "Bi Xi",
+     "aliases": [
+      "Bi Xi"
+     ],
+     "desc": "晋の大夫趙簡子の領地中牟の代官。下村は、孔子が実際に招きに応じた史実はない、と註する。",
+     "descEn": "Governor of Zhongmou, a fief of Zhao Jianzi of Jin. Shimomura notes there is no record that Confucius actually went."
+    },
+    {
+     "ja": "孺悲",
+     "en": "Ru Bei",
+     "aliases": [
+      "Ru Bei"
+     ],
+     "desc": "魯の人。哀公の命で孔子に喪礼を学んだと伝わるだけ。仮病で会わず、わざと歌を聞かせた理由には三説あるが、下村はいずれも後味が悪いとして判断を保留する。",
+     "descEn": "A man of Lu, said only to have studied mourning rites with Confucius at Duke Ai’s command. Of the three explanations for the feigned illness and the song, Shimomura finds none satisfying and leaves the question open."
+    },
+    {
+     "ja": "紂王",
+     "en": "Zhou, the last king of Yin",
+     "aliases": [
+      "last king of Yin"
+     ],
+     "desc": "殷の最後の王。妃の妲己におぼれ、酒池肉林の宴、炮烙の刑などの暴虐で知られる。子貢は、実際はそれほどでもなかったらしい、という。",
+     "descEn": "The last king of Yin, infamous for his infatuation with Daji, his “pools of wine and forests of meat” and his cruel punishments. Zigong suggests he was not really as bad as all that."
+    },
+    {
+     "ja": "微子",
+     "en": "Weizi",
+     "aliases": [
+      "Weizi"
+     ],
+     "desc": "微国の子爵、名は啓。紂王の庶兄。諌めて聞かれず、祖先の祭器を抱いて去った。箕子・比干とともに「殷の三仁」。",
+     "descEn": "Qi, Viscount of Wei, an elder half-brother of King Zhou. When his remonstrance was ignored, he left carrying the ancestral vessels. With Jizi and Bigan, one of the three men of benevolence of Yin."
+    },
+    {
+     "ja": "箕子",
+     "en": "Jizi",
+     "aliases": [
+      "Jizi"
+     ],
+     "desc": "箕国の子爵、紂王の叔父。投獄されると狂人をよそおい、のち奴隷にされた。",
+     "descEn": "Viscount of Ji, King Zhou’s uncle. Imprisoned, he feigned madness, and was later made a slave."
+    },
+    {
+     "ja": "比干",
+     "en": "Bigan",
+     "aliases": [
+      "Bigan"
+     ],
+     "desc": "紂王の叔父。三日にわたって諌め続け、「聖人の胸には七つの穴があるそうだ」と胸を裂かれて殺された。",
+     "descEn": "King Zhou’s uncle, who remonstrated for three days on end and was killed, his breast cut open to see whether a sage’s heart really had seven openings."
+    },
+    {
+     "ja": "接輿",
+     "en": "Jieyu",
+     "aliases": [
+      "Jieyu"
+     ],
+     "desc": "楚の隠者。名はわからず、孔子の車に接近したので「接輿」と呼ばれたともいう。孔子六十四歳ごろの話。",
+     "descEn": "A recluse of Chu whose real name is unknown; he may have been called Jieyu, “the one who approached the carriage”. The episode dates from when Confucius was about sixty-four."
+    },
+    {
+     "ja": "長沮",
+     "en": "Changju",
+     "aliases": [
+      "Changju",
+      "桀溺",
+      "Jieni"
+     ],
+     "desc": "長沮と桀溺。ともに老荘風の隠者で、楚の人と想像されている。本当の名かどうかもわからない。",
+     "descEn": "Changju and Jieni, Daoist-minded recluses, probably of Chu; it is not even certain these are their real names."
+    },
+    {
+     "ja": "隠者だろう",
+     "en": "a recluse",
+     "aliases": [
+      "must be a recluse"
+     ],
+     "desc": "石門の門番、磬を聞いた男、接輿、長沮・桀溺、草籠の老人――論語の後半には、孔子を冷やかす隠者が次々に現れる。孔子の答えは「鳥や獣の仲間入りも出来まい」。",
+     "descEn": "The gatekeeper at Shimen, the man who heard the chimes, Jieyu, Changju and Jieni, the old man with the basket — recluse after recluse mocks Confucius in the later books. His answer: one cannot join the birds and beasts."
+    },
+    {
+     "ja": "虞仲",
+     "en": "Yuzhong",
+     "aliases": [
+      "Yuzhong",
+      "夷逸",
+      "朱張",
+      "少連",
+      "Yiyi",
+      "Zhu Zhang",
+      "Shaolian"
+     ],
+     "desc": "野の賢者として名の挙がる人々。伯夷・叔斉・柳下恵以外は、どんな人か詳らかでない。朱張への評は脱落したらしい。",
+     "descEn": "Worthies who lived outside office. Apart from Bo Yi, Shu Qi and Liuxia Hui, nothing is known of them; Confucius’s comment on Zhu Zhang seems to have been lost."
+    },
+    {
+     "ja": "亜飯",
+     "en": "master of music for the second meal",
+     "aliases": [
+      "second meal"
+     ],
+     "desc": "王の食事は一日四回で、そのたびに音楽を奏させた。各回の受け持ちの楽師を「何飯」と呼ぶ。魯の礼楽が衰え、楽師たちが国外へ散っていくのを嘆いた章。",
+     "descEn": "The king dined four times a day, with music at each meal, and the musicians were named after the meal they played for. The chapter laments the decline of rites and music in Lu as its musicians scatter abroad."
+    },
+    {
+     "ja": "魯公",
+     "en": "the Duke of Lu",
+     "aliases": [
+      "Duke of Lu:"
+     ],
+     "desc": "周公の子、伯禽。魯に封ぜられて初めて入国するときに与えられた訓戒。",
+     "descEn": "Boqin, son of the Duke of Zhou, given these instructions on first entering Lu as its ruler."
+    },
+    {
+     "ja": "周に八人",
+     "en": "eight men of note",
+     "aliases": [
+      "eight men of note"
+     ],
+     "desc": "周の成王または宣王の時代の人という。母が四度双子を産んだので、伯・仲・叔・季が二人ずつ並ぶという説もある。",
+     "descEn": "Said to date from the reign of King Cheng or King Xuan of Zhou. One story has it that their mother bore twins four times, hence two each of Bo, Zhong, Shu and Ji."
+    },
+    {
+     "ja": "孟荘子",
+     "en": "Meng Zhuangzi",
+     "aliases": [
+      "Meng Zhuangzi"
+     ],
+     "desc": "魯の大夫、仲孫速。父の孟献子は賢大夫として聞こえた。",
+     "descEn": "Zhongsun Su, a high officer of Lu, whose father Meng Xianzi was renowned as a worthy minister."
+    },
+    {
+     "ja": "陽膚",
+     "en": "Yang Fu",
+     "aliases": [
+      "Yang Fu"
+     ],
+     "desc": "曾子の門人。",
+     "descEn": "A disciple of Master Zeng."
+    },
+    {
+     "ja": "公孫朝",
+     "en": "Gongsun Chao",
+     "aliases": [
+      "Gongsun Chao"
+     ],
+     "desc": "衛の大夫。",
+     "descEn": "A high officer of Wei."
+    },
+    {
+     "ja": "叔孫武叔",
+     "en": "Shusun Wushu",
+     "aliases": [
+      "Shusun Wushu"
+     ],
+     "desc": "魯の大夫、名は州仇。三家の叔孫氏。",
+     "descEn": "Zhouqiu, a high officer of Lu of the Shusun family."
+    },
+    {
+     "ja": "仲尼",
+     "en": "Zhongni",
+     "aliases": [
+      "Zhongni"
+     ],
+     "desc": "孔子の字。子貢は相手が孔子より高位の大夫なので「仲尼」と呼んでいる。",
+     "descEn": "Confucius’s style name. Zigong uses it because he is speaking to high officers who outrank Confucius."
+    },
+    {
+     "ja": "桀王",
+     "en": "King Jie",
+     "aliases": [
+      "King Jie"
+     ],
+     "desc": "夏の最後の王。紂王と並ぶ暴君の典型。",
+     "descEn": "The last king of Xia, with King Zhou the classic tyrant."
+    },
+    {
+     "ja": "小さき者、履",
+     "en": "Lü",
+     "aliases": [
+      "I, Lü"
+     ],
+     "desc": "履は殷の湯王自身の名。",
+     "descEn": "Lü was King Tang’s own personal name."
+    },
+    {
+     "ja": "帝位をゆずる",
+     "en": "yield the throne",
+     "aliases": [
+      "I yield the throne"
+     ],
+     "desc": "堯から舜、舜から禹へは徳ある人に位を譲る「禅譲」、湯王と武王は暴君を武力で倒す「放伐」で位についた。",
+     "descEn": "Yao to Shun and Shun to Yu passed the throne by abdication to the worthy; Tang and Wu came to it by overthrowing tyrants."
+    }
+   ]
+  },
+  {
+   "label": "衛霊公〜堯曰のことば",
+   "items": [
+    {
+     "ja": "君子もむろん窮する",
+     "en": "a gentleman may be reduced to straits",
+     "aliases": [
+      "reduced to straits"
+     ],
+     "desc": "「君子固より窮す、小人窮すれば斯に濫す」。下村は、日本の「貧すれば鈍する」にあたるか、子路が憤慨したのはすでに「濫」したのだ、と註する。",
+     "descEn": "“The gentleman may well be in straits; the small man in straits runs wild.” Shimomura adds that Zilu’s indignation was itself already running wild."
+    },
+    {
+     "ja": "一つのことで貫いている",
+     "en": "one thing that runs through it all",
+     "aliases": [
+      "runs through it all"
+     ],
+     "desc": "「予一以て之を貫く」。曾参にも同じことをいっている（第八一章）。",
+     "descEn": "“I have one thread running through it all” — said also to Zeng Shen (Chapter 81)."
+    },
+    {
+     "ja": "無為にして",
+     "en": "without doing anything",
+     "aliases": [
+      "without doing anything"
+     ],
+     "desc": "老子の「無為」とは違い、政務はそれぞれの責任者に任せ、君主は仁の心に徹して大綱を握ること。",
+     "descEn": "Not Laozi’s non-action: the ruler leaves affairs to those responsible and, steeped in benevolence, holds only the main threads."
+    },
+    {
+     "ja": "紳",
+     "en": "sash",
+     "aliases": [
+      "on his sash"
+     ],
+     "desc": "大帯を前で結んで垂らした部分。「紳士」の紳。",
+     "descEn": "The hanging end of the great sash tied in front — the shen of the Japanese word shinshi, “gentleman”."
+    },
+    {
+     "ja": "懐におさめる",
+     "en": "tucks them away",
+     "aliases": [
+      "tucks them away"
+     ],
+     "desc": "「巻きて之を懐にすべし」。",
+     "descEn": "“He can roll up his talents and keep them in his bosom.”"
+    },
+    {
+     "ja": "身を殺して仁を成しとげる",
+     "en": "give his life to accomplish benevolence",
+     "aliases": [
+      "give his life to accomplish"
+     ],
+     "desc": "「志士仁人は、生を求めて以て仁を害すること無く、身を殺して以て仁を成すこと有り」。「殺身成仁」の出どころ。",
+     "descEn": "The source of the phrase “to give one’s life to accomplish benevolence”."
+    },
+    {
+     "ja": "大工はよい仕事",
+     "en": "a carpenter who wants to do good work",
+     "aliases": [
+      "carpenter who wants"
+     ],
+     "desc": "「工、其の事を善くせんと欲すれば、必ず先ず其の器を利くす」。",
+     "descEn": "“A craftsman who wants to do his work well must first sharpen his tools.”"
+    },
+    {
+     "ja": "夏の暦法",
+     "en": "the calendar of Xia",
+     "aliases": [
+      "calendar of Xia"
+     ],
+     "desc": "夏の暦は農事に便利、殷の輅（車）は質素で堅牢、周の冕（冠）は中庸を得ている。歴代のよいところを取れ、という教え。",
+     "descEn": "The Xia calendar suited farming, the Yin carriage was plain and sturdy, and the Zhou cap struck the mean: take the best of each age."
+    },
+    {
+     "ja": "鄭の音楽",
+     "en": "the music of Zheng",
+     "aliases": [
+      "music of Zheng"
+     ],
+     "desc": "みだらとされた鄭の国の音楽。のちに「紫の朱を奪うを悪む」とも並べられる。",
+     "descEn": "The music of Zheng, regarded as licentious; later set beside “purple overwhelming vermilion”."
+    },
+    {
+     "ja": "遠い将来のことを考えない",
+     "en": "gives no thought to the distant future",
+     "aliases": [
+      "distant future"
+     ],
+     "desc": "「人遠き慮り無ければ、必ず近き憂い有り」。日本語の「遠慮」のもとの意味。",
+     "descEn": "“One without far-reaching thought will have troubles close at hand” — the original sense of the Japanese word enryo."
+    },
+    {
+     "ja": "それは恕",
+     "en": "consideration",
+     "aliases": [
+      "be consideration"
+     ],
+     "desc": "「其れ恕か。己の欲せざる所、人に施すこと勿れ」。第二八〇章の仲弓への答えにも出る。",
+     "descEn": "“Is it not consideration? Do not do to others what you would not have done to yourself.” Also in the answer to Zhonggong (Chapter 280)."
+    },
+    {
+     "ja": "人が道を大きくする",
+     "en": "It is man who makes the Way great",
+     "aliases": [
+      "makes the Way great"
+     ],
+     "desc": "「人能く道を弘む、道人を弘むるに非ず」。下村は、人を離れて道があり、それが人を左右すると考えるのは思考の遊戯だ、と註する。",
+     "descEn": "“Man can enlarge the Way; the Way does not enlarge man.” Shimomura: to imagine a Way apart from people, steering them, is a mere game of thought."
+    },
+    {
+     "ja": "過って改めないのを",
+     "en": "To err and not to correct it",
+     "aliases": [
+      "To err and not"
+     ],
+     "desc": "「過ちて改めざる、是を過ちと謂う」。下村は、孔子は過ちを改めよと何度も説くが、過つなとは一度も説いていない、と註する。",
+     "descEn": "“To err and not correct it — that is truly to err.” Shimomura notes that Confucius often urges us to correct our mistakes but never once says we must not make them."
+    },
+    {
+     "ja": "先生にも譲る必要はない",
+     "en": "need not yield even to your teacher",
+     "aliases": [
+      "yield even to your teacher"
+     ],
+     "desc": "「仁に当たりては師にも譲らず」。下村は、謙譲の点でも先生に譲らぬことを忘れると危うい言葉だ、と釘を刺す。",
+     "descEn": "“In benevolence, yield not even to your teacher.” Shimomura warns that it is a dangerous saying if one forgets to be just as unyielding in humility."
+    },
+    {
+     "ja": "人間を作るのは教育",
+     "en": "It is education that makes a man",
+     "aliases": [
+      "education that makes a man"
+     ],
+     "desc": "「教え有りて類無し」。",
+     "descEn": "“In teaching there are no classes.”"
+    },
+    {
+     "ja": "十分に意志が通じさえすれば",
+     "en": "convey one’s meaning fully",
+     "aliases": [
+      "convey one’s meaning"
+     ],
+     "desc": "「辞は達するのみ」。通じたらそれ以上しゃべる必要はない、というのが下村の読み。",
+     "descEn": "“Words should simply get the meaning across” — once it is across, Shimomura reads, there is no need to say more."
+    },
+    {
+     "ja": "めくらの音楽師",
+     "en": "a blind music master",
+     "aliases": [
+      "blind music master"
+     ],
+     "desc": "昔は楽師に盲人が用いられた。耳がさといからでもあり、盲人に仕事を与えるためでもあった。",
+     "descEn": "Music masters were often blind, both for their keen hearing and to give the blind an occupation."
+    },
+    {
+     "ja": "富の不平均",
+     "en": "wealth unevenly shared",
+     "aliases": [
+      "unevenly shared"
+     ],
+     "desc": "「寡なきを患えずして均しからざるを患う」。「乏しきをうれえず、均しからざるをうれう」の出どころ。",
+     "descEn": "“Do not worry about scarcity but about unequal shares” — the source of a well-known Japanese saying."
+    },
+    {
+     "ja": "垣根のうち",
+     "en": "within his own walls",
+     "aliases": [
+      "within his own walls"
+     ],
+     "desc": "原文「蕭牆の内に在り」。内輪もめを「蕭牆の憂い」というのはここから。",
+     "descEn": "In the original, “within the screen wall” — hence the phrase for trouble from within one’s own house."
+    },
+    {
+     "ja": "益友",
+     "en": "friends who do one good",
+     "aliases": [
+      "friends who do one good"
+     ],
+     "desc": "「益者三友、損者三友」。",
+     "descEn": "“Three kinds of friends do one good, three kinds do harm.”"
+    },
+    {
+     "ja": "君子に戒むべきことが三つ",
+     "en": "three things a gentleman must guard against",
+     "aliases": [
+      "must guard against"
+     ],
+     "desc": "若いときは色、壮年は闘、老年は得（欲）。「君子に三戒あり」。",
+     "descEn": "Lust in youth, strife in one’s prime, greed in old age."
+    },
+    {
+     "ja": "生れながらにして",
+     "en": "know by nature",
+     "aliases": [
+      "know by nature"
+     ],
+     "desc": "「生まれながらにして之を知る者は上なり、学びて之を知る者は次なり、困みて之を学ぶは又其の次なり、困みて学ばざる、民斯を下と為す」。",
+     "descEn": "The four grades: those born knowing, those who learn, those who learn through hardship, and those who will not learn even then."
+    },
+    {
+     "ja": "九つの思い",
+     "en": "nine things he keeps in mind",
+     "aliases": [
+      "nine things"
+     ],
+     "desc": "「君子に九思あり」。",
+     "descEn": "“The gentleman has nine concerns.”"
+    },
+    {
+     "ja": "詩を学んだか",
+     "en": "studied the Odes",
+     "aliases": [
+      "studied the Odes"
+     ],
+     "desc": "庭を小走りに過ぎる息子を呼び止めての教え。父の家庭での教えを「庭訓」というのはここから。",
+     "descEn": "The lesson given to his son as he hurried across the courtyard — the origin of teikin, the Japanese word for a father’s teaching at home."
+    },
+    {
+     "ja": "小童",
+     "en": "this little child",
+     "aliases": [
+      "this little child"
+     ],
+     "desc": "下村は、こういう言葉が論語の一章になっているのは可笑しい、何かが紛れ込んだのではないか、と註する。",
+     "descEn": "Shimomura finds it odd that this should be a chapter of the Analects and suspects something has strayed in."
+    },
+    {
+     "ja": "人間の生れつきは似たもの",
+     "en": "By nature men are much alike",
+     "aliases": [
+      "By nature men are much alike"
+     ],
+     "desc": "「性相近し、習い相遠し」。下村は、孔子の教育への終生の熱意はこの確信から出たのだと思うと、恐ろしいまでに厳粛な言葉だ、と註する。",
+     "descEn": "“By nature close, by practice far apart.” Shimomura: knowing that Confucius’s lifelong zeal for teaching sprang from this conviction makes it awesomely solemn."
+    },
+    {
+     "ja": "最上位の賢者と、最下位の愚者",
+     "en": "the wisest of the wise and the most foolish of fools",
+     "aliases": [
+      "wisest of the wise"
+     ],
+     "desc": "「唯上知と下愚とは移らず」。",
+     "descEn": "“Only the wisest and the most foolish do not change.”"
+    },
+    {
+     "ja": "牛刀",
+     "en": "an ox-knife",
+     "aliases": [
+      "ox-knife"
+     ],
+     "desc": "「雞を割くに焉んぞ牛刀を用いん」。小さなことに大げさな手段を使うたとえ。孔子は「子游ほどの人物が小さな町を治めているのは惜しい」という冗談のつもりだった、と下村は読む。",
+     "descEn": "“Why use an ox-knife to carve a chicken?” Shimomura reads it as a joke meaning that so able a man as Ziyou was wasted on a small town."
+    },
+    {
+     "ja": "第二の周",
+     "en": "a second Zhou",
+     "aliases": [
+      "second Zhou"
+     ],
+     "desc": "原文「吾其れ東周を為さんか」。魯は周の都の東にあるので「東周」。",
+     "descEn": "In the original, “an eastern Zhou” — Lu lay east of the Zhou capital."
+    },
+    {
+     "ja": "恭・寛・信・敏・恵",
+     "en": "respectfulness, tolerance, good faith, diligence and kindness",
+     "aliases": [
+      "respectfulness, tolerance"
+     ],
+     "desc": "仁を行う五つの徳。",
+     "descEn": "The five virtues by which benevolence is practised."
+    },
+    {
+     "ja": "磨っても磨ってもうすくはならない",
+     "en": "does not grow thin however much you grind it",
+     "aliases": [
+      "grow thin"
+     ],
+     "desc": "「堅しと曰わずや、磨すれども磷がず。白しと曰わずや、涅すれども緇まず」。",
+     "descEn": "“Is it not said: so hard that grinding will not wear it thin, so white that dye will not blacken it?”"
+    },
+    {
+     "ja": "匏",
+     "en": "gourd",
+     "aliases": [
+      "gourd"
+     ],
+     "desc": "ひょうたんの類。「吾豈に匏瓜ならんや、焉んぞ能く繋りて食われざらん」。",
+     "descEn": "“Am I a gourd, to hang there and never be eaten?”"
+    },
+    {
+     "ja": "六つの善言に六つの暗い影",
+     "en": "six good words cast six dark shadows",
+     "aliases": [
+      "six dark shadows"
+     ],
+     "desc": "原文「六言六蔽」。仁・知・信・直・勇・剛も、学問を好まなければそれぞれの弊に陥る。",
+     "descEn": "The “six words and six beclouding”: benevolence, wisdom, good faith, uprightness, courage and firmness each go wrong without love of learning."
+    },
+    {
+     "ja": "詩は人間の精神に",
+     "en": "Poetry gives the spirit",
+     "aliases": [
+      "Poetry gives the spirit"
+     ],
+     "desc": "「詩は以て興すべく、以て観るべく、以て群すべく、以て怨むべし」。怨むにも詩のような怨み方なら罪がない、という意味だと下村は註する。",
+     "descEn": "“Poetry can stir, can show, can bring together and can express resentment” — resentment voiced as the Odes voice it, Shimomura explains, is blameless."
+    },
+    {
+     "ja": "周南・召南",
+     "en": "the Zhou Nan and the Shao Nan",
+     "aliases": [
+      "Zhou Nan"
+     ],
+     "desc": "詩経の最初の二篇。身を修め家を斉える道を歌う。",
+     "descEn": "The first two sections of the Odes, singing of the cultivation of self and family."
+    },
+    {
+     "ja": "郷党のほめられ者",
+     "en": "the men the village praises",
+     "aliases": [
+      "the village praises"
+     ],
+     "desc": "原文「郷原は徳の賊なり」。周囲に調子を合わせて非難を避ける人。下村は、日本の田舎の人格者や行政官にもこういう人は少なくない、と註する。",
+     "descEn": "In the original, “the village worthy is the thief of virtue” — one who keeps in with everyone to avoid criticism. Shimomura notes there are plenty of them among Japan’s village notables and officials too."
+    },
+    {
+     "ja": "途中でよいことをきいて",
+     "en": "hear something good on the road",
+     "aliases": [
+      "on the road and pass"
+     ],
+     "desc": "「道聴塗説」の出どころ。下村は、実践もできないくせに論語の現代語訳などやるのは徳を棄てるのも甚だしい、と孔子に叱られているわけだ、と自嘲まじりに註する。",
+     "descEn": "The source of the idiom “heard on the road, told on the way”. Shimomura wryly adds that Confucius is scolding him for translating the Analects into modern Japanese without being able to practise it."
+    },
+    {
+     "ja": "紫色が朱色を圧して",
+     "en": "purple overwhelming vermilion",
+     "aliases": [
+      "purple in fashion"
+     ],
+     "desc": "朱は正色で貴く、紫は間色でいやしいとされたが、紫のなまめかしさが流行していた。「紫の朱を奪うを悪む」。",
+     "descEn": "Vermilion was a pure colour and honoured, purple a mixed one and base; yet purple’s allure had made it the fashion."
+    },
+    {
+     "ja": "天に何の言葉があるのか",
+     "en": "What words does Heaven speak",
+     "aliases": [
+      "What words does Heaven speak"
+     ],
+     "desc": "「天何をか言わんや」。解釈に四説あり、下村は、教訓よりも詩的・哲学的な嘆きと読む説に傾く。",
+     "descEn": "“What does Heaven say?” Of four interpretations, Shimomura leans towards reading it as a poetic, philosophical sigh rather than a lesson."
+    },
+    {
+     "ja": "父母の喪は三年",
+     "en": "three years of mourning",
+     "aliases": [
+      "Mourning for one’s parents"
+     ],
+     "desc": "実際は足かけ三年。「子生まれて三年、然る後に父母の懐を免る」。",
+     "descEn": "In practice, into the third year. “A child leaves its parents’ arms only after three years.”"
+    },
+    {
+     "ja": "火を擦り出す木",
+     "en": "the woods for drilling fire",
+     "aliases": [
+      "drilling fire"
+     ],
+     "desc": "季節ごとに違う木で錐もみして火をおこし、一年で一巡した。",
+     "descEn": "Fire was drilled from a different wood each season, the cycle completing in a year."
+    },
+    {
+     "ja": "雙六とか碁",
+     "en": "backgammon and go",
+     "aliases": [
+      "backgammon and go"
+     ],
+     "desc": "原文「博奕」。すごろくと囲碁。",
+     "descEn": "In the original, bo and yi — a board game and go."
+    },
+    {
+     "ja": "女子と小人",
+     "en": "women and small men",
+     "aliases": [
+      "Women and small men"
+     ],
+     "desc": "「唯女子と小人とは養い難しと為す」。後世、孔子の女性観として痛烈に非難された句。下村は、古来の注釈では女子は婢妾、小人は下僕を指すので、その非難は多少酷だと註する。",
+     "descEn": "A line for which Confucius’s view of women has been fiercely criticised. Shimomura notes that traditional commentary takes it to mean maidservants and menservants, so the criticism is somewhat harsh."
+    },
+    {
+     "ja": "鳳凰よ",
+     "en": "O phoenix",
+     "aliases": [
+      "O phoenix"
+     ],
+     "desc": "「鳳や鳳や、何ぞ徳の衰えたる。往く者は諌むべからず、来る者は猶追うべし」。",
+     "descEn": "“Phoenix, phoenix, how your virtue has declined! The past cannot be mended, the future may yet be caught.”"
+    },
+    {
+     "ja": "鳥や獣の仲間入り",
+     "en": "join the company of birds and beasts",
+     "aliases": [
+      "company of birds and beasts"
+     ],
+     "desc": "「鳥獣は与に群を同じくすべからず。吾斯の人の徒と与にするに非ずして誰と与にかせん」。隠者への孔子のいちばん率直な答え。",
+     "descEn": "Confucius’s most candid answer to the recluses: if not with my fellow men, with whom am I to live?"
+    },
+    {
+     "ja": "隠遁がいいとかわるいとか",
+     "en": "whether withdrawing is good or bad",
+     "aliases": [
+      "withdrawing from the world is good"
+     ],
+     "desc": "原文「可も無く不可も無し」。いまは「平凡」の意に使うが、本来は「どうでなければならないと決めつけない」の意。",
+     "descEn": "In the original, “nothing is fixed as allowed or forbidden” — now a Japanese phrase for “middling”, but originally meaning a refusal to lay down rules in advance."
+    },
+    {
+     "ja": "日ごとに自分のまだ知らないことを知り",
+     "en": "learn each day what one does not yet know",
+     "aliases": [
+      "learn each day"
+     ],
+     "desc": "「日に其の亡き所を知り、月に其の能くする所を忘るること無し」。",
+     "descEn": "“Each day know what you lack; each month forget nothing you have mastered.”"
+    },
+    {
+     "ja": "ひろく学んで見聞をゆたかに",
+     "en": "learn widely",
+     "aliases": [
+      "learns widely to enrich"
+     ],
+     "desc": "「博く学びて篤く志し、切に問いて近く思う」。朱子らの『近思録』の書名はここから。",
+     "descEn": "“Learn widely and hold firm to your aim; question earnestly and reflect on what is near” — the source of the title of Zhu Xi’s anthology Reflections on Things at Hand."
+    },
+    {
+     "ja": "小人が過ちを犯すと",
+     "en": "when a small man makes a mistake",
+     "aliases": [
+      "small man makes a mistake"
+     ],
+     "desc": "「小人の過つや、必ず文る」。下村いわく、論語の中でも最も痛い言葉の一つ。",
+     "descEn": "“The small man always glosses over his mistakes” — in Shimomura’s words, one of the most painful sayings in the Analects."
+    },
+    {
+     "ja": "三つの変化",
+     "en": "change three times",
+     "aliases": [
+      "change three times"
+     ],
+     "desc": "「之を望めば儼然たり、之に即けば温なり、其の言を聴けば厲し」。",
+     "descEn": "“From afar, stern; close at hand, warm; in his words, exacting.”"
+    },
+    {
+     "ja": "大徳が軌道をはずれていなければ",
+     "en": "great virtues",
+     "aliases": [
+      "great virtues"
+     ],
+     "desc": "「大徳は閑を踰えず、小徳は出入して可なり」。大徳は人倫の大本、小徳は立ち居振る舞いのこと。",
+     "descEn": "“In great virtues do not overstep the bounds; in small ones some latitude is allowed.”"
+    },
+    {
+     "ja": "仕えて餘力があったら",
+     "en": "strength to spare after serving",
+     "aliases": [
+      "strength to spare after serving"
+     ],
+     "desc": "「仕えて優なれば則ち学び、学びて優なれば則ち仕う」。",
+     "descEn": "“Serve, and with strength to spare, learn; learn, and with strength to spare, serve.”"
+    },
+    {
+     "ja": "日蝕や月蝕",
+     "en": "eclipses of the sun and moon",
+     "aliases": [
+      "eclipses"
+     ],
+     "desc": "「君子の過ちや、日月の食の如し」。",
+     "descEn": "“The gentleman’s mistakes are like eclipses of the sun and moon.”"
+    },
+    {
+     "ja": "宮殿の塀",
+     "en": "the wall around a palace",
+     "aliases": [
+      "wall around a palace"
+     ],
+     "desc": "子貢のたとえ。孔子の塀は「数仞」の高さで、門を見つけて入らなければ中の美しさはわからない。",
+     "descEn": "Zigong’s image: the Master’s wall is many fathoms high, and one must find the gate to see the beauty within."
+    },
+    {
+     "ja": "中道をふんで",
+     "en": "hold fast to the middle way",
+     "aliases": [
+      "Hold fast to the middle way"
+     ],
+     "desc": "原文「允に其の中を執れ」。堯から舜への言葉で、儒教の「中」の思想の源とされる。",
+     "descEn": "In the original, “Truly hold to the mean” — Yao’s words to Shun, regarded as the source of the Confucian idea of the mean."
+    },
+    {
+     "ja": "五つの美",
+     "en": "the five excellences",
+     "aliases": [
+      "five excellences"
+     ],
+     "desc": "「五美を尊び、四悪を屏く」。",
+     "descEn": "“Honour the five excellences and put away the four evils.”"
+    },
+    {
+     "ja": "天命を知らないでは",
+     "en": "without knowing Heaven’s will",
+     "aliases": [
+      "Without knowing Heaven’s will"
+     ],
+     "desc": "論語の結びの章。論語は「君子」で始まり「君子」で結ばれる、とよくいわれる。下村は、天命を知るとは境遇の順逆にとらわれず為すべきを為すこと、礼を知るとは社会人としての立ち居、言葉を知るとは言葉に欺かれないこと、と註する。",
+     "descEn": "The last chapter of the Analects, which is often said to begin and end with the gentleman. Shimomura glosses knowing Heaven’s will as doing what must be done whatever one’s fortunes, knowing the rites as right conduct in society, and knowing words as not being deceived by them."
     }
    ]
   }
