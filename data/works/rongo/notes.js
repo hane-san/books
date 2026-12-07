@@ -563,7 +563,9 @@ window.BOOK_NOTES['rongo'] = {
      "en": "Zihua",
      "aliases": [
       "赤は",
-      "Zihua"
+      "公西華",
+      "Zihua",
+      "Gongxi Hua"
      ],
      "desc": "公西赤。字は子華。礼服を着て外国の使節を迎えるのに向いた、儀礼にすぐれた門人。",
      "descEn": "Gongxi Chi, styled Zihua, a disciple skilled in ceremony, fit to receive foreign envoys in court dress."
@@ -844,6 +846,345 @@ window.BOOK_NOTES['rongo'] = {
      ],
      "desc": "過不及がなく、常に平正を保ち、極端に走らないこと。のちに四書の一つ『中庸』の主題となる。",
      "descEn": "Avoiding both excess and deficiency, keeping always to the balanced and right, never going to extremes. It later became the theme of the Doctrine of the Mean, one of the Four Books."
+    }
+   ]
+  },
+  {
+   "label": "述而〜郷党の人びと",
+   "items": [
+    {
+     "ja": "老彭",
+     "en": "Old Peng",
+     "aliases": [
+      "Old Peng"
+     ],
+     "desc": "殷の賢い大夫。古の道を伝えた人として孔子が自分になぞらえた。",
+     "descEn": "A wise high officer of the Yin, with whom Confucius compares himself as one who handed down the ways of old."
+    },
+    {
+     "ja": "周公",
+     "en": "the Duke of Zhou",
+     "aliases": [
+      "Duke of Zhou"
+     ],
+     "desc": "名は旦。文王の子で武王の弟。武王を助けて周の基礎を固め、幼い成王の代に礼楽の制度を整えた。魯の始祖でもあり、孔子が最も敬った人。客が来ると食事中でも髪を洗う途中でも出迎えた「吐哺握髪」の謙虚さで知られる。",
+     "descEn": "Dan, son of King Wen and younger brother of King Wu, who helped Wu lay the foundations of the Zhou and set its rites and music in order during the minority of King Cheng. As founder of Lu he was the man Confucius revered most. He was famed for his humility: he would break off a meal or the washing of his hair to receive a visitor."
+    },
+    {
+     "ja": "衛の君",
+     "en": "the ruler of Wei",
+     "aliases": [
+      "ruler of Wei"
+     ],
+     "desc": "衛の出公。祖父の霊公に国を追われた父が、晋の助けを借りて衛を攻めた。父子が位を争うこの事態に、孔子が出公を助けるかどうかを、子貢は伯夷・叔斉のことを問うてさぐった。",
+     "descEn": "Duke Chu of Wei. His father, driven out by his own father Duke Ling, attacked Wei with the help of Jin. Zigong found out whether Confucius would back the son in this struggle between father and son by asking about Bo Yi and Shu Qi, the brothers who each gave up a throne."
+    },
+    {
+     "ja": "葉公",
+     "en": "the Duke of She",
+     "aliases": [
+      "Duke of She"
+     ],
+     "desc": "楚の葉県の長官・沈諸梁。字は子高。龍を好んだが本物の龍が来ると逃げた「葉公好龍」の話でも知られる。",
+     "descEn": "Shen Zhuliang, styled Zigao, governor of She in Chu — also the man in the fable who loved dragons until a real one came to call."
+    },
+    {
+     "ja": "桓魋",
+     "en": "Huan Tui",
+     "aliases": [
+      "Huan Tui"
+     ],
+     "desc": "宋の重臣・司馬桓魋。孔子が大樹の下で門人と礼を習っていると、その木を切り倒して殺そうとした。門人司馬牛の兄ともいわれる。",
+     "descEn": "Sima Huan Tui, a minister of Song, who tried to kill Confucius by cutting down the tree under which he was practising the rites with his disciples. He is said to have been the elder brother of the disciple Sima Niu."
+    },
+    {
+     "ja": "丘という",
+     "en": "Qiu",
+     "aliases": [
+      "Qiu has always been"
+     ],
+     "desc": "丘は孔子自身の名。自分を名で呼ぶのはへりくだった言い方。",
+     "descEn": "Qiu is Confucius’s own personal name; to refer to oneself by it is a modest way of speaking."
+    },
+    {
+     "ja": "昭公",
+     "en": "Duke Zhao",
+     "aliases": [
+      "Duke Zhao",
+      "呉孟子",
+      "Wu Mengzi"
+     ],
+     "desc": "魯の君主。呉の公室から妃を迎えたが、魯も呉も姓は同じ「姫」。礼は同姓の結婚を禁じていたので、妃を「呉孟子」と呼んでごまかした。孔子は自国の君主の非礼を他国の人に言わず、自分が過ちを負った。",
+     "descEn": "A ruler of Lu who took a consort from the ruling house of Wu. Both houses bore the surname Ji, and the rites forbade marriage between people of the same surname, so he disguised her as “Wu Mengzi”. Confucius would not expose his own ruler’s impropriety to a foreigner, and took the fault upon himself."
+    },
+    {
+     "ja": "司敗",
+     "en": "the Minister of Justice",
+     "aliases": [
+      "Minister of Justice of Chen"
+     ],
+     "desc": "陳の司法官。姓名はわからない。",
+     "descEn": "The minister of justice of Chen, whose name is unknown."
+    },
+    {
+     "ja": "巫馬期",
+     "en": "Wuma Qi",
+     "aliases": [
+      "Wuma Qi"
+     ],
+     "desc": "孔子の門人。名は施、字は子期。",
+     "descEn": "A disciple, personal name Shi, styled Ziqi."
+    },
+    {
+     "ja": "泰伯",
+     "en": "Taibo",
+     "aliases": [
+      "Taibo"
+     ],
+     "desc": "周の大王の長子。父が末子季歴を経てその子昌（のちの文王）に位を伝えたがっているのを察し、弟の仲雍と南方へ去って、呉の祖となった。三度天下を譲りながら、人民にはそれと知らせなかった。",
+     "descEn": "Eldest son of King Tai of Zhou. Seeing that his father wished the throne to pass through the youngest son, Jili, to Jili’s son Chang (later King Wen), he withdrew south with his brother Zhongyong and founded Wu. He gave up the empire three times without ever letting the people know."
+    },
+    {
+     "ja": "孟敬子",
+     "en": "Meng Jingzi",
+     "aliases": [
+      "Meng Jingzi"
+     ],
+     "desc": "魯の大夫・仲孫捷。孟武伯の子。",
+     "descEn": "Zhongsun Jie, a high officer of Lu and son of Meng Wubo."
+    },
+    {
+     "ja": "摯",
+     "en": "Zhi the music master",
+     "aliases": [
+      "Zhi the music master"
+     ],
+     "desc": "魯の楽官で、すぐれた音楽家。",
+     "descEn": "Music master of Lu and a fine musician."
+    },
+    {
+     "ja": "大宰",
+     "en": "the Grand Steward",
+     "aliases": [
+      "Grand Steward"
+     ],
+     "desc": "官名だが、どんな官かは明らかでない。呉の役人とする説がある。",
+     "descEn": "An official title of uncertain meaning; some think he was an officer of Wu."
+    },
+    {
+     "ja": "牢も",
+     "en": "Lao",
+     "aliases": [
+      "disciple Lao"
+     ],
+     "desc": "孔子の門人・琴牢。字は子開。",
+     "descEn": "Qin Lao, a disciple, styled Zikai."
+    }
+   ]
+  },
+  {
+   "label": "述而〜郷党のことば",
+   "items": [
+    {
+     "ja": "六芸",
+     "en": "the six arts",
+     "aliases": [
+      "six arts"
+     ],
+     "desc": "礼・楽・射・御・書・数。今でいえば技能・文学・芸術・健全なスポーツにあたる、と訳者は言う。",
+     "descEn": "Rites, music, archery, charioteering, writing and arithmetic — today, the translator says, we would call them skills, letters, the arts and healthy sport."
+    },
+    {
+     "ja": "束脩",
+     "en": "a bundle of dried meat",
+     "aliases": [
+      "dried meat"
+     ],
+     "desc": "干し肉を十本束ねたもの。入門のしるしに持参した。日本でも明治の中ごろまで入学金の意味で使われた。",
+     "descEn": "Ten strips of dried meat tied in a bundle, brought as a token on becoming a pupil. In Japan the word was used for school entrance fees until the middle of the Meiji period."
+    },
+    {
+     "ja": "斎戒",
+     "en": "fasting before sacrifice",
+     "aliases": [
+      "fasting before sacrifice",
+      "When he fasts"
+     ],
+     "desc": "祭りの前に物忌みをして身を清めること。",
+     "descEn": "Abstaining and purifying oneself before a sacrifice."
+    },
+    {
+     "ja": "浮雲",
+     "en": "floating clouds",
+     "aliases": [
+      "floating clouds"
+     ],
+     "desc": "「不義にして富み且つ貴きは、我に於て浮雲の如し」。はかなく、自分とは関わりのないもののたとえ。",
+     "descEn": "“Wealth and rank gained unjustly are to me like floating clouds”: something fleeting that has nothing to do with oneself."
+    },
+    {
+     "ja": "易を",
+     "en": "the Changes",
+     "aliases": [
+      "the Changes"
+     ],
+     "desc": "『易経』。陰陽の消長、宇宙の運行、人の運命を説く書。「五十にして天命を知る」（第二篇）と照らして読みたい章、と訳者は言う。",
+     "descEn": "The Book of Changes, on the waxing and waning of yin and yang, the workings of the universe and human destiny. The translator suggests reading this chapter alongside “At fifty I understood the mission Heaven had given me” (Book 2)."
+    },
+    {
+     "ja": "妖怪変化",
+     "en": "monsters, violence, scandal and spirits",
+     "aliases": [
+      "monsters and prodigies"
+     ],
+     "desc": "原文は「子は怪力乱神を語らず」。日本語の「怪力乱神」の出どころ。",
+     "descEn": "In the original, “The Master did not speak of prodigies, force, disorder or spirits” — the source of the four-character phrase still used in Japanese."
+    },
+    {
+     "ja": "三人道連れ",
+     "en": "three people walking together",
+     "aliases": [
+      "three people walk together"
+     ],
+     "desc": "「三人行えば必ず我が師有り」。善い人は手本に、悪い人は反面教師に。",
+     "descEn": "“When three walk together, there is sure to be a teacher among them”: the good serve as models and the bad as warnings."
+    },
+    {
+     "ja": "矢ぐるみ",
+     "en": "a corded arrow",
+     "aliases": [
+      "corded arrow"
+     ],
+     "desc": "原文は「弋」。矢に糸をつけ、鳥の羽にからませて生け捕りにする方法。釣りの「綱」は、大綱に多くの釣針をつけて流す漁法とも、「網」の誤りともいう。",
+     "descEn": "In the original, yi: an arrow with a cord attached, which tangled in a bird’s wings to take it alive. The “net” of the fishing line may be a line with many hooks set to drift, or a miscopying of the character for “net”."
+    },
+    {
+     "ja": "誄",
+     "en": "the eulogies",
+     "aliases": [
+      "eulogies"
+     ],
+     "desc": "死者を悼んでその徳行を述べ、霊前に捧げる言葉。",
+     "descEn": "Words lamenting the dead and recounting their virtues, offered before their spirit."
+    },
+    {
+     "ja": "唐・虞",
+     "en": "Tang and Yu",
+     "aliases": [
+      "Tang and Yu"
+     ],
+     "desc": "堯は陶唐氏、舜は有虞氏なので、堯・舜の時代を唐・虞という。武王の「乱臣十人」の「乱」は、乱を治めるという逆の意味。",
+     "descEn": "Yao was of the house of Taotang and Shun of the house of Youyu, so their age is called that of Tang and Yu. In King Wu’s “ten ministers of disorder”, “disorder” means the opposite of what it seems: ministers who put disorder down."
+    },
+    {
+     "ja": "匡で",
+     "en": "Kuang",
+     "aliases": [
+      "Kuang"
+     ],
+     "desc": "衛の地名。季氏の家臣・陽虎がここで暴虐を働いて恨まれており、孔子は容貌が陽虎に似ていたため、取り囲まれた。",
+     "descEn": "A place in Wei. Yang Hu, a retainer of the Ji family, had committed outrages there, and because Confucius looked like him, the people surrounded him."
+    },
+    {
+     "ja": "両端",
+     "en": "both ends",
+     "aliases": [
+      "both ends"
+     ],
+     "desc": "首尾、本末、上下、大小……。物事の両端をたたくとは、くまなく丁寧に教えること。",
+     "descEn": "Beginning and end, root and branch, high and low, great and small: to knock at both ends of a matter is to teach it thoroughly and patiently."
+    },
+    {
+     "ja": "鳳鳥",
+     "en": "the phoenix",
+     "aliases": [
+      "phoenix",
+      "chart rises"
+     ],
+     "desc": "鳳凰。麒麟・亀・竜とともに四霊とされ、聖王が出る吉兆。「図」は伏羲の時代に黄河から竜馬が背負って出たという八卦の図。どちらも現れないのは、聖王が出ない世のしるし。",
+     "descEn": "The fenghuang. With the qilin, the tortoise and the dragon it is one of the four sacred creatures whose appearance heralds a sage-king. The chart is the diagram of the eight trigrams said to have risen from the Yellow River on the back of a dragon-horse in the time of Fu Xi. That neither appears is a sign that no sage-king will come."
+    },
+    {
+     "ja": "九夷",
+     "en": "the Nine Yi",
+     "aliases": [
+      "Nine Yi"
+     ],
+     "desc": "九種の異民族が住むといわれた東方の地。",
+     "descEn": "The lands to the east said to be inhabited by nine barbarian peoples."
+    },
+    {
+     "ja": "雅も頌も",
+     "en": "the Ya and the Song",
+     "aliases": [
+      "Ya and the Song"
+     ],
+     "desc": "『詩経』の部立て。雅は朝廷の歌、頌は宗廟の祭りの歌。",
+     "descEn": "Sections of the Odes: the Ya are songs of the court, the Song hymns for the ancestral temple."
+    },
+    {
+     "ja": "流転の相",
+     "en": "everything flows on",
+     "aliases": [
+      "everything flows on"
+     ],
+     "desc": "「逝く者は斯くの如きか、昼夜を舎かず」。川上の嘆として名高い一節。時の流れの嘆きとも、絶えず進む道のたとえとも読まれる。",
+     "descEn": "“So it flows on, never ceasing day or night”: the famous lament by the river, read both as a sigh over passing time and as an image of the Way that never stops advancing."
+    },
+    {
+     "ja": "一簣",
+     "en": "one basket of earth",
+     "aliases": [
+      "basket of earth",
+      "one basket"
+     ],
+     "desc": "簣は土を運ぶもっこ。「九仞の功を一簣に虧く」の出どころ。",
+     "descEn": "A kui is a basket for carrying earth — the source of the saying about a mountain of ninety feet that fails for want of one basket."
+    },
+    {
+     "ja": "後輩をばかにしてはならない",
+     "en": "Do not look down on the young",
+     "aliases": [
+      "look down on the young"
+     ],
+     "desc": "原文は「後生畏るべし」。今でもよく使われる成句。",
+     "descEn": "In the original, “The young are to be held in awe” — a phrase still in common use in Japanese."
+    },
+    {
+     "ja": "ゆすらうめ",
+     "en": "the cherry tree",
+     "aliases": [
+      "cherry tree"
+     ],
+     "desc": "原文は「唐棣の華」。逸詩（今の『詩経』にない詩）の一節。",
+     "descEn": "In the original, the flowers of the tangdi, a kind of cherry; a fragment of a poem not found in the Odes as we have them."
+    },
+    {
+     "ja": "圭を",
+     "en": "the jade tablet",
+     "aliases": [
+      "jade tablet"
+     ],
+     "desc": "君主の代理であることを示す玉の板。",
+     "descEn": "A jade tablet showing that its bearer represents his ruler."
+    },
+    {
+     "ja": "鬼やらい",
+     "en": "driving out evil spirits",
+     "aliases": [
+      "drive out evil spirits"
+     ],
+     "desc": "年の暮れなどに疫病神を追い払う村の行事。日本の追儺・節分の豆まきの源流。",
+     "descEn": "A village rite for chasing away the spirits of pestilence, held at the end of the year — the ancestor of Japan’s tsuina and the bean-throwing of Setsubun."
+    },
+    {
+     "ja": "雌雉",
+     "en": "the hen pheasants",
+     "aliases": [
+      "hen pheasants"
+     ],
+     "desc": "郷党篇の結び。時を見て飛び立つ雉に、出処進退の「時」を託したと読まれるが、意味はよくわからないとされてきた一節。",
+     "descEn": "The close of Book 10. The pheasants, rising at the right moment, are often read as an image of knowing when to take office and when to leave, but the passage has long been considered obscure."
     }
    ]
   }
