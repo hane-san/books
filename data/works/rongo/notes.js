@@ -85,7 +85,9 @@ window.BOOK_NOTES['rongo'] = {
      "ja": "有先生",
      "en": "Master You",
      "aliases": [
-      "Master You"
+      "Master You",
+      "有若",
+      "You Ruo"
      ],
      "desc": "有若。孔子の門人で、孔子の死後、多くの門人が師として仰ごうとしたほどの人物。論語で「子」をつけて呼ばれるのは、ほぼ有子と曾子だけ。",
      "descEn": "You Ruo, a disciple whom many of Confucius’s followers wished to take as their teacher after the Master’s death. In the Analects almost no one but Master You and Master Zeng is given the honorific “Master”."
@@ -107,6 +109,7 @@ window.BOOK_NOTES['rongo'] = {
      "aliases": [
       "Zixia",
       "商よ",
+      "商は",
       "Shang,"
      ],
      "desc": "卜商。学才にすぐれ、『詩経』や『春秋』についての解釈は長く後世に伝えられた。孔子は名で「商」と呼ぶ。",
@@ -164,7 +167,9 @@ window.BOOK_NOTES['rongo'] = {
      "ja": "子張",
      "en": "Zizhang",
      "aliases": [
-      "Zizhang"
+      "Zizhang",
+      "師と商",
+      "Shi or Shang"
      ],
      "desc": "顓孫師。仕官に熱心な若い門人。",
      "descEn": "Zhuansun Shi, a young disciple eager for office."
@@ -182,7 +187,9 @@ window.BOOK_NOTES['rongo'] = {
      "ja": "樊遅",
      "en": "Fan Chi",
      "aliases": [
-      "Fan Chi"
+      "Fan Chi",
+      "樊須",
+      "Fan Xu"
      ],
      "desc": "孔子の門人。この章では孔子の車の御者を務めている。",
      "descEn": "A disciple of Confucius, here driving the Master’s carriage."
@@ -700,7 +707,11 @@ window.BOOK_NOTES['rongo'] = {
      "ja": "原思",
      "en": "Yuan Si",
      "aliases": [
-      "Yuan Si"
+      "Yuan Si",
+      "原憲",
+      "憲が",
+      "Yuan Xian",
+      "Xian asked"
      ],
      "desc": "原憲。字は子思。慎み深い人として知られた門人。",
      "descEn": "Yuan Xian, styled Zisi, a disciple known for his modesty."
@@ -709,7 +720,9 @@ window.BOOK_NOTES['rongo'] = {
      "ja": "閔子騫",
      "en": "Min Ziqian",
      "aliases": [
-      "Min Ziqian"
+      "Min Ziqian",
+      "閔先生",
+      "Master Min"
      ],
      "desc": "閔損。徳行で知られ、二十四孝の一人。季氏の領地・費の代官になるのを断り、斉との国境の汶水のほとりに隠れると言った。",
      "descEn": "Min Sun, renowned for virtuous conduct and counted among the Twenty-Four Paragons of Filial Piety. He refused to become steward of Bi, the Ji family’s estate, saying he would hide by the River Wen on the border with Qi."
@@ -745,7 +758,8 @@ window.BOOK_NOTES['rongo'] = {
      "ja": "祝鮀",
      "en": "Priest Tuo",
      "aliases": [
-      "Priest Tuo"
+      "Priest Tuo",
+      "祝駝"
      ],
      "desc": "衛の大夫。祝は祭祀の官名。弁舌で外交にあたるのが得意だった。",
      "descEn": "A high officer of Wei; zhu was his office as priest. He was a skilled talker in diplomacy."
@@ -1185,6 +1199,716 @@ window.BOOK_NOTES['rongo'] = {
      ],
      "desc": "郷党篇の結び。時を見て飛び立つ雉に、出処進退の「時」を託したと読まれるが、意味はよくわからないとされてきた一節。",
      "descEn": "The close of Book 10. The pheasants, rising at the right moment, are often read as an image of knowing when to take office and when to leave, but the passage has long been considered obscure."
+    }
+   ]
+  },
+  {
+   "label": "先進〜憲問の人びと",
+   "items": [
+    {
+     "ja": "顔路",
+     "en": "Yan Lu",
+     "aliases": [
+      "Yan Lu"
+     ],
+     "desc": "顔渕の父。孔子が教えはじめたころの最初の門人の一人だったという。",
+     "descEn": "Yan Yuan’s father, said to have been among the very first disciples when Confucius began to teach."
+    },
+    {
+     "ja": "子供の鯉",
+     "en": "Li",
+     "aliases": [
+      "son Li"
+     ],
+     "desc": "孔子の一人息子。字は伯魚。父に先立って亡くなった。下村は、孔子は妻にも子にもめぐまれなかったと註する。",
+     "descEn": "Confucius’s only son, styled Boyu, who died before his father. Shimomura notes that Confucius was not blessed in his wife or his son."
+    },
+    {
+     "ja": "曾皙",
+     "en": "Zeng Xi",
+     "aliases": [
+      "点よ",
+      "Zeng Xi",
+      "Dian"
+     ],
+     "desc": "曾子（曾参）の父。名は点。父子ともに孔子の門人。",
+     "descEn": "The father of Master Zeng (Zeng Shen), personal name Dian. Father and son were both disciples of Confucius."
+    },
+    {
+     "ja": "子羔",
+     "en": "Zigao",
+     "aliases": [
+      "柴は",
+      "Zigao",
+      "Chai is"
+     ],
+     "desc": "門人の高柴。衛の人で、子路よりずっと後輩。性質は愚直、学問はまだ未熟だった。孔子は「柴は愚」と評する。",
+     "descEn": "The disciple Gao Chai of Wei, much junior to Zilu — honest but slow, and not yet far advanced in learning. Confucius calls him foolish."
+    },
+    {
+     "ja": "費の代官",
+     "en": "governor of Bi",
+     "aliases": [
+      "governor of Bi"
+     ],
+     "desc": "費は季氏の私領の町で、治めにくいことで知られた。",
+     "descEn": "Bi was a town in the private domain of the Ji family, notorious for being hard to govern."
+    },
+    {
+     "ja": "季子然",
+     "en": "Ji Ziran",
+     "aliases": [
+      "Ji Ziran"
+     ],
+     "desc": "魯の権臣季氏の一門。孔子は彼への答えを通して、季氏の専横を痛烈に批判している。",
+     "descEn": "A member of the powerful Ji family of Lu. Through his answer, Confucius delivers a sharp rebuke of the family’s usurpations."
+    },
+    {
+     "ja": "司馬牛",
+     "en": "Sima Niu",
+     "aliases": [
+      "Sima Niu"
+     ],
+     "desc": "門人。宋の人で、名は耕。口数の多い人だった。兄の桓魋（第一六九章）たちの悪行を恥じ、いつも思い悩んでいたため、「兄弟がない」と嘆く。",
+     "descEn": "A disciple from Song, personal name Geng, given to talking too much. Ashamed of the misdeeds of his brother Huan Tui (Chapter 169) and his other brothers, he laments that he has no brothers."
+    },
+    {
+     "ja": "棘子成",
+     "en": "Ji Zicheng",
+     "aliases": [
+      "Ji Zicheng"
+     ],
+     "desc": "衛の大夫。外見の磨きは不要だと説き、子貢に反論される。",
+     "descEn": "A high officer of Wei who argued that outward polish was unnecessary, and was rebutted by Zigong."
+    },
+    {
+     "ja": "景公",
+     "en": "Duke Jing of Qi",
+     "aliases": [
+      "Duke Jing"
+     ],
+     "desc": "斉の君主。その治世は上下をあげて人倫が乱れていた。孔子の答えに感心はしたが、言葉としてほめただけだったと下村は註する。",
+     "descEn": "Ruler of Qi, whose reign saw human relations in disorder from top to bottom. He admired Confucius’s answer, Shimomura notes, but only as a fine phrase."
+    },
+    {
+     "ja": "皐陶",
+     "en": "Gao Yao",
+     "aliases": [
+      "Gao Yao"
+     ],
+     "desc": "舜帝に挙げられて裁判をつかさどった賢臣。",
+     "descEn": "The worthy minister raised up by the Emperor Shun to take charge of justice."
+    },
+    {
+     "ja": "伊尹",
+     "en": "Yi Yin",
+     "aliases": [
+      "Yi Yin"
+     ],
+     "desc": "殷の湯王に挙げられた宰相。殷の建国を助けた。",
+     "descEn": "The chief minister raised up by King Tang of Yin, who helped him found the dynasty."
+    },
+    {
+     "ja": "公子荊",
+     "en": "Prince Jing of Wei",
+     "aliases": [
+      "Prince Jing"
+     ],
+     "desc": "衛の公子で、大夫でもあった。",
+     "descEn": "A prince of Wei who was also a high officer."
+    },
+    {
+     "ja": "南宮适",
+     "en": "Nangong Kuo",
+     "aliases": [
+      "Nangong Kuo"
+     ],
+     "desc": "門人の南容（第九三章）とする説と、魯の賢大夫南宮敬叔とする説がある。下村は、本章で「孔子」と呼ばれていることから後者を推す。",
+     "descEn": "Identified either with the disciple Nan Rong (Chapter 93) or with Nangong Jingshu, a worthy high officer of Lu. Shimomura favours the latter, since Confucius is called “Kongzi” here."
+    },
+    {
+     "ja": "羿",
+     "en": "Yi",
+     "aliases": [
+      "Yi was a master archer"
+     ],
+     "desc": "古代の有窮国の君主で弓の名人。夏の王位を奪ったが、臣の寒浞に殺された。",
+     "descEn": "An ancient ruler of Youqiong and a master archer. He seized the throne of Xia but was killed by his minister Han Zhuo."
+    },
+    {
+     "ja": "奡",
+     "en": "Ao",
+     "aliases": [
+      "Ao was so strong"
+     ],
+     "desc": "寒浞の子で大力の人。夏の少康に殺された。南宮适は羿と奡を当時の権力者に、禹と稷を孔子になぞらえたと解され、孔子は答えなかった。",
+     "descEn": "Han Zhuo’s son, a man of great strength, killed by Shaokang of Xia. Nangong Kuo is thought to have likened Yi and Ao to the strongmen of the day and Yu and Ji to Confucius — which is why Confucius did not answer."
+    },
+    {
+     "ja": "稷とは",
+     "en": "Ji",
+     "aliases": [
+      "Yu and Ji"
+     ],
+     "desc": "后稷。堯・舜に仕えて農業を興した人。自らは帝位につかなかったが、子孫の周の武王が天下を取った。",
+     "descEn": "Hou Ji, who served Yao and Shun and promoted farming. He never took the throne himself, but his descendant King Wu of Zhou came to rule the empire."
+    },
+    {
+     "ja": "裨諶",
+     "en": "Pi Chen",
+     "aliases": [
+      "Pi Chen"
+     ],
+     "desc": "鄭の賢大夫。世叔・子羽・子産とともに外交文書を仕上げた。小国の鄭が晋と楚の二大国の間で生き延びたのには理由がある、という話。",
+     "descEn": "A worthy high officer of Zheng who, with Shishu, Ziyu and Zichan, prepared its diplomatic documents. The point is that small Zheng survived between the great powers Jin and Chu for good reason."
+    },
+    {
+     "ja": "子西",
+     "en": "Zixi",
+     "aliases": [
+      "Zixi,"
+     ],
+     "desc": "楚の公子申。国を弟の昭王に譲り、大夫として治績をあげたが、楚王の僭称をやめさせられず、昭王が孔子を用いようとしたのを妨げたともいう。",
+     "descEn": "Prince Shen of Chu, who yielded the throne to his younger brother King Zhao and did well as a high officer, but could not stop Chu’s rulers styling themselves kings and is said to have blocked King Zhao from employing Confucius."
+    },
+    {
+     "ja": "伯氏",
+     "en": "Bo",
+     "aliases": [
+      "high officer Bo"
+     ],
+     "desc": "斉の大夫。管仲に領地を没収されたが、終生うらみごとをいわなかった。「三百」は三百家とも三百里ともいう。",
+     "descEn": "A high officer of Qi whose fief was confiscated by Guan Zhong, yet who never complained of it. The “three hundred” of the original may be households or li."
+    },
+    {
+     "ja": "孟公綽",
+     "en": "Meng Gongchuo",
+     "aliases": [
+      "公綽",
+      "Gongchuo"
+     ],
+     "desc": "魯の大夫。欲が少なく清廉だったが、政治の才に乏しかった。",
+     "descEn": "A high officer of Lu, honest and free of greed but lacking political talent."
+    },
+    {
+     "ja": "臧武仲",
+     "en": "Zang Wuzhong",
+     "aliases": [
+      "Zang Wuzhong"
+     ],
+     "desc": "魯の大夫で、知者として聞こえた。讒言されて斉に逃れる前、領地の防にこもって跡継ぎを立てさせた。",
+     "descEn": "A high officer of Lu known for his wisdom. Slandered, he held his fief of Fang until his heir was appointed, then fled to Qi."
+    },
+    {
+     "ja": "卞荘子",
+     "en": "Bian Zhuangzi",
+     "aliases": [
+      "Bian Zhuangzi"
+     ],
+     "desc": "魯の卞の町の大夫。虎を刺し殺したことで名高い。",
+     "descEn": "Governor of Bian in Lu, famous for stabbing a tiger to death."
+    },
+    {
+     "ja": "公叔文子",
+     "en": "Gongshu Wenzi",
+     "aliases": [
+      "Gongshu Wenzi"
+     ],
+     "desc": "衛の大夫、公孫抜。「文」はおくり名。自分の家臣を大夫に推して同役にした度量を、孔子は「文」の名にふさわしいとたたえた。",
+     "descEn": "Gongsun Ba, a high officer of Wei; Wen is his posthumous name. Confucius praised him as worthy of it for recommending his own retainer as a fellow high officer."
+    },
+    {
+     "ja": "公明賈",
+     "en": "Gongming Jia",
+     "aliases": [
+      "Gongming Jia"
+     ],
+     "desc": "衛の人。公叔文子の門人とする説がある。",
+     "descEn": "A man of Wei, perhaps a disciple of Gongshu Wenzi."
+    },
+    {
+     "ja": "桓公",
+     "en": "Duke Huan of Qi",
+     "aliases": [
+      "Duke Huan"
+     ],
+     "desc": "斉の君主。管仲を宰相に用いて諸侯の盟主（覇者）となった。晋の文公とともに春秋の覇者の代表。",
+     "descEn": "Ruler of Qi who, with Guan Zhong as chief minister, became leader of the league of states. With Duke Wen of Jin, the classic hegemon of the Spring and Autumn period."
+    },
+    {
+     "ja": "晉の文公",
+     "en": "Duke Wen of Jin",
+     "aliases": [
+      "Duke Wen of Jin"
+     ],
+     "desc": "晋の君主。十九年の亡命ののちに即位し、覇者となった。",
+     "descEn": "Ruler of Jin who came to the throne after nineteen years in exile and became hegemon."
+    },
+    {
+     "ja": "公子糾",
+     "en": "Prince Jiu",
+     "aliases": [
+      "Prince Jiu"
+     ],
+     "desc": "桓公の兄弟。管仲と召忽に守られて魯に逃れ、位を争って桓公に敗れ、殺された。召忽は殉死し、管仲は生きて桓公に仕えた。",
+     "descEn": "Duke Huan’s brother. Escorted to Lu by Guan Zhong and Shao Hu, he contested the throne, lost to Duke Huan and was killed. Shao Hu died with him; Guan Zhong lived on to serve Duke Huan."
+    },
+    {
+     "ja": "霊公",
+     "en": "Duke Ling of Wei",
+     "aliases": [
+      "Duke Ling"
+     ],
+     "desc": "衛の君主。無道とされたが、仲叔圉・祝鮀・王孫賈らの人材のおかげで国は保たれた。",
+     "descEn": "Ruler of Wei, considered to be without the Way, whose state survived thanks to able men such as Zhongshu Yu, Priest Tuo and Wangsun Jia."
+    },
+    {
+     "ja": "仲叔圉",
+     "en": "Zhongshu Yu",
+     "aliases": [
+      "Zhongshu Yu"
+     ],
+     "desc": "衛の大夫。孔文子（第一〇六章）と同一人物。外交を担った。",
+     "descEn": "A high officer of Wei, the same man as Kong Wenzi (Chapter 106), in charge of foreign affairs."
+    },
+    {
+     "ja": "陳成子",
+     "en": "Chen Chengzi",
+     "aliases": [
+      "陳恆",
+      "Chen Chengzi",
+      "Chen Heng"
+     ],
+     "desc": "斉の大夫陳恆。前481年に君主の簡公を殺した。孔子は七十一歳で討伐を進言したが、哀公は三家をはばかって決められなかった。",
+     "descEn": "Chen Heng, a high officer of Qi, who murdered his ruler Duke Jian in 481 BC. Confucius, then seventy-one, urged a punitive expedition, but Duke Ai, in awe of the Three Families, could not decide."
+    },
+    {
+     "ja": "蘧伯玉",
+     "en": "Qu Boyu",
+     "aliases": [
+      "Qu Boyu"
+     ],
+     "desc": "衛の大夫で、賢人の誉れが高かった。孔子は衛を訪ねた折、この人の家に身を寄せたことがある。",
+     "descEn": "A high officer of Wei renowned as a worthy man; Confucius once stayed at his house in Wei."
+    },
+    {
+     "ja": "微生畝",
+     "en": "Weisheng Mu",
+     "aliases": [
+      "Weisheng Mu"
+     ],
+     "desc": "どういう人か明らかでない。孔子を「丘」と呼び捨てにしているので、年長の隠者と想像されている。",
+     "descEn": "Nothing certain is known of him. Since he addresses Confucius bluntly as “Qiu”, he is imagined as an older recluse."
+    },
+    {
+     "ja": "公伯寮",
+     "en": "Gongbo Liao",
+     "aliases": [
+      "Gongbo Liao"
+     ],
+     "desc": "魯の人というだけで、どんな人か不明。",
+     "descEn": "Known only as a man of Lu."
+    },
+    {
+     "ja": "子服景伯",
+     "en": "Zifu Jingbo",
+     "aliases": [
+      "Zifu Jingbo"
+     ],
+     "desc": "魯の大夫の一人。「屍をさらす」は原文の「市朝に肆す」。罪人の屍は大夫以上は朝廷に、士以下は市中にさらした。",
+     "descEn": "A high officer of Lu. His “corpse displayed in public” renders a phrase about the court and the market, where the bodies of executed officials and commoners were exposed."
+    },
+    {
+     "ja": "季孫",
+     "en": "Jisun",
+     "aliases": [
+      "Jisun"
+     ],
+     "desc": "季氏の当主。魯の三家の筆頭。",
+     "descEn": "Head of the Ji family, the foremost of the Three Families of Lu."
+    },
+    {
+     "ja": "原壤",
+     "en": "Yuan Rang",
+     "aliases": [
+      "Yuan Rang"
+     ],
+     "desc": "孔子の幼なじみ。母の葬儀で棺に乗って歌ったと伝わる変わり者。下村は、杖で打ったのは軽く触れたぐらいかもしれないと註する。",
+     "descEn": "A friend of Confucius from boyhood, an eccentric said to have sung perched on his mother’s coffin. Shimomura suggests the blow with the staff may have been no more than a light touch."
+    },
+    {
+     "ja": "高宗",
+     "en": "Gaozong",
+     "aliases": [
+      "Gaozong"
+     ],
+     "desc": "殷の王、武丁。",
+     "descEn": "Wu Ding, a king of Yin."
+    },
+    {
+     "ja": "石門",
+     "en": "Shimen",
+     "aliases": [
+      "Shimen"
+     ],
+     "desc": "魯の国境に近い地名。この門番も、磬の音を聞いて歌う男も、老荘風の隠者だろうと下村は註する。",
+     "descEn": "A place near the border of Lu. Shimomura takes this gatekeeper, like the man who sings on hearing the chimes, for a Daoist-minded recluse."
+    }
+   ]
+  },
+  {
+   "label": "先進〜憲問のことば",
+   "items": [
+    {
+     "ja": "徳行にすぐれた",
+     "en": "the Ten Wise Disciples",
+     "aliases": [
+      "virtuous conduct were"
+     ],
+     "desc": "ここに名の挙がる十人を、のちに「孔門の十哲」と呼ぶ。下村は、曾参や有若のように若くて優れた門人もいたので、上位十人と決めつけるのは当たらないと註する。なお底本では子夏が二度出る（原文の『論語』では言語の科は宰我・子貢）。",
+     "descEn": "The ten named here came to be called the Ten Wise Disciples. Shimomura warns against taking them as the top ten, since younger disciples such as Zeng Shen and You Ruo were better than some of them. In this text Zixia appears twice; the original Analects has Zai Wo and Zigong for speech."
+    },
+    {
+     "ja": "陳・蔡",
+     "en": "Chen and Cai",
+     "aliases": [
+      "Chen and Cai"
+     ],
+     "desc": "孔子六十二歳のころ、楚の昭王に招かれて向かう途中、陳と蔡の重臣たちが兵で一行を囲み、七日間食糧を絶った「陳蔡の厄」。",
+     "descEn": "When Confucius was about sixty-two, on his way to answer King Zhao of Chu’s invitation, the ministers of Chen and Cai surrounded his party with troops and cut off its food for seven days."
+    },
+    {
+     "ja": "白圭",
+     "en": "the white jade sceptre",
+     "aliases": [
+      "white jade sceptre"
+     ],
+     "desc": "詩経・大雅「抑」の句。下村の意訳で「白玉のかけたるは／みがきても見む、／言の葉のかけたるは／せんすべもなし」。言葉の傷は取り返せない。",
+     "descEn": "From the ode “Yi” in the Greater Odes: a flaw in white jade can be polished away, but a flaw in words cannot be mended."
+    },
+    {
+     "ja": "外棺",
+     "en": "outer coffin",
+     "aliases": [
+      "outer coffin"
+     ],
+     "desc": "内棺を納めるもう一重の棺。身分と財力に応じたもの。",
+     "descEn": "A second coffin enclosing the inner one, used according to rank and means."
+    },
+    {
+     "ja": "天は私の希望を奪った",
+     "en": "Heaven has taken away my hope",
+     "aliases": [
+      "taken away my hope"
+     ],
+     "desc": "原文「天予を喪ぼせり」。孔子七十歳、道を継ぐはずの弟子を失った嘆き。",
+     "descEn": "In the original, “Heaven has destroyed me.” Confucius was seventy and had lost the disciple who was to carry on his Way."
+    },
+    {
+     "ja": "まだ生が何であるか",
+     "en": "what life is",
+     "aliases": [
+      "understand what life is"
+     ],
+     "desc": "原文「未だ生を知らず、焉んぞ死を知らん」。鬼神と死後よりも、いまの人と生に向き合う孔子の姿勢をよく示す。",
+     "descEn": "In the original, “Not yet knowing life, how can you know death?” — Confucius turning attention from spirits and the afterlife to people and life here and now."
+    },
+    {
+     "ja": "長府",
+     "en": "the Long Treasury",
+     "aliases": [
+      "Long Treasury"
+     ],
+     "desc": "魯の財物を納めた蔵の名。",
+     "descEn": "The name of a storehouse for the treasures of Lu."
+    },
+    {
+     "ja": "瑟",
+     "en": "zither",
+     "aliases": [
+      "zither"
+     ],
+     "desc": "琴の一種で、二十五絃の大きな弦楽器。子路の音楽には殺伐の風があった。",
+     "descEn": "A large twenty-five-stringed zither. Zilu’s playing had something warlike about it."
+    },
+    {
+     "ja": "堂にのぼっている",
+     "en": "ascended into the hall",
+     "aliases": [
+      "ascended into the hall"
+     ],
+     "desc": "堂は表座敷、室は奥の間。水準以上の修練は積んだが、奥義にはまだ、の意。「升堂入室」の語源。",
+     "descEn": "The hall is the front room, the inner room lies beyond it: he has trained beyond the ordinary but not yet reached the inner secrets."
+    },
+    {
+     "ja": "行き過ぎるのは行き足りないのと同じ",
+     "en": "Going too far is the same as not going far enough",
+     "aliases": [
+      "Going too far is the same"
+     ],
+     "desc": "「過ぎたるは猶及ばざるがごとし」の出どころ。師は子張、商は子夏。",
+     "descEn": "The source of the proverb “Too much is as bad as too little.” Shi is Zizhang and Shang is Zixia."
+    },
+    {
+     "ja": "鼓を鳴らして",
+     "en": "beat the drum",
+     "aliases": [
+      "beat the drum"
+     ],
+     "desc": "公然と罪を責めること。冉求を責めることで、季氏の僭上も責めている。",
+     "descEn": "To denounce openly. In rebuking Ran Qiu, Confucius is also rebuking the Ji family’s presumption."
+    },
+    {
+     "ja": "具臣",
+     "en": "ministers who merely fill their posts",
+     "aliases": [
+      "merely fill their posts"
+     ],
+     "desc": "「大臣」は道義・見識・才能で第一流の臣で、日本でいう大臣ではない。「具臣」は、その任にあればどうにか役に立つ忠実な人。",
+     "descEn": "A “great minister” is one of the first rank in principle, insight and ability — not a cabinet minister. A “minister who fills his post” is a faithful man who is of some use in office."
+    },
+    {
+     "ja": "方六七十里",
+     "en": "sixty or seventy li square",
+     "aliases": [
+      "li square"
+     ],
+     "desc": "方百里は大国、方七十里は中国、方五六十里は小国とされた。",
+     "descEn": "A hundred li square counted as a large state, seventy as a middling one and fifty or sixty as a small one."
+    },
+    {
+     "ja": "舞雩",
+     "en": "the Rain Altar",
+     "aliases": [
+      "Rain Altar"
+     ],
+     "desc": "雨乞いの祭壇のある高台。曾皙の「沂に浴し、舞雩に風し、詠じて帰らん」は論語屈指の名場面。孔子がなぜ曾皙に同意したかには、名利を超えた心境を高く見たという説と、政治に志を得ず老境に入った孔子の感慨だという説がある。下村は、両説をともに生かして読むほうが味わい深い、と註する。",
+     "descEn": "A terrace with an altar for praying for rain. Zeng Xi’s wish to bathe in the Yi, enjoy the breeze at the Rain Altar and come home singing is one of the best-loved scenes in the Analects; why Confucius agreed with him is read either as praise for a mind beyond fame and gain, or as the sigh of an old man who had never found a ruler to employ him. Shimomura suggests keeping both readings."
+    },
+    {
+     "ja": "己に克ち",
+     "en": "overcome oneself",
+     "aliases": [
+      "overcome oneself"
+     ],
+     "desc": "原文「克己復礼を仁と為す」。下村は「復礼」を「礼にかえる」と読む。",
+     "descEn": "In the original, “To overcome oneself and return to the rites is benevolence.” Shimomura reads the last phrase as “return to the rites”."
+    },
+    {
+     "ja": "非礼なこと",
+     "en": "contrary to the rites",
+     "aliases": [
+      "contrary to the rites"
+     ],
+     "desc": "「非礼視ること勿れ、非礼聴くこと勿れ、非礼言うこと勿れ、非礼動くこと勿れ」の四勿。",
+     "descEn": "The four prohibitions: look at, listen to, speak of and do nothing contrary to the rites."
+    },
+    {
+     "ja": "自分が人にされたくないこと",
+     "en": "Do not do to others what you would not have them do to you",
+     "aliases": [
+      "would not have them do to you"
+     ],
+     "desc": "「己の欲せざる所、人に施すこと勿れ」。論語といえばこの句、というほど有名（第一〇三章にも）。",
+     "descEn": "Perhaps the most famous saying in the Analects, also found in Chapter 103."
+    },
+    {
+     "ja": "四海のいたるところに兄弟",
+     "en": "brothers everywhere within the four seas",
+     "aliases": [
+      "within the four seas"
+     ],
+     "desc": "「四海の内、皆兄弟なり」の出どころ。",
+     "descEn": "The source of the saying “Within the four seas, all men are brothers.”"
+    },
+    {
+     "ja": "信がなくては",
+     "en": "without trust",
+     "aliases": [
+      "without trust"
+     ],
+     "desc": "「民信無くば立たず」。下村は「足食」を国庫の充実と解した（通説は人民の食糧）。人民が飢え死にしてもよいとは孔子はいわない、という理由から。",
+     "descEn": "“Without trust, nothing stands.” Shimomura reads “enough food” as the state’s stores rather than the people’s food, on the grounds that Confucius would never say the people may starve."
+    },
+    {
+     "ja": "虎や豹の皮",
+     "en": "the hide of a tiger or a leopard",
+     "aliases": [
+      "tiger or a leopard"
+     ],
+     "desc": "文（外形）と質（本質）は切り離せないという子貢の論。原文にはこの前に「駟も舌に及ばず」（失言は四頭立ての馬車でも追いつけない）の句もある。",
+     "descEn": "Zigong’s argument that form and substance cannot be separated. The original also contains the line “Even a team of four horses cannot overtake the tongue.”"
+    },
+    {
+     "ja": "十分の一税",
+     "en": "one part in ten",
+     "aliases": [
+      "one part in ten"
+     ],
+     "desc": "周の徹法とされる税率。民が足りてこそ君主も足りる、という有若の答え。",
+     "descEn": "The tithe said to be the Zhou system. You Ruo’s point: the ruler has enough only when the people do."
+    },
+    {
+     "ja": "君は君として",
+     "en": "Let the ruler be a ruler",
+     "aliases": [
+      "ruler be a ruler"
+     ],
+     "desc": "「君は君たり、臣は臣たり、父は父たり、子は子たり」。",
+     "descEn": "In the original, “The ruler ruler, the minister minister, the father father, the son son.”"
+    },
+    {
+     "ja": "風と草",
+     "en": "the wind and the grass",
+     "aliases": [
+      "wind and the grass"
+     ],
+     "desc": "「君子の徳は風なり、小人の徳は草なり。草これに風を上うれば必ず偃す」。",
+     "descEn": "“The virtue of the gentleman is the wind, the virtue of the small man is the grass; when the wind blows over the grass, it always bends.”"
+    },
+    {
+     "ja": "名分を正そう",
+     "en": "set names right",
+     "aliases": [
+      "set names right"
+     ],
+     "desc": "「必ずや名を正さんか」。正名論。当時の衛では出公が父と位を争い、名分が乱れていた。",
+     "descEn": "The doctrine of the rectification of names. In Wei at the time, Duke Chu was contending with his own father for the throne."
+    },
+    {
+     "ja": "感心な正直者",
+     "en": "an admirably upright man",
+     "aliases": [
+      "admirably upright man"
+     ],
+     "desc": "原文「直躬」。父の羊盗みを証言した子に対し、孔子は「父は子の為に隠し、子は父の為に隠す。直きこと其の中に在り」。法と家族の情をめぐる古典的な議論の出発点。",
+     "descEn": "In the original, “Upright Gong”. Against the son who testified to his father’s theft, Confucius says that uprightness lies in father and son covering for each other — the classic starting point for debate on law and family loyalty."
+    },
+    {
+     "ja": "桝ではかるような小人物",
+     "en": "petty men you could measure by the peck",
+     "aliases": [
+      "measure by the peck"
+     ],
+     "desc": "原文「斗筲の人」。斗も筲も升目の器。",
+     "descEn": "In the original, “men of the peck and the basket”, both small measures."
+    },
+    {
+     "ja": "狂熱狷介",
+     "en": "the ardent and the stubborn",
+     "aliases": [
+      "ardent and the stubborn"
+     ],
+     "desc": "中道の人が得られなければ、志高く進む「狂」か、節を守る「狷」を、という。下村は、中道顔をした事なかれ主義への一撃と読む。",
+     "descEn": "Failing men of the middle way, the ardent who press forward or the stubborn who hold firm. Shimomura reads it as a blow against timid compromisers posing as men of the middle way."
+    },
+    {
+     "ja": "ぐるにはならない",
+     "en": "does not join a clique",
+     "aliases": [
+      "join a clique"
+     ],
+     "desc": "「君子は和して同ぜず、小人は同じて和せず」。",
+     "descEn": "“The gentleman is harmonious but not conformist; the small man is conformist but not harmonious.”"
+    },
+    {
+     "ja": "剛健な意志",
+     "en": "A firm will",
+     "aliases": [
+      "firm will, resolute"
+     ],
+     "desc": "「剛毅木訥、仁に近し」。",
+     "descEn": "“Firm, resolute, simple and slow of speech — these are close to benevolence.”"
+    },
+    {
+     "ja": "「成人」",
+     "en": "complete man",
+     "aliases": [
+      "complete man"
+     ],
+     "desc": "今日の成人ではなく、完成された人、理想的人物の意。",
+     "descEn": "Not an adult in today’s sense but a complete, accomplished man."
+    },
+    {
+     "ja": "覇者",
+     "en": "leader of the league",
+     "aliases": [
+      "leader of the league"
+     ],
+     "desc": "力で諸侯を束ねて天下の実権を握る長。孟子は、徳による王道と力による覇道を対比した。",
+     "descEn": "The head of the states, holding real power by force. Mencius contrasted this way of force with the kingly way of virtue."
+    },
+    {
+     "ja": "着物を左前に",
+     "en": "fastening our robes on the left",
+     "aliases": [
+      "robes on the left"
+     ],
+     "desc": "中国の正しい着方は襟を右わきで留める右衽で、左で留める左衽は夷狄の風俗とされた。",
+     "descEn": "Chinese robes were properly fastened on the right; fastening them on the left was the custom of the barbarians."
+    },
+    {
+     "ja": "怨みに報いるに徳をもって",
+     "en": "repaying injury with kindness",
+     "aliases": [
+      "repaying injury with kindness"
+     ],
+     "desc": "『老子』に「怨みに報ゆるに徳を以てす」。孔子は「直を以て怨みに報い、徳を以て徳に報ゆ」と答える。",
+     "descEn": "The Laozi says, “Repay injury with kindness.” Confucius answers: repay injury with uprightness, and kindness with kindness."
+    },
+    {
+     "ja": "天を怨もうとも",
+     "en": "complain against Heaven",
+     "aliases": [
+      "complain against Heaven"
+     ],
+     "desc": "「天を怨みず、人を尤めず、下学して上達す。我を知る者は其れ天か」。七十を過ぎてからの言葉とされる。",
+     "descEn": "“I do not complain against Heaven or blame men; I learn from below and reach up high. It is Heaven that knows me.” Thought to date from after Confucius turned seventy."
+    },
+    {
+     "ja": "立ちあがったものが、七人",
+     "en": "number seven",
+     "aliases": [
+      "number seven"
+     ],
+     "desc": "これだけでは意味がわからない章。前章とつなげて「隠退した者が七人になった」と解されるが、誰のことかは不明。",
+     "descEn": "Unintelligible on its own. Read with the previous chapter as “those who have withdrawn number seven”, but who they were is unknown."
+    },
+    {
+     "ja": "だめなことがわかっていながら",
+     "en": "knows it is hopeless and still keeps at it",
+     "aliases": [
+      "knows it is hopeless"
+     ],
+     "desc": "「其の不可なるを知りて而も之を為す者か」。隠者の皮肉が、かえって孔子の姿をいちばんよく伝える一句になった。",
+     "descEn": "“The one who knows it cannot be done and does it anyway?” The recluse’s jibe became the best-known portrait of Confucius."
+    },
+    {
+     "ja": "磬",
+     "en": "stone chimes",
+     "aliases": [
+      "stone chimes"
+     ],
+     "desc": "矩形の石をつるして打つ楽器。",
+     "descEn": "An instrument of flat stones hung up and struck."
+    },
+    {
+     "ja": "渡っておじゃれ",
+     "en": "come wading across",
+     "aliases": [
+      "come wading across"
+     ],
+     "desc": "中の二句は詩経の「深ければ厲し、浅ければ掲す」。前後の二句は下村の補い。",
+     "descEn": "The middle two lines are from the Odes; the first and last were added by Shimomura."
+    },
+    {
+     "ja": "自分の身を修めて",
+     "en": "Cultivate yourself",
+     "aliases": [
+      "Cultivate yourself"
+     ],
+     "desc": "「己を修めて以て人を安んず」「己を修めて以て百姓を安んず」。",
+     "descEn": "“Cultivate yourself and bring peace to others… to all the people.”"
     }
    ]
   }
