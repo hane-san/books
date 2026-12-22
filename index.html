@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#5a4034">
+<meta name="theme-color" content="#2470b0">
 <meta name="description" content="青空文庫の作品を、日本語原文と読みやすいイギリス英語の対訳ブロックで読む旅行向けリーダー。">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13,56 +13,120 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="assets/icons/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="css/theme.css">
-<link rel="stylesheet" href="css/app.css">
 <script>
-  // 描画前にテーマと文字サイズを当てて、ちらつきを防ぐ
+  // 描画前にテーマ・文字サイズ・行間・書体を当てて、ちらつきを防ぐ
   (function () {
     try {
-      var s = JSON.parse(localStorage.getItem('aozora:settings') || '{}');
+      var s = JSON.parse(localStorage.getItem('aozora:settings') || '{}'), r = document.documentElement;
       var t = s.theme || 'auto';
       if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'paper';
-      document.documentElement.dataset.theme = t;
-      if (s.scale) document.documentElement.style.setProperty('--scale', s.scale);
+      r.dataset.theme = t;
+      if (s.font) r.dataset.font = s.font;
+      if (s.scale) r.style.setProperty('--scale', s.scale);
+      if (s.lead) r.style.setProperty('--lead', s.lead);
     } catch (e) {}
   })();
 </script>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/library.css">
+<link rel="stylesheet" href="css/reader.css">
+<link rel="stylesheet" href="css/sheets.css">
+<!-- 書体は後から当てる（電波の弱い車内で、書体待ちのために画面が止まらないように。一度読めば端末に残る） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-shelf" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 5.2l3.8-1 3.2 15.5-3.8 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" transform="translate(-1 0)"/></symbol>
-    <symbol id="i-toc" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-memo" viewBox="0 0 24 24"><path d="M5 3.5h10l4 4V20.5H5z M15 3.5v4h4 M8 11h8M8 14.5h8M8 18h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
-    <symbol id="i-follow" viewBox="0 0 24 24"><path d="M3 12h3l2-5 3 10 3-7 2 4h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-cont" viewBox="0 0 24 24"><path d="M5 5v14l7-7zM13 5v14l7-7z" fill="currentColor"/></symbol>
-    <symbol id="i-aa" viewBox="0 0 24 24"><path d="M3 19l5-13 5 13M4.8 14.5h6.4M15 19l3.5-9 3.5 9M16 16.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9.5 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M10.8 17.6a6.8 6.8 0 1 0 0-13.6 6.8 6.8 0 0 0 0 13.6zM15.8 15.8L20.5 20.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7.5h7M17 7.5h3M4 16.5h3M13 16.5h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="7.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="16.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-toc" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h7M4.5 6h.01M4.5 12h.01M4.5 18h.01" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+    <symbol id="i-memo" viewBox="0 0 24 24"><circle cx="9.5" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 19.5c.4-3.8 2.8-5.7 6-5.7s5.6 1.9 6 5.7M16.5 6.5H21M16.5 10.5H21M18 14.5h3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-follow" viewBox="0 0 24 24"><path d="M4 9.5v5M8 6v12M12 9v6M16 4.5v15M20 9.5v5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+    <symbol id="i-aa" viewBox="0 0 24 24"><path d="M2.8 18.5L8 5.5l5.2 13M4.7 14.2h6.6M14.6 18.5l3.3-8.2 3.3 8.2M15.8 15.9h4.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.6v4.8h3.4L12 18.6V5.4L7.4 9.6H4z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.4 9a4.2 4.2 0 0 1 0 6M18 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6c0 .7.8 1.1 1.4.7l10.2-6.8c.5-.3.5-1.1 0-1.4L9.4 4.5C8.8 4.1 8 4.5 8 5.2z" fill="currentColor"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.4" fill="currentColor"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 6.2v11.6c0 .6-.7.9-1.2.6L9 12.6a.8.8 0 0 1 0-1.2l7.8-5.8c.5-.3 1.2 0 1.2.6z" fill="currentColor"/><path d="M6.5 6v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 6.2v11.6c0 .6.7.9 1.2.6L15 12.6a.8.8 0 0 0 0-1.2L7.2 5.6C6.7 5.3 6 5.6 6 6.2z" fill="currentColor"/><path d="M17.5 6v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><path d="M12 4v13M6.5 12L12 17.5 17.5 12M6 21h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
     <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 5h5v5M10 19H5v-5M19 5l-6 6M5 19l6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4h11v16L12 15.8 6.5 20z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
     <symbol id="i-offline" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.7 4.7L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.5 5.5a1 1 0 0 0-1-1H6.5a2 2 0 0 0-2 2v8a1 1 0 0 0 1 1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-slow" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 13V8.8M12 13l2.8 1.8M9.5 3h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
   </defs>
 </svg>
 
-<!-- ============ 本棚 ============ -->
 <!-- スマホを横にしたとき（iPhone は Web から向きを固定できないので、縦に戻すよう案内） -->
 <div class="rotate-hint" aria-hidden="true">
-  <div><span class="rotate-icon">📱</span><strong>縦向きでお使いください</strong><small>iPhone はコントロールセンターの「画面縦向きのロック」で固定できます</small></div>
+  <div><svg><use href="#i-phone"/></svg><strong>縦向きでお使いください</strong><small>iPhone はコントロールセンターの「画面縦向きのロック」で固定できます</small></div>
 </div>
+
+<!-- ============ 本棚 ============ -->
 <section id="library" class="view" hidden>
-  <header class="lib-head">
-    <img src="assets/icons/icon-192.png" alt="" class="lib-icon" width="56" height="56">
-    <div>
-      <h1>Aozora Reader</h1>
-      <p>青空文庫 × British English</p>
+  <header class="sky">
+    <!-- 車窓の景色。色は theme.css の --sky-* / --hill-* / --train-*（テーマで昼・夕・夜になる） -->
+    <svg class="sky-art" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky-1)"/><stop offset=".86" stop-color="var(--sky-2)"/></linearGradient>
+        <pattern id="archP" width="64" height="110" patternUnits="userSpaceOnUse" patternTransform="translate(0 226)"><path d="M0 0H64V110H55V38a23 23 0 0 0-46 0V110H0z" fill="var(--bridge)"/></pattern>
+        <clipPath id="carC"><rect width="96" height="30" rx="7"/></clipPath>
+        <g id="car">
+          <rect width="96" height="30" rx="7" fill="var(--train)"/>
+          <rect y="21" width="96" height="4" fill="var(--train-line)"/>
+          <path d="M9 7h12v9H9zM26 7h12v9H26zM43 7h12v9H43zM60 7h12v9H60zM77 7h12v9H77z" fill="var(--train-win)"/>
+          <path d="M14 30h14v3.5H14zM68 30h14v3.5H68z" fill="var(--hill-3)"/>
+        </g>
+      </defs>
+      <rect width="1440" height="320" fill="url(#skyG)"/>
+      <g fill="var(--orb)" opacity="var(--star)"><path d="M486 40h2v2h-2zM548 84h2v2h-2zM610 30h2.5v2.5h-2.5zM676 66h2v2h-2zM742 24h2v2h-2zM804 78h2v2h-2zM842 38h2.5v2.5h-2.5zM700 104h2v2h-2zM310 52h2v2h-2zM210 90h2v2h-2zM1080 46h2v2h-2zM1210 82h2.5v2.5h-2.5zM1330 40h2v2h-2zM90 34h2v2h-2z"/></g>
+      <circle cx="898" cy="112" r="25" fill="var(--orb)"/>
+      <g fill="var(--cloud)">
+        <path opacity=".92" d="M520 150a18 18 0 0 1 17-24 27 27 0 0 1 50-9 21 21 0 0 1 35 13 15 15 0 0 1 5 20z"/>
+        <path opacity=".7" d="M786 92a11 11 0 0 1 11-15 17 17 0 0 1 31-5 13 13 0 0 1 21 8 9.5 9.5 0 0 1 3 12z"/>
+        <path opacity=".85" d="M1010 158a18 18 0 0 1 18-24 29 29 0 0 1 53-10 22 22 0 0 1 36 14 16 16 0 0 1 5 20z"/>
+        <path opacity=".8" d="M36 160a18 18 0 0 1 18-24 29 29 0 0 1 53-10 22 22 0 0 1 36 14 16 16 0 0 1 5 20z"/>
+      </g>
+      <path fill="var(--hill-1)" d="M0 214C90 190 150 160 236 178c70 14 120-34 196-22 62 10 96 40 168 26 78-15 112-58 186-40 66 16 92 52 164 40 80-14 118-56 204-34 90 22 150 40 286 18V320H0z"/>
+      <path fill="var(--hill-2)" d="M0 246c120-36 214-28 330-10 126 20 216-26 334-22 128 4 190 34 322 14 146-22 258-20 454 12V320H0z"/>
+      <g class="sky-train"><use href="#car" x="520" y="191"/><use href="#car" x="619" y="191"/><use href="#car" x="718" y="191"/><use href="#car" x="817" y="191"/></g>
+      <rect y="224" width="1440" height="7" fill="var(--bridge)"/>
+      <rect y="226" width="1440" height="94" fill="url(#archP)"/>
+      <path fill="var(--hill-3)" d="M0 286c150-34 280-30 420-8 130 20 250 14 372-6 170-28 390-26 648 14V320H0z"/>
+      <path fill="var(--bg)" d="M0 308c200-14 420-12 720 0s520 8 720-4v18H0z"/>
+    </svg>
+    <div class="sky-bar">
+      <img src="assets/icons/icon-192.png" alt="" width="44" height="44">
+      <h1>Aozora Reader<small>青空文庫 × British English</small></h1>
+      <button type="button" class="icon-btn" data-act="find" aria-label="作品をさがす"><svg><use href="#i-search"/></svg></button>
+      <button type="button" class="icon-btn" data-act="settings" aria-label="設定"><svg><use href="#i-sliders"/></svg></button>
     </div>
-    <button type="button" class="icon-btn" data-act="settings" aria-label="設定"><svg><use href="#i-aa"/></svg></button>
   </header>
-  <div id="resumeCard"></div>
-  <div id="shelves"></div>
-  <p class="lib-foot" id="libFoot"></p>
+
+  <div class="lib-body">
+    <div class="lib-top">
+      <div id="resumeCard"></div>
+      <section id="reading" class="lib-sec" hidden></section>
+    </div>
+    <section id="picks" class="lib-sec" hidden></section>
+    <section id="shelfSec" class="lib-sec">
+      <div class="sec-title"><h2>本棚<small id="shelfTotal"></small></h2><button type="button" class="link-btn" data-act="lucky"><svg><use href="#i-dice"/></svg>おまかせで一冊</button></div>
+      <label class="search"><svg><use href="#i-search"/></svg><input type="search" id="libSearch" placeholder="作品名・作者・訳者でさがす" autocomplete="off" enterkeyhint="search" aria-label="作品をさがす"></label>
+      <div id="libFilters"></div>
+      <div id="shelfTabs" class="shelf-tabs" role="tablist" aria-label="棚"></div>
+      <div id="shelfList"></div>
+    </section>
+    <p class="lib-foot" id="libFoot"></p>
+  </div>
 </section>
 
 <!-- ============ 読書画面 ============ -->
@@ -73,7 +137,7 @@
       <strong id="tbWork"></strong>
       <span id="tbSection"></span>
     </div>
-    <div class="tb-pos" id="tbPos"></div>
+    <button type="button" class="tb-pos" id="tbPos" data-act="jump" aria-label="通し番号。押すと番号で移動"></button>
   </header>
   <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
@@ -81,15 +145,20 @@
 
   <div class="reading-line" id="readingLine" aria-hidden="true"></div>
 
-  <button type="button" class="now-playing" id="nowPlaying" hidden aria-label="再生を止める">
-    <svg><use href="#i-stop"/></svg><span id="nowPlayingText"></span>
-  </button>
+  <!-- 再生中に出る操作（上下のバーを隠しても残る） -->
+  <div class="player" id="player" role="group" aria-label="読み上げの操作" hidden>
+    <button type="button" data-act="play-prev" aria-label="前の文"><svg><use href="#i-prev"/></svg></button>
+    <button type="button" class="pl-main" data-act="play-toggle" aria-label="再生・停止"><svg class="ic-play"><use href="#i-play"/></svg><svg class="ic-stop"><use href="#i-stop"/></svg></button>
+    <button type="button" data-act="play-next" aria-label="次の文"><svg><use href="#i-next"/></svg></button>
+    <button type="button" class="pl-text" data-act="play-rate" aria-label="読む速さを変える"><span id="plRate">0.9</span>×</button>
+    <button type="button" class="pl-text pl-flow" data-act="continuous" aria-pressed="false">連続</button>
+  </div>
 
   <nav class="bottombar" id="bottombar" aria-label="読書メニュー">
     <button type="button" data-act="toc"><svg><use href="#i-toc"/></svg><span>目次</span></button>
     <button type="button" data-act="memo"><svg><use href="#i-memo"/></svg><span>メモ</span></button>
+    <button type="button" class="nav-play" data-act="play" aria-label="ここから続けて読み上げ"><i><svg class="ic-play"><use href="#i-play"/></svg><svg class="ic-stop"><use href="#i-stop"/></svg></i></button>
     <button type="button" data-act="follow" aria-pressed="false"><svg><use href="#i-follow"/></svg><span>追従</span></button>
-    <button type="button" data-act="continuous" aria-pressed="false"><svg><use href="#i-cont"/></svg><span>連続</span></button>
     <button type="button" data-act="settings"><svg><use href="#i-aa"/></svg><span>表示</span></button>
   </nav>
 
@@ -99,13 +168,14 @@
       <button type="button" class="icon-btn" data-act="memo-wide" aria-label="メモを広げる"><svg><use href="#i-expand"/></svg></button>
       <button type="button" class="icon-btn" data-act="memo-close" aria-label="メモを閉じる"><svg><use href="#i-close"/></svg></button>
     </header>
+    <label class="search memo-search" id="memoSearchBox"><svg><use href="#i-search"/></svg><input type="search" id="memoSearch" placeholder="名前・用語" autocomplete="off" enterkeyhint="search" aria-label="メモをさがす"></label>
     <div class="memo-body" id="memoBody"></div>
   </aside>
 </section>
 
-<!-- ============ シート（目次・設定・長押しメニュー） ============ -->
+<!-- ============ シート（作品紹介・目次・設定・長押しメニュー） ============ -->
 <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1" hidden>
   <div class="sheet-grip" id="sheetGrip"><i></i></div>
   <header class="sheet-head"><h2 id="sheetTitle"></h2><button type="button" class="icon-btn" data-act="sheet-close" aria-label="閉じる"><svg><use href="#i-close"/></svg></button></header>
   <div class="sheet-body" id="sheetBody"></div>

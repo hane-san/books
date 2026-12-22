@@ -2,17 +2,18 @@
 import { CONFIG } from './config.js';
 import { store } from './store.js';
 import { speech } from './speech.js';
-import { toast, applyTheme, applyScale, wakeLock, relativeTime } from './ui.js';
+import { toast, applyTheme, applyType, syncThemeColor, wakeLock, relativeTime } from './ui.js';
 import { getWork, catalog } from './data.js';
 import {
   reader, initReader, openWork, showSection, prevSectionId, nextSectionId, applyReaderSettings,
-  togglePlayAt, stopPlayback, playIndex, playableAtOrAfter, savePosition, showBars, toggleBookmark
+  togglePlayAt, togglePlayFromHere, togglePlayCursor, playStep, syncPlayer, stopPlayback, playIndex, playableAtOrAfter, savePosition, showBars, toggleBookmark
 } from './reader.js';
 import { attachGestures } from './gestures.js';
 import { memo, initMemo } from './memo.js';
 import { follow } from './follow.js';
 import { initSheets, openSheet, closeSheet, sheetOpen, openToc, openRowMenu, openSettings, openHelp, setSetting, setApplySettings } from './sheets.js';
-import { renderLibrary } from './library.js';
+import { renderLibrary, initLibrary, library } from './library.js';
+import { openWorkSheet } from './work.js';
 import { registerSW, isWorkSaved, saveWork } from './offline.js';
 import { overlays } from './overlays.js';
 import { platform, applyPlatformAttrs, lockPortrait } from './platform.js';
@@ -26,12 +27,12 @@ lockPortrait();
 // ============================================================
 function applySettings(s, changedKey = null) {
   applyTheme(s.theme);
-  applyScale(s.scale);
+  applyType(s);
+  if (changedKey === 'continuous') reader.flow = !!s.continuous; // 再生中に切り替えたら、その場で効かせる
   applyReaderSettings(s);
   if (!changedKey || changedKey === 'follow') follow.set(s.follow);
   if (!changedKey || changedKey === 'wakeLock') wakeLock.set(s.wakeLock && !$('#reader').hidden);
   $('[data-act="follow"]').setAttribute('aria-pressed', String(!!s.follow));
-  $('[data-act="continuous"]').setAttribute('aria-pressed', String(!!s.continuous));
 }
 setApplySettings(applySettings);
 
@@ -41,11 +42,14 @@ setApplySettings(applySettings);
 function showView(name) {
   $('#library').hidden = name !== 'library';
   $('#reader').hidden = name !== 'reader';
+  syncThemeColor(name === 'reader');
 }
+let libraryY = 0; // 本棚のどこを見ていたか（本から戻ったとき、同じ所に戻す）
 
 async function route() {
   const m = location.hash.match(/^#\/read\/([a-z0-9-]+)(?:\/(\d{3}))?(?:\/(\d+))?/);
   if (m && getWork(m[1])) {
+    if (!$('#library').hidden) libraryY = scrollY;
     showView('reader');
     document.title = `${getWork(m[1]).title} — ${CONFIG.appName}`;
     const target = m[2] ? { s: m[2], i: Number(m[3] || 0), f: 0 } : null;
@@ -67,8 +71,8 @@ async function route() {
     wakeLock.set(false);
     showView('library');
     document.title = CONFIG.appName;
-    scrollTo(0, 0);
     await renderLibrary();
+    scrollTo(0, libraryY);
   }
 }
 
@@ -81,7 +85,7 @@ async function autoSaveOffline(work) {
 
 // メモ・シートの分の履歴を戻し終えてから本棚へ（でないと「戻る」で読書画面に引き戻される）
 const goLibrary = async () => { await overlays.closeAll(); location.hash = '#/'; };
-const goRead = (id) => { location.hash = `#/read/${id}`; };
+const goRead = async (id, from) => { await overlays.closeAll(); const to = `#/read/${id}${from ? `/${from}` : ''}`; if (location.hash === to) route(); else location.hash = to; };
 
 // ============================================================
 // ボタン
@@ -95,30 +99,56 @@ function toggleSetting(key, labelOn, labelOff) {
 
 document.addEventListener('click', async (e) => {
   const open = e.target.closest('[data-open]');
-  if (open) { goRead(open.dataset.open); return; }
+  if (open) { goRead(open.dataset.open, open.dataset.from); return; }
+  const work = e.target.closest('[data-work]');
+  if (work) { openWorkSheet(work.dataset.work); return; }
   const btn = e.target.closest('[data-act]');
   if (!btn) return;
   switch (btn.dataset.act) {
     case 'library': goLibrary(); break;
     case 'toc': openToc(); break;
+    case 'jump': openToc('toc', { jump: true }); break;
     case 'memo': memo.toggle(); break;
     case 'memo-close': memo.close(); break;
     case 'memo-wide': memo.toggleWide(); break;
-    case 'follow': toggleSetting('follow', '追従 ON：スクロールして止めた位置（▶）を読み上げ', '追従 OFF'); break;
-    case 'continuous': toggleSetting('continuous', '連続再生 ON：文をタップするとそこから続けて読みます', '連続再生 OFF'); break;
+    case 'follow': toggleSetting('follow', '追従オン：スクロールして止めた所を読み上げます', '追従オフ'); break;
+    case 'play': speech.unlock(); togglePlayFromHere(); break;
+    case 'play-toggle': speech.unlock(); togglePlayCursor(); break;
+    case 'play-prev': speech.unlock(); playStep(-1); break;
+    case 'play-next': speech.unlock(); playStep(1); break;
+    case 'play-rate': cycleRate(); break;
+    case 'continuous': toggleFlow(); break;
+    case 'find': library.find(); break;
+    case 'lucky': openWorkSheet(library.luckyId()); break;
+    case 'clear-filter': library.clearFilter(); break;
+    case 'retry': reader.retry?.(); break;
     case 'settings': openSettings(); break;
     case 'sheet-close': closeSheet(); break;
     case 'prev-section': { const p = prevSectionId(); if (p) { await showSection(p, { edge: 'last' }); savePosition(); } break; }
     case 'next-section': { const n = nextSectionId(); if (n) { await showSection(n, { i: 0 }); savePosition(); } break; }
   }
 });
-$('#nowPlaying').addEventListener('click', () => stopPlayback());
+
+// 再生の操作：速さを順に変える（鳴っていれば、その文を新しい速さで読み直す）
+function cycleRate() {
+  const list = CONFIG.speech.rates;
+  const at = list.findIndex(r => Math.abs(r - reader.settings.rate) < 0.01);
+  setSetting('rate', list[(at + 1) % list.length]);
+  if (reader.playingIdx >= 0) { speech.unlock(); playIndex(reader.playingIdx); }
+}
+// 「連続」：鳴っている間はいまの再生に、止まっている間は次のタップに効く
+function toggleFlow() {
+  const on = !(reader.playingIdx >= 0 ? reader.flow : reader.settings.continuous);
+  setSetting('continuous', on);
+  syncPlayer();
+  toast(on ? '読み終えたら、次の文へ続けます' : 'この文だけ読みます');
+}
 
 // ============================================================
 // 本文の指操作（タップ再生・長押しメニュー・横フリックでメモ）
 // ============================================================
 attachGestures($('#reader'), {
-  isIgnored: (t) => !!t.closest('.topbar, .bottombar, .now-playing, .sec-nav, .memo-head, button.icon-btn'),
+  isIgnored: (t) => !!t.closest('.topbar, .bottombar, .player, .sec-nav, .sec-prev, .the-end, .memo-head, .memo-search, button.icon-btn'),
   lastScrollAt: () => reader.lastScrollAt,
   longPressEnabled: () => !store.settings().selectable,
   onTap(row) {
@@ -146,7 +176,7 @@ let toldFallback = false, toldError = false;
 speech.onChange((ev) => {
   if (ev.type === 'error' && !toldError) {
     toldError = true;
-    toast('読み上げできませんでした。端末にイギリス英語の声が入っているか、設定（Aa）の「声」をご確認ください', { action: '設定', onAction: () => openSettings(), ms: 6000 });
+    toast('読み上げできませんでした。端末にイギリス英語の声が入っているか、設定の「読み上げ」をご確認ください', { action: '設定', onAction: () => openSettings(), ms: 6000 });
     return;
   }
   if (ev.type !== 'fallback' || toldFallback) return;
@@ -173,7 +203,8 @@ document.addEventListener('keydown', (e) => {
     case 'ArrowRight': memo.close(); break;
     case 't': openToc(); break;
     case 'f': toggleSetting('follow', '追従 ON', '追従 OFF'); break;
-    case 'c': toggleSetting('continuous', '連続再生 ON', '連続再生 OFF'); break;
+    case 'c': toggleFlow(); break;
+    case '/': e.preventDefault(); openToc('find'); break;
     case 'b': if (here() >= 0) toggleBookmark(here()); break;
     case 'n': $('[data-act="next-section"]')?.click(); break;
     case 'p': $('[data-act="prev-section"]')?.click(); break;
@@ -181,12 +212,7 @@ document.addEventListener('keydown', (e) => {
     case '?': openHelp(); break;
   }
 });
-function stepPlay(dir) {
-  const items = reader.sec?.items || [];
-  let j = (reader.playingIdx >= 0 ? reader.playingIdx : reader.anchor.idx) + dir;
-  while (items[j]?.heading) j += dir;
-  if (items[j]) { speech.unlock(); playIndex(j, { scroll: true }); }
-}
+function stepPlay(dir) { speech.unlock(); playStep(dir); }
 
 // ============================================================
 // 起動
@@ -199,6 +225,7 @@ async function boot() {
   initReader();
   initMemo();
   initSheets();
+  initLibrary();
   applySettings(store.settings());
   registerSW(() => toast('新しい版を取り込みました', { action: '再読み込み', onAction: () => location.reload() }));
   addEventListener('hashchange', route);

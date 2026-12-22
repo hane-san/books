@@ -10,13 +10,14 @@ export const CONFIG = {
 
   speech: {
     lang: 'en-GB',                      // 常にイギリス英語
-    rates: [0.8, 0.9, 1, 1.1],          // 設定画面に出す再生速度
+    rates: [0.7, 0.8, 0.9, 1, 1.1, 1.2], // 再生速度の選択肢（設定画面・再生の操作の「×」）
     defaultRate: 0.9,
     gapMs: 260,                         // 連続再生で次の文に移るまでの間
+    playerLingerMs: 5000,               // 読み終わったあと、再生の操作（前の文・次の文）を残しておく時間
     maxChunk: 220,                      // これより長い文は文単位に分けて読む（Chrome の途中停止対策）
     maxChunkNetwork: 160,               // ネット経由の声は約15秒で止まることがあるので、さらに短く
-    networkStartMs: 3500,
-    endGraceMs: 3000,                   // 読み終わりの知らせが来ない端末向け：想定の長さ＋この時間で次の文へ               // ネットの声がこの時間内に鳴り始めなければ端末の声に切り替える
+    networkStartMs: 3500,               // ネットの声がこの時間内に鳴り始めなければ端末の声に切り替える
+    endGraceMs: 3000,                   // 読み終わりの知らせが来ない端末向け：想定の長さ＋この時間で次の文へ
     // 声のおすすめ順（前ほど優先。実際は「en-GB か・自然さ・圏外で鳴るか」と合わせて点数で選ぶ。設定画面で手動選択も可）
     //   iPhone・Mac：Daniel / Serena / Kate（Enhanced・Premium は設定 → アクセシビリティ → 読み上げコンテンツ → 声 で追加）
     //   Edge：Microsoft ◯◯ Online (Natural)（ネット経由・とても自然）
@@ -56,8 +57,8 @@ export const CONFIG = {
   },
 
   memo: {
-    sideMinMargin: 300,   // 本文の左の余白がこれ以上（PC の広い画面）なら、メモは本文に重ねず余白に出す
-    sideMaxWidth: 420
+    dockMinWidth: 1100,   // 画面の幅がこれ以上（PC）なら、メモは本文に重ねず右側に並べる（余白が足りなければ本文を左へ寄せる）
+    sideWidth: 360
   },
 
   bars: {

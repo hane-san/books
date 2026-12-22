@@ -156,7 +156,7 @@ for (const work of catalog) {
 // ---- 版数（全ファイルのハッシュ） ---------------------------------------
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
-  'css/theme.css', 'css/app.css',
+  ...fs.readdirSync(path.join(ROOT, 'css')).filter(f => f.endsWith('.css')).sort().map(f => `css/${f}`),
   ...fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js')).sort().map(f => `js/${f}`),
   'data/catalog.js', 'data/index.generated.js',
   'assets/icons/icon-192.png', 'assets/icons/icon-maskable-192.png', 'assets/icons/apple-touch-icon.png', 'assets/icons/favicon-64.png'

@@ -30,5 +30,7 @@
 ## 主なファイル
 
 - `js/reader.js` 読書画面（位置・再生・ページ移動）／`js/data.js` 読み込みと通し番号／`js/memo.js` 右から出るメモ／`js/sheets.js` 目次・設定・ヘルプ／`js/speech.js` 英国英語の音声
-- `css/theme.css` 見た目の変数（列の比率など）／`css/app.css`
+- `js/library.js` 本棚／`js/work.js` 作品紹介／`js/covers.js` 文庫本の表紙。新しい作者を足したら `AUTHOR_COLOURS` に色を足す（白い字が 4.5:1 で読める濃さ。なければ自動で選ばれる）
+- `css/theme.css` 見た目の変数（テーマ別の色・列の比率・行送り）／`css/base.css` 共通部品／`css/library.css`／`css/reader.css`／`css/sheets.css`
+- 日本語と英語は同じ行送り（`--lh`）で、1行目の高さをそろえている。文字色はどのテーマでも地に対して 4.5:1 以上に保つ
 - `tools/` build・aozora-split・fill-en・paras・rechunk・lib/works.mjs

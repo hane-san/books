@@ -25,6 +25,17 @@ export async function isWorkSaved(work) {
   } catch (_) { return false; }
 }
 
+// 全作品ぶんをまとめて調べる（作品ごとに1ファイルずつ問い合わせると、本棚を開くたびに数百回になるため）
+export async function savedWorkIds(works) {
+  if (!hasCache) return new Set();
+  try {
+    const cache = await caches.open(DATA_CACHE);
+    const have = new Set((await cache.keys()).map(r => new URL(r.url).pathname));
+    const path = (u) => new URL(u, location.href).pathname;
+    return new Set(works.filter(w => workUrls(w).every(u => have.has(path(u)))).map(w => w.id));
+  } catch (_) { return new Set(); }
+}
+
 export async function saveWork(work, onProgress) {
   if (!hasCache) return { ok: false, reason: 'このブラウザは端末保存に対応していません' };
   try { await navigator.storage?.persist?.(); } catch (_) {}

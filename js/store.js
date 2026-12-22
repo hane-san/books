@@ -16,10 +16,13 @@ function write(key, value) {
 const DEFAULT_SETTINGS = {
   theme: 'auto',          // auto / paper / daylight / night / sage / indigo
   scale: 1,               // 文字サイズ倍率
+  lead: 1,                // 行間
+  font: '',               // 書体（空＝明朝 / sans＝ゴシック）
   rate: CONFIG.speech.defaultRate,
   voice: '',              // voiceURI。空なら自動
   follow: false,          // スクロール追従再生
-  continuous: false,      // 連続再生
+  continuous: false,      // 文をタップしたときも、読み終えたら次の文へ続ける
+  wordMark: true,         // 読み上げている単語に下線
   wakeLock: false,        // 画面を消さない
   spoilerGuard: true,     // メモのネタバレ防止
   showSerial: true,       // 通し番号

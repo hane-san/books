@@ -1,0 +1,121 @@
+/* ============================================================
+   共通の土台と小さな部品（ボタン・札・表紙・通知）
+   色・書体・サイズは theme.css の変数を使う
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); overscroll-behavior: none; overflow-anchor: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh; color: var(--ink); background: var(--bg);
+  overscroll-behavior: none; /* 引っぱって更新・Mac の二本指で「戻る」を止める */
+  font-family: var(--font-mincho); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+svg { width: 24px; height: 24px; flex: none; }
+.view { animation: view-in .22s ease both; }
+@keyframes view-in { from { opacity: 0; } } /* transform は使わない（中の fixed のバーがずれるため） */
+
+.icon-btn {
+  width: 44px; height: 44px; display: inline-grid; place-items: center; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: inherit;
+}
+.icon-btn svg { width: 22px; height: 22px; }
+.icon-btn:active { background: var(--tint); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--line-strong); border-radius: 999px; background: var(--card); color: var(--accent);
+  font: 700 14px/1 var(--font-ui); white-space: nowrap;
+}
+.btn svg { width: 18px; height: 18px; }
+.btn:active { background: var(--tint); }
+.btn:disabled { opacity: .55; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:active { opacity: .86; }
+.btn.wide { width: 100%; min-height: 50px; font-size: 16px; }
+.link-btn { border: 0; background: transparent; padding: 10px 4px; color: var(--accent); font: 700 13px/1 var(--font-ui); }
+
+.nowrap { white-space: nowrap; }
+
+/* 横に流れる札の列（画面の端まで流す） */
+.chips { display: flex; gap: 8px; margin: 0 calc(var(--gutter) * -1); padding: 2px var(--gutter); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--line-strong); border-radius: 999px; background: var(--card); color: var(--ink);
+  font: 600 13px/1 var(--font-ui); white-space: nowrap;
+}
+.chip svg { width: 16px; height: 16px; }
+.chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* 進み具合の棒 */
+.bar { display: block; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+
+/* ---- 表紙（文庫本）：地の色は作家ごと（js/covers.js）。大きさは --cw だけで決まる ---- */
+.cover {
+  --cw: 76px; position: relative; display: block; flex: none; width: var(--cw); aspect-ratio: 105 / 148; font-size: calc(var(--cw) / 10);
+  border-radius: .35em .2em .2em .35em; overflow: hidden; background-color: var(--c, #23396a); color: #fffaf0;
+  box-shadow: 0 .15em .4em rgba(0,0,0,.18), 0 .6em 1.4em -.4em rgba(0,0,0,.34);
+}
+/* 右綴じなので、背は右側 */
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(0,0,0,.24) 0, rgba(255,255,255,.16) .32em, rgba(0,0,0,.10) .62em, transparent 1.1em); pointer-events: none; }
+.cover::before { content: ""; position: absolute; inset: 0; opacity: .17; background-size: 2.6em 2.6em; }
+.cover[data-pat="snow"]::before { background-image: radial-gradient(circle at 25% 25%, #fff 0 .22em, transparent .25em), radial-gradient(circle at 75% 75%, #fff 0 .15em, transparent .18em); }
+.cover[data-pat="stripe"]::before { background-image: linear-gradient(90deg, #fff 0 .14em, transparent .14em); background-size: 1.3em 100%; }
+.cover[data-pat="wave"]::before { background-image: radial-gradient(circle at 50% 100%, transparent .5em, #fff .52em .62em, transparent .64em .9em, #fff .92em 1.02em, transparent 1.04em); background-size: 2.1em 1.05em; }
+.cover[data-pat="check"]::before { background-image: conic-gradient(#fff 25%, transparent 0 50%, #fff 0 75%, transparent 0); opacity: .08; background-size: 3em 3em; }
+.cover[data-pat="band"]::before { background-image: linear-gradient(180deg, transparent 0 74%, #fff 74% 75.4%, transparent 75.4% 77%, #fff 77% 77.6%, transparent 77.6%); background-size: 100% 100%; opacity: .5; }
+.cv-title {
+  position: absolute; z-index: 1; top: .95em; right: 1.45em; white-space: nowrap; writing-mode: vertical-rl; text-orientation: mixed;
+  font: 700 var(--ts, 1.7em)/1.18 var(--font-mincho); letter-spacing: .06em; text-shadow: 0 .04em .12em rgba(0,0,0,.28);
+}
+.cv-mark { position: absolute; z-index: 1; left: .26em; bottom: .24em; font-size: 2.5em; line-height: 1;
+  filter: drop-shadow(0 0 .03em rgba(255,250,240,.95)) drop-shadow(0 0 .1em rgba(255,250,240,.6)); } /* 地と同じ色の絵でも形が見えるよう、白く縁取る */
+/* 小さい表紙：題名はすぐ横に出るので、絵だけ */
+.cover.s { --cw: 46px; }
+.cover.s .cv-title { display: none; }
+.cover.s .cv-mark { left: 0; right: .12em; bottom: auto; top: 50%; transform: translateY(-50%); text-align: center; font-size: 4.9em; }
+.cover.l { --cw: 112px; }
+
+/* キーボード操作の現在地（マウス・タッチでは出さない） */
+:focus { outline: none; }
+:focus-visible { outline: 2.5px solid var(--playing-ring); outline-offset: 2px; }
+
+.kbd { display: inline-block; min-width: 1.7em; padding: 1px 5px; margin: 0 2px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 5px; font: 600 11.5px/1.4 var(--font-ui); text-align: center; color: var(--ink); background: var(--card); }
+
+.loading, .error { margin: 24px var(--gutter); padding: 36px 18px; text-align: center; border-radius: var(--radius); background: var(--card); color: var(--muted); font: 600 14px/1.7 var(--font-ui); }
+.error .btn { margin-top: 14px; }
+
+/* ---------------- 通知 ---------------- */
+.toast {
+  position: fixed; z-index: 70; left: 50%; bottom: calc(var(--nav-h) + var(--safe-b) + 72px);
+  width: max-content; max-width: calc(100vw - 32px); transform: translate(-50%, 10px); opacity: 0; pointer-events: none;
+  display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-radius: 16px;
+  background: #1c2233; color: #f6f3ea; box-shadow: 0 8px 28px rgba(0,0,0,.3);
+  font: 600 13px/1.45 var(--font-ui); transition: opacity .18s ease, transform .18s ease;
+}
+[data-theme="night"] .toast, [data-theme="indigo"] .toast { background: #efe7da; color: #1d1a16; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast > span { flex: 1 1 auto; min-width: 0; }
+.toast button { flex: none; pointer-events: auto; /* 通知本体は指の操作を邪魔せず、ボタンだけ押せる */ border: 0; background: transparent; color: inherit; font: 700 13px/1 var(--font-ui); text-decoration: underline; text-underline-offset: 3px; padding: 10px 2px; margin: -8px 0; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---- スマホは縦向き専用（タブレット・PC は横でも使える） ---- */
+.rotate-hint { display: none; }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .rotate-hint {
+    display: grid; place-items: center; position: fixed; inset: 0; z-index: 1000;
+    background: var(--bg); color: var(--ink); text-align: center; padding: 24px;
+  }
+  .rotate-hint div { display: grid; gap: 10px; justify-items: center; }
+  .rotate-hint svg { width: 44px; height: 44px; color: var(--accent); }
+  .rotate-hint strong { font: 700 18px/1.4 var(--font-mincho); }
+  .rotate-hint small { font: 500 13px/1.6 var(--font-ui); color: var(--muted); max-width: 30em; }
+}

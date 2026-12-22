@@ -2,200 +2,239 @@
    デザイン・トークン（見た目の調整はまずこのファイルで）
    ------------------------------------------------------------
    ・色、書体、文字サイズ、列の比率、余白はすべてここの変数。
-   ・app.css はこの変数だけを参照するので、ここを書き換えれば全体が変わる。
-   ・テーマは data-theme 属性で切替: paper（既定）/ daylight（屋外向け高コントラスト）/ night（夜行バス・機内）
-     / sage（若草：薄い緑の紙）/ indigo（藍：紺の夜）。設定画面の見本の色は app.css の .theme-pick
+   ・base / library / reader / sheets の各 CSS はこの変数だけを参照するので、ここを書き換えれば全体が変わる。
+   ・テーマは data-theme 属性で切替: paper（紙・既定）/ daylight（昼：屋外向け高コントラスト）/ night（夜：夜行バス・機内）
+     / sage（若草：薄い緑の紙）/ indigo（藍：紺の夜）。
+     設定画面の見本の色は css/sheets.css の .theme-pick、本棚の上の空の色は --sky-*
+   ・文字色（--ink / --muted / --faint）は、どのテーマでも地の色に対して 4.5:1 以上を保つ。
+   ・Web フォントは index.html で読み込む（読み込み待ちで画面が止まらないよう、後から当てる）。
    ============================================================ */
-@import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap");
-
 :root {
   /* ---- 書体 ---- */
   /* iPhone・Mac：ヒラギノ／Windows：游明朝／Android：Noto Serif CJK（Webフォントが読めない圏外でも端末の明朝で） */
-  --font-ja: "Shippori Mincho", "Hiragino Mincho ProN", "YuMincho", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", "Source Han Serif JP", serif;
-  --font-en: "Source Serif 4", "Iowan Old Style", "Palatino", Georgia, serif;
+  --font-mincho: "Shippori Mincho", "Hiragino Mincho ProN", "YuMincho", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", "Source Han Serif JP", serif;
+  --font-serif: "Source Serif 4", "Iowan Old Style", "Palatino", Georgia, serif;
   --font-ui: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", "Yu Gothic UI", "Meiryo", Roboto, "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
+  --font-ja: var(--font-mincho);   /* 本文の日本語（設定「書体」で切替） */
+  --font-en: var(--font-serif);    /* 本文の英語 */
 
-  /* ---- 本文サイズ（--scale は設定画面の A−/A+ で JS が変える） ---- */
+  /* ---- 本文サイズ（--scale＝文字サイズ、--lead＝行間。設定画面から JS が変える） ---- */
   --scale: 1;
-  --fs-ja: calc(15.5px * var(--scale));
-  --fs-en: calc(16.5px * var(--scale));
-  --lh-ja: 1.74;
-  --lh-en: 1.58;
-  --fs-no: 9px;           /* 番号ラベル */
+  --lead: 1;
+  --fs-ja-base: 15.5px;
+  --fs-en-base: 16.5px;
+  --lh-base: 26.5px;
+  --fs-ja: calc(var(--fs-ja-base) * var(--scale));
+  --fs-en: calc(var(--fs-en-base) * var(--scale));
+  --lh: calc(var(--lh-base) * var(--scale) * var(--lead)); /* 日英共通の行送り：左右の行がぴったり並ぶ */
+  --fs-no: 10.5px;        /* 番号ラベル */
 
   /* ---- レイアウト ---- */
   --col-ja: 50%;          /* 左（日本語）列の幅。右は残り（日英を半々に） */
   --content-max: 980px;   /* 横向き・タブレットでの最大幅 */
-  --cell-pad-y: 15px;
-  --cell-pad-x: 11px;
-  --row-min: 72px;
-  --radius: 16px;
+  --cell-pad-y: 10px;
+  --cell-pad-out: 14px;   /* 画面の端側の余白 */
+  --cell-pad-in: 11px;    /* 中央の線側の余白 */
+  --no-h: 17px;           /* 番号ラベルの分の高さ */
+  --radius: 18px;
+  --radius-s: 12px;
+  --gutter: 16px;
   --bar-h: 50px;          /* 上バーの高さ（safe-area 除く） */
-  --nav-h: 58px;          /* 下バーの高さ（safe-area 除く） */
+  --nav-h: 62px;          /* 下バーの高さ（safe-area 除く） */
   --memo-min: 150px;      /* メモ欄の最小幅（通常は英語列の手前まで） */
   --memo-wide: 88vw;      /* メモ欄を広げたときの幅 */
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
 
-  /* ---- 色（paper：参考アプリの紙色ベース） ---- */
-  --bg: #f3eadf;
-  --bg-grad: linear-gradient(180deg, #eadbcb 0, #f6efe6 16rem, #f3eadf 100%);
-  --card: #fffaf3;
-  --cell-ja: #f8efe3;
-  --cell-en: #fffaf4;
-  --ink: #45342b;
-  --ink-en: #3f3029;
-  --muted: #8a7466;
-  --faint: #b3a194;
-  --line: #dcc8b6;
-  --line-strong: #cbb19c;
-  --accent: #5a4034;      /* バー・主要ボタン */
-  --accent-ink: #fff8ef;
-  --chunk: #7b4e35;       /* 英語の太字チャンク */
-  --chunk-mark: rgba(160, 111, 81, .16);
-  --heading-bg: #ecdfd2;
-  --heading-ink: #6b4f40;
-  --playing-bg: #eef3f1;
-  --playing-ring: #78929e; /* 再生中の縁取り（UKブルーグレー） */
-  --anchor-mark: #a06f51;  /* 追従モードの「読んでいる行」マーカー */
-  --bar-bg: rgba(250, 244, 236, .94);
-  --bar-ink: #5a4034;
-  --sheet-bg: #fffaf4;
-  --memo-bg: #fbf5ec;
-  --shadow: 0 14px 40px rgba(81, 55, 42, .10);
-  --on-chip: #7c948a;
+  /* ---- 色（paper：紙。アイコンの紺の傘・金の紋章から） ---- */
+  --bg: #f7f3ea;
+  --card: #fffdf8;
+  --cell-ja: #f4eee1;
+  --cell-en: #fcfaf4;
+  --ink: #26262b;
+  --ink-en: #26262b;
+  --muted: #625c53;
+  --faint: #6c655a;
+  --line: #e5dccb;
+  --line-strong: #cbbfa9;
+  --accent: #23396a;       /* 主要ボタン・題名（紺） */
+  --accent-ink: #ffffff;
+  --tint: rgba(168, 126, 44, .15); /* 押したとき・選択中の淡い地 */
+  --gold: #8f6413;         /* しおり・読んでいる行の印（金） */
+  --playing-bg: #e4ecf6;
+  --playing-ring: #3a64a8;
+  --heading-bg: #ebe3d3;
+  --heading-ink: #23396a;
+  --bar-bg: rgba(252, 249, 242, .93);
+  --bar-solid: #fcf9f2;
+  --bar-ink: #23396a;
+  --sheet-bg: #fcf9f2;
+  --memo-bg: #fbf7ee;
+  --shadow: 0 10px 30px rgba(38, 48, 78, .13);
+  --shadow-s: 0 2px 8px rgba(38, 48, 78, .10);
+  --ok: #2f6b46;
+  --scrim: rgba(20, 24, 38, .42);
+  /* 本棚の上の空 */
+  --sky-1: #2470b0; --sky-2: #cfe7f0; --cloud: #ffffff; --orb: #fff2bf;
+  --hill-1: #a5cdd6; --hill-2: #74ab93; --hill-3: #477f5f;
+  --bridge: #d9c7a6; --train: #fbf4e2; --train-line: #23396a; --train-win: #35527f;
+  --star: 0;
   color-scheme: light;
 }
 
-/* 屋外の直射日光でも読めるよう、白地・高コントラスト */
+/* 昼：屋外の直射日光でも読めるよう、白地・高コントラスト */
 :root[data-theme="daylight"] {
   --bg: #ffffff;
-  --bg-grad: none;
   --card: #ffffff;
-  --cell-ja: #f6f6f4;
+  --cell-ja: #f4f5f7;
   --cell-en: #ffffff;
-  --ink: #111111;
-  --ink-en: #0d0d0d;
-  --muted: #555555;
-  --faint: #8a8a8a;
-  --line: #d4d4d4;
-  --line-strong: #b5b5b5;
-  --accent: #1d2a44;
-  --accent-ink: #ffffff;
-  --chunk: #8a3a12;
-  --chunk-mark: rgba(160, 80, 30, .14);
-  --heading-bg: #eceef2;
-  --heading-ink: #1d2a44;
-  --playing-bg: #e8f0f7;
-  --playing-ring: #2f5d8a;
-  --anchor-mark: #2f5d8a;
+  --ink: #0b0b0d;
+  --ink-en: #0b0b0d;
+  --muted: #44474e;
+  --faint: #585c65;
+  --line: #d3d7de;
+  --line-strong: #a5acb8;
+  --accent: #0a3a8c;
+  --tint: rgba(10, 80, 200, .09);
+  --gold: #7d4f00;
+  --playing-bg: #dfeafb;
+  --playing-ring: #0a56c8;
+  --heading-bg: #e8ecf3;
+  --heading-ink: #0a3a8c;
   --bar-bg: rgba(255, 255, 255, .96);
-  --bar-ink: #1d2a44;
+  --bar-solid: #ffffff;
+  --bar-ink: #0a2b66;
   --sheet-bg: #ffffff;
-  --memo-bg: #f7f7f5;
-  --shadow: 0 10px 30px rgba(0, 0, 0, .10);
-  --on-chip: #2f5d8a;
+  --memo-bg: #f8f9fb;
+  --shadow: 0 10px 28px rgba(10, 24, 60, .14);
+  --shadow-s: 0 2px 8px rgba(10, 24, 60, .12);
+  --ok: #14603a;
+  --sky-1: #0f5fae; --sky-2: #d8eefb; --hill-1: #9accdf; --hill-2: #4fa183; --hill-3: #23704d;
+  --bridge: #e2d2b2; --train: #ffffff; --train-line: #c2321f; --train-win: #1d3d73;
 }
 
-/* 夜行バス・機内：暗い暖色、まぶしくない文字色 */
+/* 夜：夜行バス・機内。暗い暖色、まぶしくない文字色 */
 :root[data-theme="night"] {
-  --bg: #17130f;
-  --bg-grad: none;
-  --card: #1e1914;
-  --cell-ja: #1f1a15;
-  --cell-en: #231d17;
-  --ink: #d9cbbb;
-  --ink-en: #e1d4c4;
-  --muted: #9a8a7a;
-  --faint: #6f6255;
-  --line: #3a3027;
-  --line-strong: #4a3d31;
-  --accent: #c9a27f;
-  --accent-ink: #1a140f;
-  --chunk: #e2b58b;
-  --chunk-mark: rgba(226, 181, 139, .14);
-  --heading-bg: #2a221b;
-  --heading-ink: #d4b598;
-  --playing-bg: #1f2a2c;
-  --playing-ring: #6f97a6;
-  --anchor-mark: #c9a27f;
-  --bar-bg: rgba(25, 20, 16, .94);
-  --bar-ink: #e2cdb5;
-  --sheet-bg: #211b16;
-  --memo-bg: #1c1713;
-  --shadow: 0 14px 40px rgba(0, 0, 0, .45);
-  --on-chip: #6f97a6;
+  --bg: #15120f;
+  --card: #211c18;
+  --cell-ja: #1b1713;
+  --cell-en: #15120f;
+  --ink: #ded1c1;
+  --ink-en: #ded1c1;
+  --muted: #a89a8a;
+  --faint: #a09383;
+  --line: #312a23;
+  --line-strong: #4c4137;
+  --accent: #e3b985;
+  --accent-ink: #1c140c;
+  --tint: rgba(227, 185, 133, .13);
+  --gold: #e0aa5c;
+  --playing-bg: #2b2a30;
+  --playing-ring: #9fb4d8;
+  --heading-bg: #28211b;
+  --heading-ink: #e3c39e;
+  --bar-bg: rgba(27, 23, 19, .94);
+  --bar-solid: #1b1713;
+  --bar-ink: #ead7bf;
+  --sheet-bg: #1e1915;
+  --memo-bg: #1c1814;
+  --shadow: 0 12px 34px rgba(0, 0, 0, .5);
+  --shadow-s: 0 2px 8px rgba(0, 0, 0, .4);
+  --ok: #8fc3a0;
+  --scrim: rgba(0, 0, 0, .58);
+  --sky-1: #1d1a34; --sky-2: #a8644f; --cloud: #7b4c56; --orb: #ffe0a3;
+  --hill-1: #59394a; --hill-2: #3a2937; --hill-3: #241b21;
+  --bridge: #4a3530; --train: #7d3b32; --train-line: #e0aa5c; --train-win: #ffd587;
+  --star: .9;
   color-scheme: dark;
 }
 
 /* 若草：薄い緑の紙。白より柔らかく、紙色より涼しい。長く読む日に */
 :root[data-theme="sage"] {
-  --bg: #e8eee3;
-  --bg-grad: linear-gradient(180deg, #dbe5d3 0, #eef3ea 16rem, #e8eee3 100%);
-  --card: #f6f9f2;
-  --cell-ja: #ecf2e6;
-  --cell-en: #f7faf4;
-  --ink: #2e3a2d;
-  --ink-en: #283327;
-  --muted: #687865;
-  --faint: #9fab9a;
-  --line: #cdd8c6;
-  --line-strong: #b3c2aa;
-  --accent: #3d5840;
-  --accent-ink: #f3f8ef;
-  --chunk: #56702f;
-  --chunk-mark: rgba(104, 138, 66, .16);
-  --heading-bg: #dde7d5;
-  --heading-ink: #3d5840;
-  --playing-bg: #e3edee;
-  --playing-ring: #5f8a94;
-  --anchor-mark: #6a8c4a;
-  --bar-bg: rgba(239, 244, 235, .94);
-  --bar-ink: #3d5840;
+  --bg: #eef3e9;
+  --card: #fafcf7;
+  --cell-ja: #e8efe1;
+  --cell-en: #f6f9f2;
+  --ink: #232e24;
+  --ink-en: #232e24;
+  --muted: #526050;
+  --faint: #596756;
+  --line: #d3decb;
+  --line-strong: #adbfa3;
+  --accent: #2c5a3c;
+  --tint: rgba(44, 90, 60, .10);
+  --gold: #7a6010;
+  --playing-bg: #dcebe6;
+  --playing-ring: #2f7a78;
+  --heading-bg: #dce7d3;
+  --heading-ink: #2c5a3c;
+  --bar-bg: rgba(246, 249, 242, .94);
+  --bar-solid: #f6f9f2;
+  --bar-ink: #2c5a3c;
   --sheet-bg: #f6f9f2;
-  --memo-bg: #eef3e9;
-  --shadow: 0 14px 40px rgba(38, 58, 38, .10);
-  --on-chip: #6a8c4a;
+  --memo-bg: #f2f6ed;
+  --shadow: 0 10px 30px rgba(38, 66, 44, .13);
+  --shadow-s: 0 2px 8px rgba(38, 66, 44, .10);
+  --sky-1: #34786f; --sky-2: #f3edcf; --cloud: #fbfaf0; --orb: #fff6d2;
+  --hill-1: #b2d0ae; --hill-2: #7dad7c; --hill-3: #4a7f54;
+  --bridge: #d8cfae; --train: #f6f3de; --train-line: #2c5a3c; --train-win: #3c6b5c;
 }
 
 /* 藍：深い紺の夜。「夜」より青く引き締まった暗さ（有機 EL の画面にも） */
 :root[data-theme="indigo"] {
-  --bg: #0e1420;
-  --bg-grad: none;
-  --card: #141b29;
-  --cell-ja: #151d2c;
-  --cell-en: #192233;
-  --ink: #ccd5e3;
-  --ink-en: #d6deeb;
-  --muted: #8591a6;
-  --faint: #5a657a;
-  --line: #263046;
-  --line-strong: #323e58;
-  --accent: #9fb6da;
-  --accent-ink: #0e1420;
-  --chunk: #bccff0;
-  --chunk-mark: rgba(159, 182, 218, .14);
-  --heading-bg: #1b2436;
-  --heading-ink: #aabfe2;
-  --playing-bg: #172739;
-  --playing-ring: #6c9dc0;
-  --anchor-mark: #9fb6da;
-  --bar-bg: rgba(15, 21, 33, .94);
-  --bar-ink: #c4d1ea;
-  --sheet-bg: #161e2e;
-  --memo-bg: #121927;
-  --shadow: 0 14px 40px rgba(0, 0, 0, .5);
-  --on-chip: #6c9dc0;
+  --bg: #0d1320;
+  --card: #192235;
+  --cell-ja: #131b2b;
+  --cell-en: #0d1320;
+  --ink: #d3dcea;
+  --ink-en: #d3dcea;
+  --muted: #98a5bb;
+  --faint: #8895ac;
+  --line: #222d42;
+  --line-strong: #3a4965;
+  --accent: #b0c6ee;
+  --accent-ink: #0d1320;
+  --tint: rgba(176, 198, 238, .13);
+  --gold: #e3bd74;
+  --playing-bg: #1a2a45;
+  --playing-ring: #7fb2e6;
+  --heading-bg: #1a2438;
+  --heading-ink: #b8cbee;
+  --bar-bg: rgba(18, 26, 42, .94);
+  --bar-solid: #121a2a;
+  --bar-ink: #cbd9f2;
+  --sheet-bg: #141d2e;
+  --memo-bg: #121a2a;
+  --shadow: 0 12px 34px rgba(0, 0, 0, .5);
+  --shadow-s: 0 2px 8px rgba(0, 0, 0, .4);
+  --ok: #86c5b0;
+  --scrim: rgba(2, 5, 12, .6);
+  --sky-1: #0a1433; --sky-2: #3c5f97; --cloud: #35507f; --orb: #f3ecd2;
+  --hill-1: #263f6d; --hill-2: #1a2c4f; --hill-3: #121e36;
+  --bridge: #2b3a59; --train: #3c5a92; --train-line: #e3bd74; --train-win: #ffe2a0;
+  --star: 1;
   color-scheme: dark;
 }
 
-/* 小さい画面 */
-@media (max-width: 380px) {
-  :root { --cell-pad-x: 9px; --fs-ja: calc(14.5px * var(--scale)); --fs-en: calc(15.5px * var(--scale)); }
+/* 書体「ゴシック」：揺れる車内や小さい画面で、線の太さがそろったほうが読みやすいとき */
+:root[data-font="sans"] {
+  --font-ja: var(--font-ui);
+  --font-en: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fs-ja-base: 15px;
+  --fs-en-base: 16px;
+}
+
+/* 小さい画面（iPhone SE など） */
+@media (max-width: 374px) {
+  :root { --cell-pad-out: 11px; --cell-pad-in: 9px; --fs-ja-base: 14.5px; --fs-en-base: 15.5px; --lh-base: 25px; --gutter: 13px; }
 }
 /* タブレット・横向き */
 @media (min-width: 760px) {
-  :root { --cell-pad-y: 18px; --cell-pad-x: 18px; --fs-ja: calc(17px * var(--scale)); --fs-en: calc(18px * var(--scale)); --fs-no: 10px; }
+  :root { --cell-pad-y: 15px; --cell-pad-out: 26px; --cell-pad-in: 24px; --fs-ja-base: 17px; --fs-en-base: 18px; --lh-base: 30px; --fs-no: 11px; --no-h: 19px; --gutter: 28px; }
+  :root[data-font="sans"] { --fs-ja-base: 16px; --fs-en-base: 17px; }
 }
 /* PC の大きな画面 */
 @media (min-width: 1200px) {
-  :root { --content-max: 1060px; --fs-ja: calc(18px * var(--scale)); --fs-en: calc(19px * var(--scale)); }
+  :root { --content-max: 1060px; --fs-ja-base: 18px; --fs-en-base: 19px; --lh-base: 32px; }
+  :root[data-font="sans"] { --fs-ja-base: 17px; --fs-en-base: 17.5px; }
 }

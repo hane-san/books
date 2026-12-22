@@ -4,6 +4,8 @@
 // 通し番号は data/index.generated.js（tools/build.mjs が生成）の章ごとの行数から計算し、
 // インデックスが無い・古い場合は全章を読み込んで自動で数え直す。
 
+import { store } from './store.js';
+
 export const catalog = Array.isArray(window.BOOKS_CATALOG) ? window.BOOKS_CATALOG : [];
 const INDEX = window.BOOKS_INDEX?.works || {};
 
@@ -20,6 +22,30 @@ export const readingMinutes = (w) => {
   const chars = INDEX[w.id]?.chars;
   return chars ? Math.max(1, Math.round(chars / 400)) : null;
 };
+
+// 目安の時間の書き方：約12分／約2時間半
+export function minutesLabel(w) {
+  return aboutTime(readingMinutes(w));
+}
+export function aboutTime(m) {
+  if (!m) return '';
+  if (m < 60) return `約${m}分`;
+  const h = Math.round(m / 30) / 2;
+  return `約${Math.floor(h)}時間${h % 1 ? '半' : ''}`;
+}
+// 残りの目安（通し番号 n まで読んだとして）：「約12分」「約2時間半」
+export const remainingLabel = (w, n, total) => aboutTime(Math.max(1, Math.round((readingMinutes(w) || 0) * Math.max(0, total - n + 1) / (total || 1))));
+
+// どこまで読んだか：n＝いまの位置、far＝いちばん先まで読んだ所
+export async function progressOf(w) {
+  const { total } = await numbering(w);
+  const n = store.position(w.id)?.n || 0, far = store.furthest(w.id);
+  const done = total > 0 && far >= total;
+  return { n: n || 1, far, total, done, pct: done ? 100 : total ? Math.min(99, Math.round(n / total * 100)) : 0 };
+}
+
+// 検索用にそろえる：大文字小文字・全角半角・カタカナひらがなの違いを無視する
+export const foldText = (t) => String(t ?? '').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
 
 // ---- 見出し行（漢数字だけ＋算用数字だけ）：番号・音声の対象外 ----
 const KANJI_NUM = /^[〇一二三四五六七八九十百千]+$/;

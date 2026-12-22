@@ -1,0 +1,150 @@
+/* ============================================================
+   本棚：空の景色・続きから・おすすめ・棚・作品紹介（扉）
+   ============================================================ */
+/* ---- 車窓の景色 ---- */
+.sky { position: relative; height: calc(236px + var(--safe-t)); background: var(--sky-1); color: #fff; overflow: hidden; }
+.sky-art { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; display: block; }
+.sky-train { animation: train-in 2.6s cubic-bezier(.12,.7,.2,1) both; } /* 開いたときに一度だけ入線して、停まる（電池のため動かし続けない） */
+@keyframes train-in { from { transform: translateX(-760px); } }
+.sky-bar { position: relative; display: grid; grid-template-columns: 44px 1fr 44px 44px; gap: 0 10px; align-items: center; max-width: 1120px; margin: 0 auto; padding: calc(12px + var(--safe-t)) 8px 0 var(--gutter); }
+.sky-bar .icon-btn + .icon-btn { margin-left: -10px; }
+.sky-bar img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,.22); }
+.sky-bar h1 { font: 700 20px/1.15 var(--font-serif); letter-spacing: .01em; white-space: nowrap; }
+.sky-bar h1 small { display: block; margin-top: 3px; font: 600 12px/1.2 var(--font-ui); opacity: .94; }
+@media (max-width: 350px) { .sky-bar h1 { font-size: 18px; } .sky-bar h1 small { font-size: 11px; letter-spacing: -.01em; } }
+
+.lib-body { position: relative; max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter) calc(44px + var(--safe-b)); }
+.lib-sec { margin-top: 30px; }
+.sec-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.sec-title h2 { font: 700 21px/1.3 var(--font-mincho); color: var(--accent); }
+.sec-title h2 small { margin-left: 8px; font: 600 12.5px/1 var(--font-ui); color: var(--muted); }
+.sec-title .link-btn { display: inline-flex; align-items: center; gap: 6px; align-self: center; margin: -8px 0; min-height: 44px; }
+.sec-title .link-btn svg { width: 19px; height: 19px; }
+
+/* ---- 続きから ---- */
+#resumeCard { position: relative; margin-top: -58px; }
+.resume { padding: 14px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow); }
+.resume-open { width: 100%; display: grid; grid-template-columns: auto 1fr; gap: 14px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; }
+.resume small { display: block; font: 600 12px/1.3 var(--font-ui); color: var(--muted); }
+.resume strong { display: block; margin-top: 4px; font: 700 21px/1.3 var(--font-mincho); color: var(--accent); }
+.resume-where { display: block; margin-top: 4px; font: 600 12.5px/1.5 var(--font-ui); color: var(--muted); font-variant-numeric: tabular-nums; }
+.resume q { margin-top: 6px; font: 500 14px/1.6 var(--font-mincho); quotes: none; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.resume .bar { margin: 14px 2px 12px; }
+.resume-new p { margin: 8px 0 0; font: 400 14px/1.7 var(--font-mincho); }
+.resume-new .btns { display: flex; gap: 8px; margin-top: 14px; }
+.resume-new .btns .btn { flex: 1; }
+
+/* ---- 読みかけ ---- */
+.reading-row { display: flex; gap: 14px; margin: 0 calc(var(--gutter) * -1); padding: 2px var(--gutter) 14px; overflow-x: auto; scrollbar-width: none; }
+.reading-row::-webkit-scrollbar { display: none; }
+.reading-item { flex: none; width: 84px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; }
+.reading-item .cover { --cw: 84px; }
+.reading-item .bar { margin-top: 10px; }
+.reading-item span.pct { display: block; margin-top: 5px; font: 600 12px/1.2 var(--font-ui); color: var(--muted); }
+
+/* ---- おすすめ：テーマの札 → 横に送るカード（解説は省かず全部見せる） ---- */
+.picks-note { margin: -4px 0 12px; font: 500 13.5px/1.6 var(--font-ui); color: var(--muted); }
+.pick-row { display: flex; align-items: stretch; gap: 12px; margin: 14px calc(var(--gutter) * -1) 0; padding: 0 var(--gutter) 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.pick-row::-webkit-scrollbar { display: none; }
+.pick { flex: none; width: min(84vw, 340px); scroll-snap-align: start; display: flex; flex-direction: column; padding: 16px; border: 0; border-radius: 22px; background: var(--card); color: inherit; text-align: left; box-shadow: var(--shadow); }
+.pick:only-child { width: 100%; }
+.pick-top { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: end; }
+.pick-top strong { display: block; font: 700 20px/1.3 var(--font-mincho); color: var(--accent); }
+.pick-top small { display: block; margin-top: 5px; font: 600 12.5px/1.5 var(--font-ui); color: var(--muted); }
+.pick-why { display: block; margin-top: 13px; font: 400 14.5px/1.78 var(--font-mincho); color: var(--ink); }
+
+/* ---- 本棚：さがす・しぼりこむ ---- */
+.search { position: relative; display: block; }
+.search svg { position: absolute; left: 14px; top: 50%; width: 19px; height: 19px; transform: translateY(-50%); color: var(--faint); pointer-events: none; }
+.search input { width: 100%; height: 46px; padding: 0 14px 0 42px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--card); color: var(--ink); font: 500 16px/1 var(--font-ui); /* 16px 未満だと iPhone が拡大する */ -webkit-appearance: none; appearance: none; }
+.search input::placeholder { color: var(--faint); opacity: 1; }
+.search input:focus { border-color: var(--playing-ring); box-shadow: 0 0 0 3px var(--tint); }
+#shelfSec { scroll-margin-top: calc(8px + var(--safe-t)); }
+.time-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.time-row button { min-height: 54px; padding: 6px 2px; border: 1px solid var(--line-strong); border-radius: var(--radius-s); background: var(--card); color: var(--ink); font: 700 14px/1.2 var(--font-ui); }
+.time-row small { display: block; margin-top: 4px; font: 500 12px/1.1 var(--font-ui); color: var(--muted); }
+.time-row button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.time-row button[aria-pressed="true"] small { color: inherit; opacity: .9; }
+#libFilters .chips { margin-top: 10px; }
+
+.shelf-tabs {
+  position: sticky; z-index: 5; top: 0; display: flex; gap: 0; margin: 16px calc(var(--gutter) * -1) 0; padding: var(--safe-t) calc(var(--gutter) - 8px) 0;
+  background: var(--bg); border-bottom: 1px solid var(--line-strong); overflow-x: auto; scrollbar-width: none;
+}
+.shelf-tabs::-webkit-scrollbar { display: none; }
+.shelf-tabs button { flex: 1 0 auto; min-height: 48px; padding: 0 8px; border: 0; background: transparent; color: var(--muted); font: 700 14.5px/1 var(--font-ui); white-space: nowrap; border-bottom: 3px solid transparent; }
+.shelf-tabs button small { margin-left: 3px; font: 600 11.5px/1 var(--font-ui); }
+.shelf-tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.shelf-note { margin: 14px 0 4px; font: 500 13.5px/1.7 var(--font-ui); color: var(--muted); }
+.shelf-author { margin: 22px 0 2px; font: 700 15px/1.3 var(--font-mincho); color: var(--accent); }
+.shelf-author small { margin-left: 8px; font: 600 12.5px/1 var(--font-serif); color: var(--muted); }
+.result-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; font: 600 14px/1.4 var(--font-ui); }
+.empty { margin: 10px 0 0; padding: 28px 18px; border-radius: var(--radius); background: var(--card); text-align: center; font: 500 14px/1.8 var(--font-ui); color: var(--muted); }
+
+.book-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.book { width: 100%; height: 100%; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: inherit; text-align: left; }
+.book:active { background: var(--tint); }
+.book-title { font: 700 17px/1.35 var(--font-mincho); }
+.book-title i { font-style: normal; font: 700 11.5px/1 var(--font-ui); color: var(--gold); margin-left: 8px; white-space: nowrap; }
+.book-sub { display: block; margin-top: 3px; font: 600 12.5px/1.5 var(--font-ui); color: var(--muted); }
+.book-blurb { margin-top: 5px; font: 400 13.5px/1.65 var(--font-mincho); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.book-state { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 600 12px/1 var(--font-ui); color: var(--muted); }
+.book-state .bar { flex: 1; max-width: 180px; }
+.done { display: inline-flex; align-items: center; gap: 3px; color: var(--ok); font-weight: 700; }
+.done svg { width: 15px; height: 15px; }
+.is-offline .book:not(.saved) { opacity: .5; }
+.lib-foot { margin-top: 30px; font: 500 13px/1.8 var(--font-ui); color: var(--muted); }
+.lib-foot .btn { margin: 12px 10px 6px 0; }
+
+/* ---- 作品紹介（扉）：シートの中 ---- */
+.work-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: end; }
+.work-top h3 { font: 700 25px/1.3 var(--font-mincho); color: var(--accent); }
+.work-top .en { margin-top: 3px; font: 600 15px/1.35 var(--font-serif); color: var(--muted); }
+.work-top .who { margin-top: 9px; font: 600 13px/1.6 var(--font-ui); }
+.work-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 18px 0 0; padding: 12px 0; border-block: 1px solid var(--line); text-align: center; }
+.work-facts div + div { border-left: 1px solid var(--line); }
+.work-facts b { display: block; font: 700 18px/1.2 var(--font-serif); font-variant-numeric: tabular-nums; }
+.work-facts span { display: block; margin-top: 3px; font: 500 12px/1.2 var(--font-ui); color: var(--muted); }
+.work-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.tag { padding: 5px 11px; border-radius: 999px; background: var(--tint); color: var(--accent); font: 600 12.5px/1.2 var(--font-ui); }
+.tag.start { background: transparent; box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold); }
+.work-text { margin-top: 14px; font: 400 15.5px/1.85 var(--font-mincho); }
+.work-why { margin-top: 14px; padding: 14px 16px; border-radius: var(--radius-s); background: var(--tint); font: 400 14.5px/1.8 var(--font-mincho); }
+.work-why b { display: block; margin-bottom: 4px; font: 700 12.5px/1.4 var(--font-ui); color: var(--accent); }
+.work-go { position: sticky; bottom: 0; z-index: 2; display: grid; gap: 4px; margin: 16px -18px 0; padding: 12px 18px 8px; background: linear-gradient(to top, var(--sheet-bg) 78%, transparent); }
+.work-go .row { display: flex; justify-content: center; gap: 22px; }
+.work-more { margin-top: 18px; }
+.work-more h4 { margin: 0 0 10px; font: 700 14px/1.3 var(--font-ui); color: var(--muted); }
+.work-more .reading-row { margin: 0 -18px; padding-inline: 18px; }
+.work-more .reading-item { width: 70px; }
+.work-more .reading-item .cover { --cw: 70px; }
+.work-credit { margin-top: 14px; font: 500 12.5px/1.8 var(--font-ui); color: var(--muted); }
+.work-credit a { color: var(--accent); }
+
+/* ---- タブレット・PC ---- */
+@media (min-width: 760px) {
+  .sky { height: calc(280px + var(--safe-t)); }
+  #resumeCard { margin-top: -74px; max-width: 640px; }
+  .resume { padding: 20px; }
+  .resume-open { gap: 20px; }
+  .resume .cover { --cw: 92px; }
+  .resume strong { font-size: 24px; }
+  .time-row { max-width: 560px; }
+  .search { max-width: 560px; }
+  .shelf-tabs { justify-content: flex-start; }
+  .shelf-tabs button { flex: 0 0 auto; padding: 0 18px; }
+  .chips { flex-wrap: wrap; }
+  .pick-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; overflow: visible; }
+  .pick, .pick:only-child { width: auto; max-width: 520px; }
+  .book-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
+  .shelf-author { grid-column: 1 / -1; }
+  .reading-item { width: 96px; } .reading-item .cover { --cw: 96px; }
+}
+@media (min-width: 1000px) {
+  .lib-top { display: grid; grid-template-columns: 620px minmax(0, 1fr); gap: 40px; align-items: end; }
+  .lib-top #reading { margin: 0 0 4px; }
+  .lib-top .reading-row { padding-bottom: 4px; }
+}
+[data-input="mouse"] .book:hover .book-title, [data-input="mouse"] .pick:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+[data-input="mouse"] .chip:hover, [data-input="mouse"] .time-row button:hover { border-color: var(--accent); }
+[data-input="mouse"] .shelf-tabs button:hover { color: var(--accent); }

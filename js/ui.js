@@ -27,13 +27,24 @@ export function applyTheme(theme) {
   themeSetting = theme;
   const t = theme === 'auto' ? (darkQuery.matches ? 'night' : 'paper') : theme;
   document.documentElement.dataset.theme = t;
+  syncThemeColor();
+}
+// 端末の時計まわり（ステータスバー）の色：本棚では空の色、読書中は上バーの色
+let inReader = false;
+export function syncThemeColor(reading = inReader) {
+  inReader = reading;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#f3eadf';
+  if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue(reading ? '--bar-solid' : '--sky-1').trim() || '#2470b0';
 }
 darkQuery.addEventListener?.('change', () => { if (themeSetting === 'auto') applyTheme('auto'); });
 
 export function applyScale(scale) {
   document.documentElement.style.setProperty('--scale', String(scale));
+}
+export function applyType({ scale, lead, font }) {
+  applyScale(scale);
+  document.documentElement.style.setProperty('--lead', String(lead || 1));
+  if (font) document.documentElement.dataset.font = font; else delete document.documentElement.dataset.font;
 }
 
 export function haptic(ms = 12) {

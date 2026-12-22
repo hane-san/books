@@ -7,9 +7,10 @@ import { store } from './store.js';
 import { speech } from './speech.js';
 import { toast, haptic } from './ui.js';
 import {
-  getWork, loadSection, loadTitles, escapeHtml, englishHtml, plainEnglish,
+  getWork, loadSection, loadTitles, escapeHtml, englishHtml, plainEnglish, minutesLabel, remainingLabel,
   sectionLabel, sectionPreview, partFor, sectionForSerial, catalog, shelves
 } from './data.js';
+import { coverHtml } from './covers.js';
 
 const $ = (s) => document.querySelector(s);
 
@@ -20,7 +21,9 @@ export const reader = {
   rows: [],           // .row 要素（sec.items と同じ順）
   tops: [], heights: [],
   anchor: { idx: 0, f: 0 },
-  playingIdx: -1,
+  playingIdx: -1,     // いま鳴っている行（-1＝鳴っていない）
+  cursor: -1,         // 最後に読み上げた行（止めたあとの「前の文・次の文」の起点）
+  flow: false,        // いまの再生を次の文へ続けるか
   playToken: 0,
   settings: store.settings(),
   lastScrollAt: 0,
@@ -35,6 +38,8 @@ export const reader = {
 };
 
 const page = () => $('#page');
+// 本棚を見ている間は、位置の計算も保存もしない（裏で動くと、本棚が勝手に動いたり、読書位置が書き換わったりする）
+const away = () => $('#reader').hidden;
 
 // ============================================================
 // 作品を開く・章を表示する
@@ -98,10 +103,12 @@ export async function showSection(sid, { i = 0, f = 0, edge = null, n = null } =
     console.error(err);
     $('#tbSection').textContent = '読み込めませんでした';
     $('#tbPos').textContent = '';
-    page().innerHTML = `<div class="error">ページを読み込めませんでした。<br>電波の良い場所で開き直してください。<br><small>${escapeHtml(err.message)}</small></div>`;
+    page().innerHTML = '<div class="error" style="margin-top:40px">このページはまだ端末に保存されていません。<br>電波の良い場所でもう一度お試しください。<br><button type="button" class="btn" data-act="retry">もう一度読み込む</button></div>';
+    reader.retry = () => showSection(sid, { i, f, edge, n });
     return false;
   }
   render();
+  reader.cursor = -1;
   measure();
   if (edge === 'last') i = lastPlayable();
   else if (n != null) i = resolveIndex(i, n);
@@ -155,15 +162,19 @@ function render() {
   const partBand = part && part.from === sec.id
     ? `<div class="part-band"><strong>${escapeHtml(part.ja)}</strong>${part.en ? `<span>${escapeHtml(part.en)}</span>` : ''}</div>` : '';
   const end = sec.start + sec.count - 1;
+  // 最初のページは作品の扉（題名・作者・長さ）、ほかのページは小さな見出し
+  const head = prev
+    ? `<div class="sec-head"><button type="button" class="sec-prev" data-act="prev-section" aria-label="前のページ（${escapeHtml(sectionLabel(work, prev))}）"><svg><use href="#i-back"/></svg>前へ</button><h2>${escapeHtml(sectionLabel(work, sec.id))}</h2><span>${sec.count ? `${sec.start}–${end}` : ''}</span></div>`
+    : `<header class="title-page">${coverHtml(work)}<div><h1>${escapeHtml(work.title)}</h1>${work.enTitle ? `<p class="en" lang="en-GB">${escapeHtml(work.enTitle)}</p>` : ''}
+      <p class="who">${escapeHtml(work.author || '')}${work.translator ? `　${escapeHtml(work.translator)} 訳` : ''}<br>${escapeHtml([minutesLabel(work), `${sec.total}文`, `${work.sections.length}ページ`].filter(Boolean).join('・'))}</p></div></header>`;
 
   page().innerHTML = `
-    ${prev ? `<button type="button" class="sec-nav prev" data-act="prev-section"><small>← 前のページ</small><strong>${escapeHtml(sectionLabel(work, prev))}</strong></button>` : ''}
-    <div class="sec-head"><h2>${escapeHtml(sectionLabel(work, sec.id))}<small>${escapeHtml(work.enTitle || '')}</small></h2><span>${sec.count ? `${sec.start}–${end} / ${sec.total}` : ''}</span></div>
+    ${head}
     ${partBand}
     ${sec.continues ? '<p class="para-cont">前のページから段落がつづいています</p>' : ''}
     <div class="rows${sec.hasParas ? ' has-paras' : ''}">${rowsHtml}</div>
     ${next
-      ? `<button type="button" class="sec-nav next" data-act="next-section"><small>次のページへ →</small><strong>${escapeHtml(sectionLabel(work, next))}</strong><span>${escapeHtml(sectionPreview(work, next))}</span></button>`
+      ? `<button type="button" class="sec-nav next" data-act="next-section"><span><small>次のページへ</small><strong>${escapeHtml(sectionLabel(work, next))}</strong><em>${escapeHtml(sectionPreview(work, next))}</em></span><svg><use href="#i-chevron"/></svg></button>`
       : endCard(work)}
   `;
   reader.rows = [...page().querySelectorAll('.row')];
@@ -180,9 +191,9 @@ function endCard(work) {
   const src = [work.orig ? `原題 ${work.orig}` : '', work.year ? `${work.year}年` : ''].filter(Boolean).join('・');
   const nx = nextWorkAfter(work);
   return `<div class="the-end">
-      <p class="end-mark">— THE END —</p>
-      <p class="end-src">${escapeHtml(work.title)}　${escapeHtml(work.author || '')}${work.translator ? `（${escapeHtml(work.translator)} 訳）` : ''}${src ? `<small>${escapeHtml(src)}</small>` : ''}</p>
-      ${nx ? `<button type="button" class="sec-nav next next-work" data-open="${escapeHtml(nx.id)}"><small>次の作品へ →</small><strong>${escapeHtml(nx.icon || '📖')} ${escapeHtml(nx.title)}</strong><span>${escapeHtml([nx.enTitle, nx.author].filter(Boolean).join(' ・ '))}</span>${nx.blurb ? `<em class="nx-blurb">${escapeHtml(nx.blurb)}</em>` : ''}</button>` : ''}
+      <p class="end-mark">読了、おつかれさまでした</p>
+      <p class="end-src">${escapeHtml(work.title)}　${escapeHtml(work.author || '')}${work.translator ? `（${escapeHtml(work.translator)} 訳）` : ''}${src ? `<br>${escapeHtml(src)}` : ''}</p>
+      ${nx ? `<div class="end-next"><h3>次の一冊</h3><button type="button" class="next-work" data-work="${escapeHtml(nx.id)}">${coverHtml(nx)}<span><strong>${escapeHtml(nx.title)}</strong><small>${escapeHtml([nx.author, minutesLabel(nx)].filter(Boolean).join('・'))}</small>${nx.blurb ? `<p>${escapeHtml(nx.blurb)}</p>` : ''}</span></button></div>` : ''}
       <button type="button" class="btn end-home" data-act="library">本棚へ戻る</button>
     </div>`;
 }
@@ -220,13 +231,14 @@ function cancelRelayout() {
   relayoutAnchor = null;
 }
 function relayout() {
+  if (away()) return;
   // 変化が始まった時点の「読んでいる行」を覚えておき、測り直した後にそこへ戻す
   if (!relayoutAnchor) relayoutAnchor = { ...reader.anchor };
   clearTimeout(relayoutTimer);
   relayoutTimer = setTimeout(() => {
     const a = relayoutAnchor;
     relayoutAnchor = null;
-    if (!reader.sec || !a) return;
+    if (!reader.sec || !a || away()) return;
     measure();
     scrollToIndex(a.idx, a.f, false);
   }, 60);
@@ -308,18 +320,16 @@ export function serialAt(idx) {
 // スクロール監視
 // ============================================================
 function updateAnchor(force = false) {
-  if (!reader.sec || relayoutAnchor) return; // 測り直し待ちの間は古い座標で上書きしない
+  if (!reader.sec || relayoutAnchor || away()) return; // 測り直し待ちの間は古い座標で上書きしない
   const a = anchorAt();
   const changed = force || a.idx !== reader.anchor.idx;
   reader.anchor = a;
   if (changed) {
     const n = serialAt(a.idx);
     const total = reader.sec.total || 1;
-    const pct = n >= total ? 100 : Math.floor((n - 1) / total * 100); // 最後の文まで来たら 100%
-    $('#tbPos').innerHTML = `<b>${n}</b>/ ${total}・${pct}%`;
+    $('#tbPos').innerHTML = `<b>${n}</b> / ${total}`;
     $('#progressBar').style.width = `${(n / total) * 100}%`;
-    const left = reader.sec.start + reader.sec.count - n;
-    $('#tbSection').textContent = `${sectionLabel(reader.work, reader.sec.id)}・残り ${Math.max(0, left)}`;
+    $('#tbSection').textContent = `${sectionLabel(reader.work, reader.sec.id)}・${n >= total ? '読了' : `残り${remainingLabel(reader.work, n, total)}`}`;
     reader.rows.forEach((el, j) => el.classList.toggle('anchor', j === a.idx));
     reader.hooks.onAnchor.forEach(fn => fn(a));
   }
@@ -333,7 +343,7 @@ function schedulePositionSave() {
   reader._saveTimer = setTimeout(savePosition, CONFIG.savePositionMs);
 }
 export function savePosition() {
-  if (!reader.work || !reader.sec) return;
+  if (!reader.work || !reader.sec || away()) return;
   const { idx, f } = reader.anchor;
   store.setPosition(reader.work.id, { s: reader.sec.id, i: idx, f: Math.round(f * 1000) / 1000, n: serialAt(idx) });
 }
@@ -374,41 +384,64 @@ export function showBars(on) {
 // ============================================================
 // 再生
 // ============================================================
+let idleTimer = 0;
 function setPlaying(idx) {
   reader.rows.forEach((el, j) => el.classList.toggle('playing', j === idx));
   reader.playingIdx = idx;
-  const pill = $('#nowPlaying');
-  if (idx >= 0) {
-    $('#nowPlayingText').textContent = `${reader.settings.continuous ? '連続 ' : ''}${reader.sec.items[idx].n}`;
-    pill.hidden = false;
-  } else {
-    pill.hidden = true;
-  }
+  if (idx >= 0) reader.cursor = idx;
+  markWord(null);
+  syncPlayer();
+}
+
+// 再生の操作（前の文・停止・次の文・速さ・連続）。鳴り終わってもしばらく残し、続けて次の文を押せるようにする
+export function syncPlayer() {
+  const on = reader.playingIdx >= 0;
+  document.body.classList.toggle('is-playing', on);
+  const box = $('#player');
+  clearTimeout(idleTimer);
+  if (on) box.hidden = false;
+  else idleTimer = setTimeout(() => { box.hidden = true; }, reader.cursor >= 0 ? CONFIG.speech.playerLingerMs : 0);
+  box.querySelector('.pl-flow').setAttribute('aria-pressed', String(on ? reader.flow : !!reader.settings.continuous));
+  $('#plRate').textContent = Number(reader.settings.rate).toFixed(1);
+  $('.nav-play').setAttribute('aria-label', on ? '読み上げを止める' : 'ここから続けて読み上げ');
+}
+
+// 読み上げている単語に下線（CSS Custom Highlight。対応していない端末では何もしない）
+const canMark = typeof Highlight === 'function' && !!CSS.highlights;
+function markWord(at) {
+  if (!canMark) return;
+  const node = at && reader.settings.wordMark ? reader.rows[at.idx]?.querySelector('.cell.en .tx')?.firstChild : null;
+  if (!node || at.end > node.length) { CSS.highlights.delete('spoken'); return; }
+  const r = new Range();
+  r.setStart(node, at.start); r.setEnd(node, at.end);
+  CSS.highlights.set('spoken', new Highlight(r));
 }
 
 export function stopPlayback() {
   reader.playToken++;
   speech.stop();
-  if (reader.rows.length) setPlaying(-1);
-  else { reader.playingIdx = -1; const p = $('#nowPlaying'); if (p) p.hidden = true; }
+  setPlaying(-1);
 }
 
-// idx の行の英語を読む。連続再生ONなら読み終えたら次の行へ（章をまたいでも続ける）
-export function playIndex(idx, { scroll = false, text = null, rate = null } = {}) {
+// idx の行の英語を読む。flow＝true なら読み終えたら次の行へ（章をまたいでも続ける）
+export function playIndex(idx, { scroll = false, rate = null, flow = reader.flow } = {}) {
   if (!reader.sec) return;
   idx = playableAtOrAfter(idx);
   const item = reader.sec.items[idx];
   if (!item || item.heading) return;
   const token = ++reader.playToken;
+  reader.flow = flow;
   if (scroll) autoScrollTo(idx);
   setPlaying(idx);
-  speech.speak(text || plainEnglish(item.en), {
+  speech.speak(plainEnglish(item.en), {
     rate,
+    onword: (start, end) => { if (token === reader.playToken) markWord({ idx, start, end }); },
     onend: (done) => {
       if (token !== reader.playToken) return;
-      if (done && reader.settings.continuous && !text && !rate) {
-        // 次の文へ。停止ボタン（ピル）は出したままにしてチラつかせない
+      if (done && reader.flow) {
+        // 次の文へ。操作の表示は出したままにしてチラつかせない
         reader.rows[idx]?.classList.remove('playing');
+        markWord(null);
         continueAfter(idx, token);
       } else {
         setPlaying(-1);
@@ -421,12 +454,37 @@ function continueAfter(idx, token) {
   setTimeout(async () => {
     if (token !== reader.playToken) return;
     const next = nextPlayable(idx, 1);
-    if (next >= 0) { playIndex(next, { scroll: true }); return; }
+    if (next >= 0) { playIndex(next, { scroll: true, flow: true }); return; }
     const nsid = nextSectionId();
     if (!nsid) { setPlaying(-1); toast('最後まで読み上げました'); return; }
     const ok = await showSection(nsid, { i: 0 });
-    if (ok && reader.playToken === token + 1) playIndex(playableAtOrAfter(0), { scroll: true });
+    if (ok && reader.playToken === token + 1) playIndex(playableAtOrAfter(0), { scroll: true, flow: true });
   }, CONFIG.speech.gapMs);
+}
+
+// 下バー中央の ▶：いま読んでいる行から、続けて読み上げる（鳴っていれば止める）
+export function togglePlayFromHere() {
+  if (reader.playingIdx >= 0) { stopPlayback(); return; }
+  playIndex(reader.anchor.idx, { flow: true, scroll: true });
+}
+
+// 再生の操作の ▶／■：止めた文をもう一度
+export function togglePlayCursor() {
+  if (reader.playingIdx >= 0) stopPlayback();
+  else playIndex(reader.cursor >= 0 ? reader.cursor : reader.anchor.idx);
+}
+
+// 前の文・次の文（ページもまたぐ）
+export async function playStep(dir) {
+  if (!reader.sec) return;
+  const from = reader.playingIdx >= 0 ? reader.playingIdx : reader.cursor >= 0 ? reader.cursor : reader.anchor.idx;
+  const j = nextPlayable(from, dir);
+  reader.userTouchAt = 0; // 自分で押したので、画面をその文まで送る
+  if (j >= 0) { playIndex(j, { scroll: true }); return; }
+  const sid = dir > 0 ? nextSectionId() : prevSectionId();
+  if (!sid) return;
+  const flow = reader.flow;
+  if (await showSection(sid, dir > 0 ? { i: 0 } : { edge: 'last' })) playIndex(dir > 0 ? 0 : lastPlayable(), { flow });
 }
 
 // 連続再生中の自動スクロール。直前に指で触っていたら邪魔しない
@@ -437,7 +495,8 @@ function autoScrollTo(idx) {
 
 export function togglePlayAt(idx) {
   if (reader.playingIdx === idx && speech.speaking) { stopPlayback(); return; }
-  playIndex(idx);
+  // 続けて読み上げている最中に別の文を押したら、そこから続ける
+  playIndex(idx, { flow: reader.playingIdx >= 0 ? reader.flow : !!reader.settings.continuous });
 }
 
 // ============================================================
@@ -473,6 +532,7 @@ export function applyReaderSettings(s) {
   document.body.classList.toggle('hide-local', !s.showLocal);
   document.body.classList.toggle('selectable', !!s.selectable);
   document.body.classList.toggle('follow-on', !!s.follow);
+  syncPlayer();
   speech.setRate(s.rate);
   speech.setVoice(s.voice);
 }

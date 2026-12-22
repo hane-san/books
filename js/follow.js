@@ -39,7 +39,7 @@ function check() {
   lastIdx = idx;
   lastY = scrollY;
   if (speech.speaking && !CONFIG.follow.interrupt) { pendingIdx = idx; return; }
-  playIndex(idx);
+  playIndex(idx, { flow: !!reader.settings.continuous });
 }
 
 reader.hooks.onScrollSettled.push(() => {
@@ -54,5 +54,5 @@ speech.onChange((ev) => {
   if (ev.type !== 'end' || ev.cancelled || pendingIdx < 0 || !enabled) return;
   const idx = pendingIdx;
   pendingIdx = -1;
-  setTimeout(() => { if (!speech.speaking) playIndex(idx); }, CONFIG.speech.gapMs);
+  setTimeout(() => { if (!speech.speaking) playIndex(idx, { flow: !!reader.settings.continuous }); }, CONFIG.speech.gapMs);
 });

@@ -126,7 +126,8 @@ export const speech = {
   },
 
   // text を読み上げる。終わったら onend(true) / 止められたら onend(false)
-  speak(text, { onstart, onend, rate: rateOverride } = {}) {
+  // onword(start, end)：いま読んでいる単語の位置（知らせてくれる声だけ。ネット経由の声は来ないことが多い）
+  speak(text, { onstart, onend, onword, rate: rateOverride } = {}) {
     text = String(text ?? '').replace(/\*\*/g, '').trim();
     if (!synth || !text) { onend?.(false); return; }
     // 無音の解錠発話だけが残っている場合は待たない（iPhone で最初の1回をタップ操作の中で鳴らすため）
@@ -139,6 +140,8 @@ export const speech = {
     // ネットの声は Chrome で約15秒を超えると止まるので、短めに区切る
     const maxLen = voice && !isLocal(voice) ? CONFIG.speech.maxChunkNetwork : CONFIG.speech.maxChunk;
     const parts = splitForSpeech(text, maxLen);
+    let cur = 0;
+    const offsets = parts.map(p => { const at = Math.max(cur, text.indexOf(p, cur)); cur = at + p.length; return at; });
     let idx = 0;
 
     const finish = () => {
@@ -147,7 +150,7 @@ export const speech = {
       onend?.(true);
     };
 
-    const say = (part, retried) => {
+    const say = (part, retried, offset) => {
       if (my !== generation) return;
       const u = new SpeechSynthesisUtterance(part);
       let done = false, started = false, watchdog = 0, endDog = 0;
@@ -167,13 +170,18 @@ export const speech = {
           voice = alt;
           emit({ type: 'fallback', from: bad, to: alt, why });
           try { synth.cancel(); } catch (_) {}
-          setTimeout(() => say(part, true), 60);
+          setTimeout(() => say(part, true, offset), 60);
         } else {
           emit({ type: 'error', why, voice: bad });   // 代わりの声もない（端末に英語の声がない・音声エンジンが止まっている）
           next();
         }
       };
 
+      u.onboundary = (e) => {
+        if (!onword || my !== generation || (e.name && e.name !== 'word')) return;
+        const len = e.charLength || (part.slice(e.charIndex).match(/^[\w’'-]+/) || [''])[0].length;
+        if (len) onword(offset + e.charIndex, offset + e.charIndex + len);
+      };
       u.onstart = () => { started = true; clearTimeout(watchdog); };
       u.onend = () => {
         if (done || my !== generation) return;
@@ -215,7 +223,8 @@ export const speech = {
     const next = () => {
       if (my !== generation) return;
       if (idx >= parts.length) { current = null; finish(); return; }
-      say(parts[idx++], false);
+      const k = idx++;
+      say(parts[k], false, offsets[k]);
     };
 
     speaking = true;

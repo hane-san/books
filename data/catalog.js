@@ -1,17 +1,18 @@
 // 作品カタログ（手で編集するファイル）
 // ------------------------------------------------------------
 // 棚（BOOKS_SHELVES）＝本棚の見出し。作品の shelf で振り分ける（並び順は棚の定義順→カタログ順）。
-//   byAuthor: true なら棚の中を作者ごとの小見出しにする。collapsed: true なら最初は畳んでおく。
+//   short＝棚のタブに出す短い名前。byAuthor: true なら棚の中を作者ごとの小見出しにする。
+//   collapsed: true なら「次の作品」の案内を、その棚の中だけで続ける。
 window.BOOKS_SHELVES = [
-  { id: 'ru', ja: 'ロシア短編', en: 'Russian Short Stories', byAuthor: true,
+  { id: 'ru', ja: 'ロシア短編', short: 'ロシア', en: 'Russian Short Stories', byAuthor: true,
     note: '一話10〜20分ほどが中心。迷ったら、短くてくすっと笑える「富籤」か、心あたたまる「百姓マレイ」から。' },
-  { id: 'eu', ja: 'ヨーロッパ短編', en: 'European Short Stories', byAuthor: true,
+  { id: 'eu', ja: 'ヨーロッパ短編', short: 'ヨーロッパ', en: 'European Short Stories', byAuthor: true,
     note: 'カフカの掌編から、モーパッサン・アンデルセンの名作まで。迷ったら、数分で読める「皇帝の使者」か、結末が有名な「頸飾り」から。' },
-  { id: 'as', ja: 'アジア文学', en: 'Asian Literature', byAuthor: true,
+  { id: 'as', ja: 'アジア文学', short: 'アジア', en: 'Asian Literature', byAuthor: true,
     note: 'ブッダの言葉『法句経』、孔子の『論語』、司馬遷の『史記』列伝、ペルシアの四行詩『ルバイヤート』、明・清の怪異譚から、魯迅の「狂人日記」「薬」「阿Q正伝」、ベンガルのタゴール、朝鮮の李孝石まで。迷ったら、数分で読める「些細な事件」か、名作「故郷」から。' },
-  { id: 'jp', ja: '日本の短編', en: 'Japanese Short Stories', byAuthor: true,
+  { id: 'jp', ja: '日本の短編', short: '日本', en: 'Japanese Short Stories', byAuthor: true,
     note: '鴎外・芥川から賢治・南吉まで。迷ったら、7分ほどで読める「蜘蛛の糸」か「蜜柑」から。' },
-  { id: 'long', ja: '長編・説話・戯曲', en: 'Longer Works',
+  { id: 'long', ja: '長編・説話・戯曲', short: '長編', en: 'Longer Works',
     note: '何日かかけて少しずつ読む三作。どれも青空文庫の全文です。迷ったら、一話が数行から読める「遠野物語」から。' }
 ];
 
@@ -19,7 +20,7 @@ window.BOOKS_SHELVES = [
 //   why はネタバレしすぎない範囲で具体的に：どんな場面か・どこが読みどころか・どのくらいの長さか。
 window.BOOKS_PICKS = {
   ja: 'はねさんへのおすすめ', en: 'Picks for Hane-san',
-  note: 'テーマ別に選んだ入口です。気になるテーマから一本どうぞ。',
+  note: 'テーマ別に選んだ入口です。',
   groups: [
     { label: '法と裁き', en: 'Law and Judgement', items: [
       { id: 'mori-takasebune',
