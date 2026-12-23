@@ -15,7 +15,7 @@ test('開けなかった本に、直前まで読んでいた本の位置を書�
   await page.route('**/data/works/chekhov-marie/**', r => r.abort());
   await app.go('#/read/chekhov-marie');
   await page.locator('#page .error').waitFor();
-  await page.mouse.wheel(0, 300);
+  await app.scroll(300);
   await app.settle();
   await app.go('#/');
   await page.locator('#resumeCard .btn').first().waitFor();
@@ -75,7 +75,7 @@ test('次のページが読み込めなくても位置は動かず、電波が�
   await page.route('**/data/works/chekhov-oysters/002.js', r => blocked ? r.abort() : r.continue());
   await page.locator('.sec-nav.next').click();
   await page.locator('#page .error').waitFor();
-  await page.mouse.wheel(0, 200);
+  await app.scroll(200);
   await app.settle();
   assert.equal((await app.stored('pos:chekhov-oysters')).n, read);
   // エラーの画面からでも、目次で読めるページへ戻れる

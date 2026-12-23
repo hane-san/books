@@ -16,7 +16,7 @@ test('本棚から本を開き、途中まで読んで戻ると、同じ文か�
   await app.settle();
   assert.equal(await app.serial(), 1);
 
-  await page.mouse.wheel(0, 2500);
+  await app.scroll(2500);
   await app.waitSerial('n > 8');
   await app.showBars();
   await app.settle();

@@ -77,11 +77,10 @@ test('長押しの「ゆっくり」は遅い速さで1文だけ', async () => {
 
 test('追従は、スクロールして止めた文を読む', async () => {
   const app = await openApp(browser, server, { hash: '#/read/melos', storage: { settings: { follow: true } } });
-  const { page } = app;
   await app.waitRows();
   await app.settle();
   assert.equal((await app.spoken()).length, 0, '開いただけでは鳴らない');
-  await page.mouse.wheel(0, 1200);
+  await app.scroll(1200);
   await waitSpoken(app, 1);
   const spoken = (await app.spoken())[0].text;
   assert.ok((await english(app, await app.serial())).includes(spoken.slice(0, 20)));

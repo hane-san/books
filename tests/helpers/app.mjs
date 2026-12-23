@@ -93,9 +93,11 @@ export async function openApp(browser, server, { device = 'iphone', hash = '', s
     page, context, errors,
     stored: (key) => page.evaluate(k => JSON.parse(localStorage.getItem(`aozora:${k}`)), key),
     go: (h) => page.evaluate(x => { location.hash = x; }, h),
+    // 画面を送る（スマホの WebKit にはホイールの操作がないので、画面の側から動かす）
+    scroll: (dy) => engine === 'chromium' ? page.mouse.wheel(0, dy) : page.evaluate(y => scrollBy(0, y), dy),
     // 上下のバーは下へ読み進めると隠れる。使う人と同じように、少し上へ戻して出してから押す
     async showBars() {
-      while (await page.evaluate(() => document.body.classList.contains('bars-hidden'))) { await page.evaluate(() => scrollBy(0, -40)); await page.waitForTimeout(50); }
+      while (await page.evaluate(() => document.body.classList.contains('bars-hidden'))) { await app.scroll(-40); await page.waitForTimeout(50); }
     },
     async act(name) { await app.showBars(); await page.locator(`[data-act="${name}"]:visible`).first().click(); },
     row: (n) => page.locator('.row:not(.heading)', { has: page.locator('.no b', { hasText: new RegExp(`^${n}$`) }) }),
