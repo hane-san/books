@@ -4,7 +4,9 @@
 // 通し番号は data/index.generated.js（tools/build.mjs が生成）の章ごとの行数から計算し、
 // インデックスが無い・古い場合は全章を読み込んで自動で数え直す。
 
+import { CONFIG } from './config.js';
 import { store } from './store.js';
+import { isHeading } from './text.js';
 
 export const catalog = Array.isArray(window.BOOKS_CATALOG) ? window.BOOKS_CATALOG : [];
 const INDEX = window.BOOKS_INDEX?.works || {};
@@ -27,7 +29,7 @@ export const readingMinutes = (w) => {
 export function minutesLabel(w) {
   return aboutTime(readingMinutes(w));
 }
-export function aboutTime(m) {
+function aboutTime(m) {
   if (!m) return '';
   if (m < 60) return `約${m}分`;
   const h = Math.round(m / 30) / 2;
@@ -35,6 +37,9 @@ export function aboutTime(m) {
 }
 // 残りの目安（通し番号 n まで読んだとして）：「約12分」「約2時間半」
 export const remainingLabel = (w, n, total) => aboutTime(Math.max(1, Math.round((readingMinutes(w) || 0) * Math.max(0, total - n + 1) / (total || 1))));
+
+// 読みかけか（おまかせ・「まだ読んでいない」・進み具合の表示の基準）
+export const hasStarted = (w) => store.furthest(w.id) >= CONFIG.startedAfter;
 
 // どこまで読んだか：n＝いまの位置、far＝いちばん先まで読んだ所
 export async function progressOf(w) {
@@ -44,28 +49,9 @@ export async function progressOf(w) {
   return { n: n || 1, far, total, done, pct: done ? 100 : total ? Math.min(99, Math.round(n / total * 100)) : 0 };
 }
 
-// 検索用にそろえる：大文字小文字・全角半角・カタカナひらがなの違いを無視する
-export const foldText = (t) => String(t ?? '').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
-
-// ---- 見出し行（漢数字だけ＋算用数字だけ）：番号・音声の対象外 ----
-const KANJI_NUM = /^[〇一二三四五六七八九十百千]+$/;
-export const isHeading = (ja, en) => KANJI_NUM.test(String(ja ?? '').trim()) && /^\d+$/.test(String(en ?? '').trim());
-
-export function escapeHtml(text) {
-  return String(text ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-export const plainEnglish = (raw) => String(raw ?? '').replace(/\*\*/g, '');
-// 英語の表示：旧データの「**…**」（フレーズの印）は表示しない（読書の邪魔にならないように）
-export function englishHtml(raw) {
-  return escapeHtml(plainEnglish(raw));
-}
-export function chunksOf(raw) {
-  return [...String(raw ?? '').matchAll(/\*\*(.+?)\*\*/g)].map(m => m[1].trim()).filter(Boolean);
-}
-
 // ---- スクリプト読み込み（1回だけ） ----
 const loaded = new Map();
-export function loadScript(src) {
+function loadScript(src) {
   if (loaded.has(src)) return loaded.get(src);
   const p = new Promise((resolve, reject) => {
     const s = document.createElement('script');
@@ -79,7 +65,7 @@ export function loadScript(src) {
   return p;
 }
 
-export const sectionUrl = (work, sid) => `data/works/${work.id}/${sid}.js`;
+const sectionUrl = (work, sid) => `data/works/${work.id}/${sid}.js`;
 
 async function rawSection(work, sid) {
   await loadScript(sectionUrl(work, sid));
@@ -90,13 +76,13 @@ async function rawSection(work, sid) {
 const countPlayable = (rows) => rows.filter(([ja, en]) => !isHeading(ja, en)).length;
 
 // ---- 通し番号 ----
-const numberingCache = new Map(); // workId -> { counts, starts, total, source }
+const numberingCache = new Map(); // workId -> { counts, starts, total }
 
-function buildNumbering(work, counts, source) {
+function buildNumbering(work, counts) {
   const starts = {};
   let n = 0;
   for (const sid of work.sections) { starts[sid] = n + 1; n += counts[sid] || 0; }
-  const value = { counts, starts, total: n, source };
+  const value = { counts, starts, total: n };
   numberingCache.set(work.id, value);
   return value;
 }
@@ -106,14 +92,14 @@ export async function numbering(work, { recount = false } = {}) {
   const idx = INDEX[work.id];
   if (!recount && idx && work.sections.every(sid => idx.sections?.[sid])) {
     const counts = Object.fromEntries(work.sections.map(sid => [sid, idx.sections[sid].count]));
-    return buildNumbering(work, counts, 'index');
+    return buildNumbering(work, counts);
   }
-  // インデックスが無い／古い → 全章を読んで数える
+  // インデックスが無い／古い → 全章を読んで数える（圏外で読めない章は、インデックスの数で代える。0 とみなすと後ろの番号が全部ずれる）
   const counts = {};
   await Promise.all(work.sections.map(async sid => {
-    try { counts[sid] = countPlayable((await rawSection(work, sid)).rows); } catch (_) { counts[sid] = 0; }
+    try { counts[sid] = countPlayable((await rawSection(work, sid)).rows); } catch (_) { counts[sid] = idx?.sections?.[sid]?.count || 0; }
   }));
-  return buildNumbering(work, counts, 'computed');
+  return buildNumbering(work, counts);
 }
 
 // ---- 章の読み込み（表示用に整形） ----
@@ -156,6 +142,15 @@ export async function loadTitles(work) {
   return window.STORY_TITLES?.[work.id] || null;
 }
 export const notesFirst = (work) => INDEX[work.id]?.notesFirst || {};
+
+// 起動時に、壊れた読書位置を直す
+export const repairPositions = () => catalog.forEach(w => store.repairPosition(w.id, INDEX[w.id]?.total));
+
+// ---- 前後の章 ----
+export const neighbourSection = (work, sid, step) => {
+  const at = work.sections.indexOf(sid);
+  return at < 0 ? null : work.sections[at + step] || null;
+};
 
 // ---- 表示名 ----
 export function partFor(work, sid) {

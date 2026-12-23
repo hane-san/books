@@ -6,12 +6,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { isHeading as isHeadingPair } from '../../js/text.js';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const workDir = (id) => path.join(ROOT, 'data/works', id);
 
-const KANJI_NUM = /^[〇一二三四五六七八九十百千]+$/;
-export const isHeading = (row) => KANJI_NUM.test(String(row[0]).trim()) && /^\d+$/.test(String(row[1]).trim());
+export const isHeading = (row) => isHeadingPair(row[0], row[1]);
 export const isPara = (row) => row[2] === 1;
 
 // 章ファイルを順に読む → [{ sid, file, rows }]

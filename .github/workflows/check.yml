@@ -1,4 +1,5 @@
-# 検査：データ・コードが壊れていないか（push・PR ごと。auto-merge からも呼ばれる）
+# 検査：データ・コード・画面が壊れていないか（push・PR ごと。auto-merge からも呼ばれる）
+# 中身は scripts/check.sh。手元でも同じものを `bash scripts/check.sh` で走らせられる
 name: check
 
 on:
@@ -12,29 +13,25 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  check:
+    name: ${{ matrix.browser }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit] # webkit ＝ iPhone の Safari と同じ系統のエンジン
+    env:
+      BROWSER: ${{ matrix.browser }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - name: データ検査（行の形・未翻訳・米式つづり・メモの初登場など）
-        run: node tools/build.mjs
-
-      - name: 生成ファイルが最新か（node tools/build.mjs の実行忘れ）
-        run: |
-          if ! git diff --quiet -- data/index.generated.js sw.js; then
-            echo "::error::data/index.generated.js / sw.js が古いままです。node tools/build.mjs を実行してコミットしてください。"
-            git diff --stat -- data/index.generated.js sw.js
-            exit 1
-          fi
-
-      - name: JavaScript の構文
-        run: |
-          for f in js/*.js tools/*.mjs tools/lib/*.mjs data/*.js; do node --check "$f" || exit 1; done
-
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: bash scripts/check.sh
       - name: 段落の途中で切れているページ（参考表示・失敗にはしない）
+        if: matrix.browser == 'chromium'
         run: node tools/rechunk.mjs --all

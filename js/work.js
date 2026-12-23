@@ -1,10 +1,10 @@
 // 作品紹介（扉）：棚やおすすめの本を押すと下から出る。あらすじ・長さ・読みはじめるボタン
-import { store } from './store.js';
 import { toast } from './ui.js';
-import { catalog, picks, getWork, escapeHtml, minutesLabel, remainingLabel, progressOf } from './data.js';
+import { escapeHtml } from './text.js';
+import { catalog, picks, getWork, minutesLabel, remainingLabel, progressOf } from './data.js';
 import { isWorkSaved, saveWork, removeWork } from './offline.js';
 import { coverHtml } from './covers.js';
-import { openSheet } from './sheets.js';
+import { openSheet } from './sheet.js';
 
 const whyOf = (id) => (picks?.groups || []).flatMap(g => g.items).find(it => it.id === id)?.why || '';
 

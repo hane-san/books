@@ -1,0 +1,18 @@
+{
+  "name": "aozora-reader",
+  "private": true,
+  "description": "アプリ本体に依存パッケージはない（ビルド不要）。ここにあるのは検査用の道具だけ",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "bash scripts/check.sh",
+    "lint": "eslint .",
+    "test": "node --test 'tests/**/*.test.mjs'"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "playwright": "1.63.0"
+  }
+}

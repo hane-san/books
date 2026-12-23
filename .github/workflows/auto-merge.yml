@@ -56,8 +56,10 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git fetch origin "$SHA"
+          merged=true
           if git merge-base --is-ancestor HEAD "$SHA"; then
-            git merge --ff-only "$SHA"                       # ふだんはこれ（main はブランチの途中の版）
+            git merge --ff-only "$SHA"                       # ふだんはこれ（main はブランチの途中の版。検査したものと同じ中身）
+            merged=false
           elif ! git merge --no-edit -m "Merge $BRANCH into main" "$SHA"; then
             # 衝突が自動生成ファイルだけなら、ブランチ側を採って作り直す。それ以外は人が直す
             conflicted=$(git diff --name-only --diff-filter=U)
@@ -72,6 +74,9 @@ jobs:
           node tools/build.mjs
           if ! git diff --quiet; then
             git commit -am "Rebuild index after merging $BRANCH"
+          fi
+          if [ "$merged" = true ]; then
+            bash scripts/check.sh --quick                      # 混ぜ合わせた中身はまだ誰も検査していない。落ちたら push しない
           fi
           git push origin HEAD:main
           echo "### main に取り込みました: \`$BRANCH\` → \`$(git rev-parse --short HEAD)\`" >> "$GITHUB_STEP_SUMMARY"

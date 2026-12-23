@@ -83,20 +83,28 @@ css/reader.css          読書画面・再生の操作・メモ
 css/sheets.css          目次・検索・設定・長押しメニュー・使い方
 js/config.js            挙動の調整つまみ
 js/app.js               起動・画面切替・操作の割り当て
-js/reader.js            ブロック描画・読書位置・再生
+js/reader.js            読書画面（本を開く・ページ移動・読書位置）
+js/page-html.js         1ページ分の組み立て（扉・見出し・行・次の一冊）
+js/playback.js          再生（1文・続けて・ページまたぎ）
 js/gestures.js          タップ／長押し／横フリック判定（マウス・右クリック・トラックパッドも）
 js/overlays.js          「戻る」でメモ・シートを閉じる（履歴の管理）
 js/platform.js          端末の判定・インストール（ホーム画面に追加）の案内
 js/memo.js              メモ欄
 js/follow.js            スクロール追従再生
 js/speech.js            イギリス英語の読み上げ（Web Speech API）
-js/sheets.js            目次・しおり・作品内検索・設定・長押しメニュー・使い方
+js/sheet.js             下から出るシートの枠
+js/toc.js               目次・しおり・番号で移動・作品内検索
+js/settings.js          設定
+js/row-menu.js          長押しメニュー
+js/help.js              使い方
 js/library.js           本棚（続き・読みかけ・おすすめ・絞り込み）
 js/work.js              作品紹介
 js/covers.js            文庫本の表紙（色・模様・題名の組み）
 js/offline.js           端末保存
 js/store.js             端末内保存（localStorage）
 js/data.js              作品データの読み込み・通し番号
+js/text.js              文字の処理（見出し判定・検索・読み上げの区切り）
+js/ui.js                画面の小道具（通知・見た目の反映など）
 data/catalog.js         作品カタログ（手で編集）
 data/index.generated.js 自動生成（通し番号・目次）
 data/works/<id>/        本文・メモ
@@ -105,7 +113,10 @@ tools/aozora-split.mjs  青空文庫テキスト → 1文ずつの下書き
 tools/fill-en.mjs       通し番号で英語を流し込む（作業表の書き出しも）
 tools/paras.mjs         段落の印を原文から付け直す
 tools/rechunk.mjs       ページの切れ目を段落の切れ目へ寄せる
-tools/lib/works.mjs     章ファイルの読み書き（ツール共通）
+tools/lib/              ツール共通（章ファイルの読み書き・米式つづりの検査）
+tests/                  テスト（unit＝部品、e2e＝画面を実際に操作）
+scripts/check.sh        検査をすべてかける（手元・Actions 共通）
+.claude/                Claude Code 用（終了時の検査・禁止操作・動作確認の手順）
 docs/                   変換ルール・生成用プロンプト・データ形式
 ```
 
@@ -128,6 +139,7 @@ docs/                   変換ルール・生成用プロンプト・データ�
 ```bash
 python3 -m http.server 8000   # → http://localhost:8000/
 node tools/build.mjs          # データ・コードを変えたら実行（sw.js の版数が更新され、端末側も新しい版に入れ替わる）
+bash scripts/check.sh         # 検査をすべてかける（初回は npm ci でテストの道具が入る。アプリ自体は何にも依存しない）
 ```
 
 ビルド手順はなく、GitHub Pages で `main` ブランチのルートを公開すればそのまま動きます。

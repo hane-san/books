@@ -1,16 +1,16 @@
 // 本棚：続きから → 読みかけ → おすすめ → 棚（さがす・時間・気分でしぼる）
 // 「続き」の表示を押すとすぐ本文へ。棚とおすすめの本を押すと、作品紹介（js/work.js の「扉」）が開く。
 import { store } from './store.js';
-import { relativeTime } from './ui.js';
+import { $, relativeTime } from './ui.js';
+import { escapeHtml, foldText } from './text.js';
 import {
-  catalog, shelves, picks, getWork, numbering, sectionLabel, escapeHtml, authorLine, readingMinutes,
-  progressOf, minutesLabel, remainingLabel, foldText, loadSection
+  catalog, shelves, picks, getWork, sectionLabel, authorLine, readingMinutes,
+  progressOf, hasStarted, minutesLabel, remainingLabel, loadSection
 } from './data.js';
 import { savedWorkIds } from './offline.js';
 import { install } from './platform.js';
 import { coverHtml } from './covers.js';
 
-const $ = (s) => document.querySelector(s);
 const MOODS = [...new Set(catalog.flatMap(w => w.mood || []))]; // 札は作品にあるものだけ
 const TIMES = [
   { id: 't10', label: '〜10分', hint: 'ひと息に', test: m => m <= 10 },
@@ -59,7 +59,7 @@ async function renderResume() {
 async function renderReading() {
   const last = store.lastWork();
   const list = (await Promise.all(catalog.filter(w => w.id !== last && store.position(w.id)).map(async w => ({ w, t: store.position(w.id).t || 0, ...(await progressOf(w)) }))))
-    .filter(x => !x.done && x.far >= 5)       // ちょっと開いただけの本は出さない
+    .filter(x => !x.done && hasStarted(x.w)) // ちょっと開いただけの本は出さない
     .sort((a, b) => b.t - a.t).slice(0, 10);
   const box = $('#reading');
   box.hidden = !list.length;
@@ -93,7 +93,7 @@ async function renderPicks() {
   const show = async () => {
     const cards = await Promise.all(groups[cur].items.map(async ({ it, w }) => {
       const p = await progressOf(w);
-      const meta = p.done ? '読了' : p.far >= 5 ? `${p.pct}% まで読んだ` : minutesLabel(w);
+      const meta = p.done ? '読了' : hasStarted(w) ? `${p.pct}% まで読んだ` : minutesLabel(w);
       return `<button type="button" class="pick" data-work="${w.id}"><span class="pick-top">${coverHtml(w)}<span><strong>${escapeHtml(w.title)}</strong><small>${escapeHtml(w.author || '')}${w.translator ? `<br>${escapeHtml(w.translator)} 訳` : ''}<br>${escapeHtml(meta)}</small></span></span><span class="pick-why">${escapeHtml(it.why)}</span></button>`;
     }));
     row.innerHTML = cards.join('');
@@ -124,7 +124,7 @@ const haystack = new Map();
 function matches(w) {
   if (filter.time && !TIMES.find(t => t.id === filter.time).test(readingMinutes(w) || 0)) return false;
   if (filter.mood && !(w.mood || []).includes(filter.mood)) return false;
-  if (filter.unread && store.furthest(w.id) >= 5) return false;
+  if (filter.unread && hasStarted(w)) return false;
   if (filter.saved && !savedIds.has(w.id)) return false;
   if (filter.q) {
     if (!haystack.has(w.id)) haystack.set(w.id, foldText([w.title, w.enTitle, w.author, w.authorEn, w.translator, w.orig, w.blurb, ...(w.mood || [])].filter(Boolean).join(' ')));
@@ -172,7 +172,7 @@ async function bookItem(w, { withAuthor }) {
   const who = withAuthor ? authorLine(w) : w.translator ? `${w.translator} 訳` : '';
   const sub = [who, w.year ? `${w.year}年` : '', minutesLabel(w), (w.mood || []).join('・')].filter(Boolean).map(x => `<span class="nowrap">${escapeHtml(x)}</span>`).join('　');
   const saved = savedIds.has(w.id);
-  const state = p.done ? '<span class="done"><svg><use href="#i-check"/></svg>読了</span>' : p.far >= 5 ? `<span class="bar"><i style="width:${p.pct}%"></i></span><span>${p.pct}%</span>` : '';
+  const state = p.done ? '<span class="done"><svg><use href="#i-check"/></svg>読了</span>' : hasStarted(w) ? `<span class="bar"><i style="width:${p.pct}%"></i></span><span>${p.pct}%</span>` : '';
   return `<li><button type="button" class="book${saved ? ' saved' : ''}" data-work="${w.id}">${coverHtml(w, 's')}
       <span><span class="book-title">${escapeHtml(w.title)}${w.start ? '<i>はじめの一冊</i>' : ''}</span>
         <span class="book-sub">${sub}</span>
@@ -196,7 +196,7 @@ export const library = {
   // おまかせ：いまの条件に合う、まだ読んでいない作品から一つ選ぶ
   luckyId() {
     const pool = catalog.filter(matches);
-    const fresh = pool.filter(w => store.furthest(w.id) < 5);
+    const fresh = pool.filter(w => !hasStarted(w));
     const list = fresh.length ? fresh : pool.length ? pool : catalog;
     return list[Math.floor(Math.random() * list.length)].id;
   }

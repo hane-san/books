@@ -50,9 +50,7 @@ for (const id of ids) {
     let back = -1, fwd = -1;
     for (let j = b - 1; j >= lo; j--) if (okBefore(all, j)) { back = j; break; }
     for (let j = b + 1; j <= hi; j++) if (okBefore(all, j)) { fwd = j; break; }
-    let to = -1;
-    if (back >= 0 && fwd >= 0) to = (b - back) <= (fwd - b) ? back : fwd;
-    else to = back >= 0 ? back : fwd;
+    const to = back >= 0 && (fwd < 0 || b - back <= fwd - b) ? back : fwd; // 近いほうの段落の頭
     if (to < 0) { moved.push(`${secs[k].sid}: 近くに段落の頭なし（そのまま）`); continue; }
     starts[k] = to;
     moved.push(`${secs[k].sid}: ${to < b ? '前へ' : '後ろへ'} ${Math.abs(to - b)} 行`);

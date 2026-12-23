@@ -67,6 +67,7 @@ export const CONFIG = {
     showAfterPx: 18       // 上へこれだけ戻したら出す
   },
 
+  startedAfter: 5,        // この番号の文まで進んだら「読みかけ」とみなす（ちょっと開いただけの本は数えない）
   savePositionMs: 300,    // 読書位置を保存する間隔
   autoOfflineDefault: true // 開いた作品を自動で端末に保存（機内・圏外でも読めるように）
 };

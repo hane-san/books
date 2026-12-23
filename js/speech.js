@@ -8,6 +8,7 @@
 // ・長い文は文単位に分けて順に読む（Chrome は1回の発話が長いと途中で止まる）
 // ・iOS は最初の1回をタップ操作の中で鳴らす必要があるので unlock() を用意
 import { CONFIG } from './config.js';
+import { splitForSpeech } from './text.js';
 
 const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
 
@@ -16,7 +17,8 @@ let chosenURI = '';
 let rate = CONFIG.speech.defaultRate;
 let generation = 0;      // speak/stop のたびに増やし、古い onend を無視する
 let speaking = false;
-let current = null;       // 話している発話への参照（Chrome は参照が切れると onend を落とすことがある）
+// eslint-disable-next-line no-unused-vars -- 読まないが、持っておくことに意味がある（Chrome は発話への参照が切れると onend を落とすことがある）
+let current = null;
 let unlockInFlight = false;
 const failed = new Set(); // この起動中に鳴らなかった声（voiceURI）
 const listeners = new Set();
@@ -234,20 +236,3 @@ export const speech = {
     if (wasBusy) setTimeout(next, 60); else next();
   }
 };
-
-// 長い文を「. ! ? ; :」の後ろで区切って maxLen 以下のかたまりにする（それでも長ければ「,」で）
-function splitForSpeech(text, maxLen) {
-  if (text.length <= maxLen) return [text];
-  const pack = (pieces) => {
-    const out = [];
-    let buf = '';
-    for (const p of pieces) {
-      if ((buf + p).length > maxLen && buf) { out.push(buf.trim()); buf = ''; }
-      buf += p;
-    }
-    if (buf.trim()) out.push(buf.trim());
-    return out;
-  };
-  const sentences = pack(text.match(/[^.!?;:]+[.!?;:]+["”’)]*\s*|[^.!?;:]+$/g) || [text]);
-  return sentences.flatMap(s => s.length <= maxLen ? [s] : pack(s.match(/[^,—]+[,—]+\s*|[^,—]+$/g) || [s]));
-}

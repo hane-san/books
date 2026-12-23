@@ -3,7 +3,7 @@
 // ・アプリ本体（HTML/CSS/JS/カタログ/アイコン）は版ごとに事前キャッシュ（VERSION は tools/build.mjs が更新）
 // ・作品の本文は 'aozora-data-v1' に保存。手元にあれば即表示し、裏で最新版に更新（stale-while-revalidate）
 // ・Google Fonts も一度読んだら保存して、圏外でも同じ書体で表示
-const VERSION = '152ff78397';
+const VERSION = 'e0b59f7376';
 const SHELL_CACHE = `aozora-shell-${VERSION}`;
 const DATA_CACHE = 'aozora-data-v1';
 const FONT_CACHE = 'aozora-fonts-v1';
@@ -22,15 +22,22 @@ const PRECACHE = /* PRECACHE:START */[
   "js/data.js",
   "js/follow.js",
   "js/gestures.js",
+  "js/help.js",
   "js/library.js",
   "js/memo.js",
   "js/offline.js",
   "js/overlays.js",
+  "js/page-html.js",
   "js/platform.js",
+  "js/playback.js",
   "js/reader.js",
-  "js/sheets.js",
+  "js/row-menu.js",
+  "js/settings.js",
+  "js/sheet.js",
   "js/speech.js",
   "js/store.js",
+  "js/text.js",
+  "js/toc.js",
   "js/ui.js",
   "js/work.js",
   "data/catalog.js",
@@ -57,57 +64,45 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
-const isData = (url) => url.origin === self.location.origin && url.pathname.includes('/data/works/');
 const isFont = (url) => url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
 
-async function staleWhileRevalidate(request, cacheName) {
+const offline = () => new Response('', { status: 504, statusText: 'offline' });
+
+// 取ってきて、うまくいったものだけ保存する。保存できなくても（容量不足など）表示は止めない
+async function fetchAndStore(request, cache) {
+  const res = await fetch(request);
+  if (res.ok || res.type === 'opaque') await cache.put(request, res.clone()).catch(() => {});
+  return res;
+}
+
+// 手元にあればすぐ返し、裏で最新版に入れ替える（入れ替えが終わるまで、Service Worker を眠らせない）
+async function staleWhileRevalidate(event, cacheName) {
   const cache = await caches.open(cacheName);
-  const cached = await cache.match(request, { ignoreSearch: true });
-  const network = fetch(request).then(res => {
-    if (res && res.ok) cache.put(request, res.clone());
-    return res;
-  }).catch(() => null);
-  return cached || (await network) || new Response('', { status: 504, statusText: 'offline' });
+  const cached = await cache.match(event.request, { ignoreSearch: true });
+  const network = fetchAndStore(event.request, cache).catch(offline);
+  if (!cached) return network;
+  event.waitUntil(network);
+  return cached;
 }
 
 async function cacheFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
-  const cached = await cache.match(request);
-  if (cached) return cached;
-  try {
-    const res = await fetch(request);
-    if (res && (res.ok || res.type === 'opaque')) cache.put(request, res.clone());
-    return res;
-  } catch (_) {
-    return new Response('', { status: 504, statusText: 'offline' });
-  }
+  return await cache.match(request, { ignoreSearch: cacheName === SHELL_CACHE }) || fetchAndStore(request, cache).catch(offline);
 }
 
-async function shell(request) {
+// 画面遷移（index.html#/read/... など）は常にアプリ本体を返す
+async function appPage(request) {
   const cache = await caches.open(SHELL_CACHE);
-  const url = new URL(request.url);
-  // 画面遷移（index.html#/read/... など）は常にアプリ本体を返す
-  if (request.mode === 'navigate') {
-    const hit = await cache.match('index.html') || await cache.match('./');
-    if (hit) { fetch(request).catch(() => {}); return hit; }
-    return fetch(request);
-  }
-  const hit = await cache.match(request, { ignoreSearch: true });
-  if (hit) return hit;
-  try {
-    const res = await fetch(request);
-    if (res.ok && url.origin === self.location.origin) cache.put(request, res.clone());
-    return res;
-  } catch (_) {
-    return new Response('', { status: 504, statusText: 'offline' });
-  }
+  return await cache.match('index.html') || fetch(request);
 }
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (isData(url)) event.respondWith(staleWhileRevalidate(request, DATA_CACHE));
-  else if (isFont(url)) event.respondWith(cacheFirst(request, FONT_CACHE));
-  else if (url.origin === self.location.origin) event.respondWith(shell(request));
+  if (isFont(url)) event.respondWith(cacheFirst(request, FONT_CACHE));
+  else if (url.origin !== self.location.origin) return;
+  else if (url.pathname.includes('/data/works/')) event.respondWith(staleWhileRevalidate(event, DATA_CACHE));
+  else if (request.mode === 'navigate') event.respondWith(appPage(request));
+  else event.respondWith(cacheFirst(request, SHELL_CACHE));
 });

@@ -9,8 +9,13 @@ function read(key, fallback) {
     return raw == null ? fallback : JSON.parse(raw);
   } catch (_) { return fallback; }
 }
+let sealed = false; // 引っ越しデータを読み込んだ後は、再起動するまで書かない（いまの画面の位置で上書きしないため）
 function write(key, value) {
+  if (sealed) return;
   try { localStorage.setItem(NS + key, JSON.stringify(value)); } catch (_) { /* 容量超過・プライベートモード */ }
+}
+function remove(key) {
+  try { localStorage.removeItem(NS + key); } catch (_) { /* プライベートモード */ }
 }
 
 const DEFAULT_SETTINGS = {
@@ -55,6 +60,16 @@ export const store = {
     if (pos.n && pos.n > this.furthest(workId)) write(`far:${workId}`, pos.n);
   },
   furthest(workId) { return read(`far:${workId}`, 0); },
+  // 作品の文の数 total を超える番号は、ほかの本の位置がまぎれ込んだもの（読み込み失敗時に書いてしまう不具合が、以前あった）
+  repairPosition(workId, total) {
+    if (!total) return;
+    const pos = this.position(workId);
+    const valid = !!pos && !(pos.n > total);
+    if (pos && !valid) remove(`pos:${workId}`);
+    if (this.furthest(workId) > total) {
+      if (valid && pos.n) write(`far:${workId}`, pos.n); else remove(`far:${workId}`);
+    }
+  },
 
   bookmarks(workId) { return read(`bm:${workId}`, []); },
   // しおりは通し番号 n で見分ける（章の区切り直しで章ID・行indexが変わっても同じ文を指す）
@@ -79,8 +94,12 @@ export const store = {
     }
     return JSON.stringify(out);
   },
+  // 書き出したものでなければ例外を投げ、1件も書き込まない
   importAll(json) {
-    const data = JSON.parse(json);
-    Object.entries(data).forEach(([k, v]) => { if (k.startsWith(NS)) localStorage.setItem(k, v); });
+    const entries = Object.entries(JSON.parse(json) ?? {}).filter(([key]) => key.startsWith(NS));
+    if (!entries.length) throw new Error('書き出したデータではありません');
+    entries.forEach(([, value]) => JSON.parse(value));
+    entries.forEach(([key, value]) => localStorage.setItem(key, value));
+    sealed = true;
   }
 };

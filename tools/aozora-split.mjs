@@ -15,9 +15,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sectionSource } from './lib/works.mjs';
-
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+import { sectionSource, isHeading, ROOT } from './lib/works.mjs';
+import { isKanjiNumber } from '../js/text.js';
 
 // ---- 引数 ---------------------------------------------------------------
 const args = process.argv.slice(2);
@@ -49,7 +48,6 @@ export function kanjiToNumber(s) {
   }
   return total + cur;
 }
-const KANJI_NUM = /^[〇一二三四五六七八九十百千]+$/;
 
 // ---- 前処理：青空文庫の記法を落とす ------------------------------------------
 export function cleanAozoraText(text) {
@@ -128,7 +126,7 @@ export function accentDecompose(s) {
 
 export function cleanAozoraHtml(html) {
   let gaiji = 0;
-  const body = (html.match(/<div class="main_text">([\s\S]*?)<div class="bibliographical_information">/) || [, html])[1];
+  const body = html.match(/<div class="main_text">([\s\S]*?)<div class="bibliographical_information">/)?.[1] ?? html;
   const text = body
     .replace(/<rp>[\s\S]*?<\/rp>|<rt>[\s\S]*?<\/rt>/g, '')
     .replace(/<img[^>]*class="gaiji"[^>]*>/g, () => { gaiji++; return '〓'; })
@@ -136,8 +134,8 @@ export function cleanAozoraHtml(html) {
     .replace(/<\/(p|div|h\d)>/gi, '\n')
     .replace(/<[^>]+>/g, '')
     .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-  const title = (html.match(/<h1 class="title">([^<]*)/) || [, ''])[1];
-  const author = (html.match(/<h2 class="author">([^<]*)/) || [, ''])[1];
+  const title = html.match(/<h1 class="title">([^<]*)/)?.[1] ?? '';
+  const author = html.match(/<h2 class="author">([^<]*)/)?.[1] ?? '';
   return { meta: { title, author }, lines: text.split('\n').map(l => l.replace(/^[\s　]+|[\s　]+$/g, '')), gaiji };
 }
 
@@ -185,7 +183,7 @@ export function toRows(lines) {
   const paraEnds = new Set(); // 段落の最後の行の index（章の区切り候補）
   for (const line of lines) {
     if (!line) continue;
-    if (KANJI_NUM.test(line)) { // 章番号だけの行 → 見出し行
+    if (isKanjiNumber(line)) { // 章番号だけの行 → 見出し行
       rows.push([line, String(kanjiToNumber(line))]);
       paraEnds.add(rows.length - 1);
       continue;
@@ -194,7 +192,7 @@ export function toRows(lines) {
     for (const s of splitSentences(line)) {
       // R9: 記号だけの行（「――」「……」）は1ブロックにせず、直前のブロックの末尾に付ける
       const prev = rows[rows.length - 1];
-      if (/^[―─…‥・　\s]+$/.test(s) && prev && !(KANJI_NUM.test(prev[0]) && /^\d+$/.test(prev[1]))) prev[0] += s;
+      if (/^[―─…‥・　\s]+$/.test(s) && prev && !isHeading(prev)) prev[0] += s;
       else { rows.push(first ? [s, '', 1] : [s, '']); first = false; }
     }
     paraEnds.add(rows.length - 1);
@@ -203,13 +201,12 @@ export function toRows(lines) {
 }
 
 export function toSections(rows, paraEnds, target = 40) {
-  const hasHeadings = rows.some(([ja, en]) => KANJI_NUM.test(ja) && /^\d+$/.test(en));
+  const hasHeadings = rows.some(isHeading);
   const sections = [];
   let cur = [];
   rows.forEach((row, i) => {
-    const isHead = KANJI_NUM.test(row[0]) && /^\d+$/.test(row[1]);
-    const playable = cur.filter(r => !(KANJI_NUM.test(r[0]) && /^\d+$/.test(r[1]))).length;
-    if (hasHeadings && isHead && playable >= target * 0.75) { sections.push(cur); cur = []; }
+    const playable = cur.filter(r => !isHeading(r)).length;
+    if (isHeading(row) && playable >= target * 0.75) { sections.push(cur); cur = []; }
     cur.push(row);
     if (!hasHeadings && paraEnds.has(i) && cur.length >= target) { sections.push(cur); cur = []; }
   });
@@ -220,8 +217,6 @@ export function toSections(rows, paraEnds, target = 40) {
   }
   return sections;
 }
-
-const sectionFile = sectionSource;
 
 // 青空文庫ファイル → { meta, rows, paraEnds, gaiji, gaijiStat }（他のツールからも使う）
 export function parseSource(file) {
@@ -255,7 +250,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   for (const [i, rowsOf] of sections.entries()) {
     const file = path.join(outDir, `${ids[i]}.js`);
     if (fs.existsSync(file) && !flag('force')) { console.error(`${file} が既にあります（--force で上書き）`); process.exit(1); }
-    fs.writeFileSync(file, sectionFile(id, ids[i], rowsOf));
+    fs.writeFileSync(file, sectionSource(id, ids[i], rowsOf));
   }
   console.log(`書き出し: ${path.relative(ROOT, outDir)}/001.js 〜 ${ids.at(-1)}.js`);
   console.log(`\ndata/catalog.js に追加する例:\n  { id: '${id}', icon: '📖', title: '${meta.title}', enTitle: '', author: '${meta.author}', authorEn: '', sections: range(${sections.length}) },`);

@@ -3,7 +3,7 @@
 // ・地の色は作家ごとに決める（文庫の背表紙のように、同じ作家なら同じ色）
 // ・模様は棚ごと（ロシア＝雪、ヨーロッパ＝縞、アジア＝波、日本＝市松、長編＝帯）
 // ・絵は catalog.js の icon。形と大きさは css/base.css の .cover
-import { escapeHtml } from './data.js';
+import { escapeHtml } from './text.js';
 
 // 白い文字が読める濃さの色だけを使う
 const AUTHOR_COLOURS = {

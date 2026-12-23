@@ -1,5 +1,5 @@
-// 小物：トースト・テーマ・画面スリープ防止・触覚フィードバック
-const $ = (s) => document.querySelector(s);
+// 小物：要素の取り出し・トースト・テーマ・画面スリープ防止・触覚フィードバック
+export const $ = (selector) => document.querySelector(selector);
 
 let toastTimer = 0;
 export function toast(message, { action, onAction, ms = 2200 } = {}) {
@@ -33,16 +33,13 @@ export function applyTheme(theme) {
 let inReader = false;
 export function syncThemeColor(reading = inReader) {
   inReader = reading;
-  const meta = document.querySelector('meta[name="theme-color"]');
+  const meta = $('meta[name="theme-color"]');
   if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue(reading ? '--bar-solid' : '--sky-1').trim() || '#2470b0';
 }
 darkQuery.addEventListener?.('change', () => { if (themeSetting === 'auto') applyTheme('auto'); });
 
-export function applyScale(scale) {
-  document.documentElement.style.setProperty('--scale', String(scale));
-}
 export function applyType({ scale, lead, font }) {
-  applyScale(scale);
+  document.documentElement.style.setProperty('--scale', String(scale));
   document.documentElement.style.setProperty('--lead', String(lead || 1));
   if (font) document.documentElement.dataset.font = font; else delete document.documentElement.dataset.font;
 }

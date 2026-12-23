@@ -4,7 +4,7 @@
 // 設定画面の「端末に保存」で、全章を Cache Storage に入れる → 機内・圏外でも読める。
 import { workUrls } from './data.js';
 
-export const DATA_CACHE = 'aozora-data-v1'; // sw.js と同じ名前
+const DATA_CACHE = 'aozora-data-v1'; // sw.js と同じ名前
 const hasCache = 'caches' in window;
 
 export function registerSW(onUpdated) {
@@ -68,6 +68,3 @@ export async function storageInfo() {
     return { usage: est?.usage || 0, quota: est?.quota || 0, persisted: !!persisted };
   } catch (_) { return { usage: 0, quota: 0, persisted: false }; }
 }
-
-export const isStandalone = () =>
-  matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;

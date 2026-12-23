@@ -7,11 +7,14 @@
 import { CONFIG } from './config.js';
 import { store } from './store.js';
 import { speech } from './speech.js';
-import { reader, serialAt, stopPlayback } from './reader.js';
-import { loadNotes, notesFirst, escapeHtml, foldText } from './data.js';
+import { $ } from './ui.js';
+import { escapeHtml, foldText } from './text.js';
+import { loadNotes, notesFirst } from './data.js';
 import { overlays } from './overlays.js';
+import { sheetOpen } from './sheet.js';
+import { reader, serialAt } from './reader.js';
+import { stopPlayback } from './playback.js';
 
-const $ = (s) => document.querySelector(s);
 let notes = null;
 let workId = '';
 let isOpen = false;
@@ -57,7 +60,10 @@ export const memo = {
 
   async setWork(work) {
     workId = work.id;
-    notes = await loadNotes(work);
+    notes = null;
+    const loaded = await loadNotes(work);
+    if (workId !== work.id) return; // 待つ間に別の作品へ移った
+    notes = loaded;
     $('#memoTitle').textContent = notes?.title || 'メモ';
     $('#memoSub').textContent = work.title;
     query = ''; $('#memoSearch').value = '';
@@ -98,7 +104,7 @@ export const memo = {
 
   // ---- フリックで引き出す／しまう（指に追従） ----
   canSwipe(dir) {
-    if (document.querySelector('.sheet.show')) return false;
+    if (sheetOpen()) return false;
     return (!isOpen && dir === 'left') || (isOpen && dir === 'right');
   },
   dragStart() {
