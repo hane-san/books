@@ -19,7 +19,7 @@ fi
 run "データと生成ファイル（node tools/build.mjs --check）" node tools/build.mjs --check
 run "コードの間違い（npx eslint .）" npx --no-install eslint .
 run "部品のテスト（tests/unit）" node --test --test-reporter=dot 'tests/unit/*.test.mjs'
-[ "$1" = "--quick" ] || run "画面のテスト（tests/e2e）" node --test --test-concurrency=6 --test-reporter=spec 'tests/e2e/*.test.mjs'
+[ "$1" = "--quick" ] || run "画面のテスト（tests/e2e）" node --test --test-reporter=spec 'tests/e2e/*.test.mjs'
 
 echo
 if [ ${#failed[@]} -gt 0 ]; then

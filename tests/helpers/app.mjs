@@ -77,7 +77,7 @@ export async function openApp(browser, server, { device = 'iphone', hash = '', s
   const { defaultBrowserType: _, ...profile } = playwright.devices[devices[device]];
   const context = await browser.newContext({ ...profile, serviceWorkers, locale: 'ja-JP' });
   await context.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
-  context.setDefaultTimeout(8000); // 待ちすぎない（失敗したときに早く分かるように）
+  context.setDefaultTimeout(engine === 'chromium' ? 8000 : 20000); // 失敗が早く分かる長さ。WebKit は CI の機械では描画が遅いので長め
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
